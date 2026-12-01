@@ -3716,6 +3716,8 @@ window.ncOpenH = function () {
     // (the rule between the columns the bird's margin short of it, the same either side — "Margin on the left of bird should match margin on the right",
     // 2026-11-03 — and the rows' room ending 54 short of the rule)
     var ruleX = swR ? Math.round(swR.left - (window.innerWidth - swR.right)) : 0, colL = ruleX ? ruleX - 27 : 0;
+    // (the rows' room 54 on into where the rule stood, its border gone, the rows 27 right on it — duo-panel-fit.js PIC_FAR, 2026-12-01)
+    if (colL && !/(archive|about)-page/.test(document.body.className)) colL += 54;
     // (the rows' slide stood down for the measure, as the ink's is: read mid-slide they centre on where they were, "Why is this uneven")
     var slid = [].slice.call(document.querySelectorAll('.page-rows > .movement.m--latest > .movement-body > .wrap.wrap--sec'));
     slid.forEach(function (el) { el.style.setProperty('transition', 'none', 'important'); });

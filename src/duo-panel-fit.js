@@ -9288,6 +9288,9 @@
   PIC_FAR = 40.5;
   // (13.5 since, 27 to the picture, the title column keeping its width and moving out with it — "grow images wider by 27px and push title columns out by 27px", 2026-11-04: latest-rail.js holds the picture's far edge)
   PIC_FAR = 13.5;
+  // (-40.5 since, the pictures 54 larger, the words out by as much — "Remove the sidebar border and expand images by 54px", 2026-12-01:
+  // latest-rail.js centre() sets the rows on a room 54 wider, into where the rule stood, so half of that is taken back)
+  PIC_FAR = -40.5;
   // (36 for a while on 2026-10-11 — "Do the same for the margins of text around the posts" — then 54 again: "increase
   // margins of text in posts back to 54px")
   // (and 5 in from either end: the head 5 under the picture's top, the

@@ -34838,3 +34838,24 @@ html body main .op-band > .nc-band-dash:not(#nc-nr0):not(#nc-nr1):not(#nc-nr2):n
   html body.archive-page > i.nc-vr:not(#nc-nr0):not(#nc-nr1):not(#nc-nr2):not(#nc-nr3):not(#nc-nr4):not(#nc-nr5):not(#nc-nr6):not(#nc-nr7):not(#nc-nr8):not(#nc-nr9):not(#nc-nr10):not(#nc-nr11):not(#nc-nr12):not(#nc-nr13):not(#nc-nr14):not(#nc-nr15):not(#nc-nr16):not(#nc-nr17):not(#nc-nr18):not(#nc-nr19):not(#nc-nr20):not(#nc-nr21):not(#nc-nr22):not(#nc-nr23):not(#nc-nr24):not(#nc-nr25):not(#nc-nr26):not(#nc-nr27):not(#nc-nr28):not(#nc-nr29):not(#nc-nr30):not(#nc-nr31):not(#nc-nr32):not(#nc-nr33):not(#nc-nr34):not(#nc-nr35):not(#nc-nr36):not(#nc-nr37):not(#nc-nr38):not(#nc-nr39)::before{ top: calc(var(--nv-t, 96px) - 27px) !important; height: calc(100vh - var(--nv-t, 96px)) !important; }
   html body:not(.word-page) main.has-mega.wm-banded.has-foot-band .page-rows > .movement.m--latest > .movement-body > .wrap > .card--mega.card--row-big:not(#nc-nr0):not(#nc-nr1):not(#nc-nr2):not(#nc-nr3):not(#nc-nr4):not(#nc-nr5):not(#nc-nr6):not(#nc-nr7):not(#nc-nr8):not(#nc-nr9):not(#nc-nr10):not(#nc-nr11):not(#nc-nr12):not(#nc-nr13):not(#nc-nr14):not(#nc-nr15):not(#nc-nr16):not(#nc-nr17):not(#nc-nr18):not(#nc-nr19):not(#nc-nr20):not(#nc-nr21):not(#nc-nr22):not(#nc-nr23):not(#nc-nr24):not(#nc-nr25):not(#nc-nr26):not(#nc-nr27):not(#nc-nr28):not(#nc-nr29):not(#nc-nr30):not(#nc-nr31):not(#nc-nr32):not(#nc-nr33):not(#nc-nr34):not(#nc-nr35):not(#nc-nr36):not(#nc-nr37):not(#nc-nr38):not(#nc-nr39){ --rows-h: calc(100svh - 69px - 81px) !important; }
 }
+
+/* THE BAND'S ENDS OUT TO THE NAME'S TOP (2026-12-01 — "Have the new critic
+   and the nav slide out to the distance of the wordmark from the top"): the
+   pinned band's small name and the nav's end 13 from the window's sides, as
+   the name's ink stands 13 under the window's top (12.9), not 27; The Young
+   American Magazine sliding out the same way as it gives way to the name.
+   THE BAND'S ENDS OUT TO ITS RULE AS THE NAME GOES, the 27s made 13 (its
+   keyframes redefined here, the last of a name the one that runs). */
+@keyframes nc-band-l { to { --nc-band-x: -41px; } }
+@keyframes nc-band-r { to { transform: translateX(calc(var(--opb-soc-r, 52px) - 13px)); } }
+@media (min-width: 1024px){
+  html body main.has-mega .op-track > .op-band.op-band[style*="--opb-navl"] > a.op-tnc.op-tnc:not(#nc-bg0):not(#nc-bg1):not(#nc-bg2):not(#nc-bg3):not(#nc-bg4):not(#nc-bg5):not(#nc-bg6):not(#nc-bg7):not(#nc-bg8):not(#nc-bg9):not(#nc-bg10):not(#nc-bg11){ transform: translateX(calc(13px - var(--opb-navl, 52px))) !important; }
+}
+
+/* NO BORDER ON THE SIDE COLUMN (2026-12-01 — "Remove the sidebar border"):
+   the front page's rule between the posts and the side column gone; the
+   column keeps its place (latest-rail.js still sets the rule's x, which the
+   rows and the bird are laid off). The archive's two rules stay. */
+@media (min-width: 1024px){
+  html body.has-mega:not(.archive-page) > i.nc-vr:not(#nc-sb0):not(#nc-sb1):not(#nc-sb2):not(#nc-sb3):not(#nc-sb4):not(#nc-sb5):not(#nc-sb6):not(#nc-sb7):not(#nc-sb8):not(#nc-sb9):not(#nc-sb10):not(#nc-sb11):not(#nc-sb12):not(#nc-sb13):not(#nc-sb14):not(#nc-sb15):not(#nc-sb16):not(#nc-sb17):not(#nc-sb18):not(#nc-sb19):not(#nc-sb20):not(#nc-sb21):not(#nc-sb22):not(#nc-sb23):not(#nc-sb24):not(#nc-sb25):not(#nc-sb26):not(#nc-sb27):not(#nc-sb28):not(#nc-sb29):not(#nc-sb30):not(#nc-sb31):not(#nc-sb32):not(#nc-sb33):not(#nc-sb34):not(#nc-sb35):not(#nc-sb36):not(#nc-sb37):not(#nc-sb38):not(#nc-sb39)::before{ display: none !important; }
+}
