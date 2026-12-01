@@ -8185,6 +8185,9 @@
               topGapW = 39.5;
               // (54 since — "Have gap between footer and top band and posts be 54px", 2026-11-03)
               topGapW = 53;
+              // (26 since, the band's rule gone and the posts 27 taller up into its room — "Remove the line under the top band, but
+              // expand sidebar and content 27px up to fill", 2026-12-01)
+              topGapW = 26;
               if (ohS && document.querySelector('.latest-rail__hold > a.rail-tnc')) cnH = ohS + topGapW;
               else if (fr0 && fr0.offsetHeight && document.querySelector('.latest-rail__hold > a.rail-tnc')) cnH = (window.ncOpenH ? window.ncOpenH() : 0) + Math.max(0, (document.documentElement.clientHeight - (window.ncOpenH && window.ncOpenH() ? document.querySelector('main .op-band').offsetHeight : 0) - fr0.getBoundingClientRect().height) / 2);
               if (fr0 && fr0.offsetHeight) rowDelta = (cnH - (window.pageYOffset || 0)) - fr0.getBoundingClientRect().top;

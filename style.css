@@ -34811,3 +34811,30 @@ html body main.has-mega nav.sub-ticker.sub-ticker--foot:not(#nc-ft0):not(#nc-ft1
   }
   html body:not(.archive-page):not(.about-page) main .op-track > .op-band > a.rail-tlm:not(#nc-tp0):not(#nc-tp1):not(#nc-tp2):not(#nc-tp3):not(#nc-tp4):not(#nc-tp5):not(#nc-tp6):not(#nc-tp7):not(#nc-tp8):not(#nc-tp9){ left: var(--tb-in, 3.75vw) !important; }
 }
+
+/* THE NAV WITHOUT STORE (2026-12-01 — "Remove the store from nav"): Store
+   (Coming Soon) out of the band's nav (build.js opBand), the nav's box kept
+   as wide as it stood with it, 359.4 at every width, and its words set to the
+   box's right end where they ended before. The side column stands under that
+   box and takes its width from it, and the rows' room is read off it
+   (latest-rail.js carry and mid), so all of those stay where they were. From
+   1024 up, where the column is. */
+@media (min-width: 1024px){
+  html body main .op-band > .rail-top:not(#nc-ns0):not(#nc-ns1):not(#nc-ns2):not(#nc-ns3):not(#nc-ns4):not(#nc-ns5):not(#nc-ns6):not(#nc-ns7):not(#nc-ns8):not(#nc-ns9):not(#nc-ns10):not(#nc-ns11):not(#nc-ns12):not(#nc-ns13):not(#nc-ns14):not(#nc-ns15):not(#nc-ns16):not(#nc-ns17):not(#nc-ns18):not(#nc-ns19):not(#nc-ns20):not(#nc-ns21):not(#nc-ns22):not(#nc-ns23):not(#nc-ns24):not(#nc-ns25):not(#nc-ns26):not(#nc-ns27):not(#nc-ns28):not(#nc-ns29):not(#nc-ns30):not(#nc-ns31):not(#nc-ns32):not(#nc-ns33):not(#nc-ns34):not(#nc-ns35):not(#nc-ns36):not(#nc-ns37):not(#nc-ns38):not(#nc-ns39){ width: 359.4px !important; left: auto !important; }
+  html body main .op-band > .rail-top > .rail-top__nav:not(#nc-ns0):not(#nc-ns1):not(#nc-ns2):not(#nc-ns3):not(#nc-ns4):not(#nc-ns5):not(#nc-ns6):not(#nc-ns7):not(#nc-ns8):not(#nc-ns9):not(#nc-ns10):not(#nc-ns11):not(#nc-ns12):not(#nc-ns13):not(#nc-ns14):not(#nc-ns15):not(#nc-ns16):not(#nc-ns17):not(#nc-ns18):not(#nc-ns19):not(#nc-ns20):not(#nc-ns21):not(#nc-ns22):not(#nc-ns23):not(#nc-ns24):not(#nc-ns25):not(#nc-ns26):not(#nc-ns27):not(#nc-ns28):not(#nc-ns29):not(#nc-ns30):not(#nc-ns31):not(#nc-ns32):not(#nc-ns33):not(#nc-ns34):not(#nc-ns35):not(#nc-ns36):not(#nc-ns37):not(#nc-ns38):not(#nc-ns39){ text-align: right !important; }
+}
+
+/* NO RULE UNDER THE BAND (2026-12-01 — "Remove the line under the top band,
+   but expand sidebar and content 27px up to fill"): the band's line (its
+   ::after, and the dashed twin, .nc-band-dash) gone on every page and at
+   every width; from 1024 up the rule between the columns starts at the band's
+   foot, not 27 under it, and the posts are 27 taller, their tops 27 higher
+   (duo-panel-fit.js topGapW, 26 under the band) and their feet where they
+   stood. */
+html body main .op-band:not(#nc-nr0):not(#nc-nr1):not(#nc-nr2):not(#nc-nr3):not(#nc-nr4):not(#nc-nr5):not(#nc-nr6):not(#nc-nr7):not(#nc-nr8):not(#nc-nr9):not(#nc-nr10):not(#nc-nr11):not(#nc-nr12):not(#nc-nr13):not(#nc-nr14):not(#nc-nr15):not(#nc-nr16):not(#nc-nr17):not(#nc-nr18):not(#nc-nr19):not(#nc-nr20):not(#nc-nr21):not(#nc-nr22):not(#nc-nr23):not(#nc-nr24):not(#nc-nr25):not(#nc-nr26):not(#nc-nr27):not(#nc-nr28):not(#nc-nr29):not(#nc-nr30):not(#nc-nr31):not(#nc-nr32):not(#nc-nr33):not(#nc-nr34):not(#nc-nr35):not(#nc-nr36):not(#nc-nr37):not(#nc-nr38):not(#nc-nr39)::after{ display: none !important; }
+html body main .op-band > .nc-band-dash:not(#nc-nr0):not(#nc-nr1):not(#nc-nr2):not(#nc-nr3):not(#nc-nr4):not(#nc-nr5):not(#nc-nr6):not(#nc-nr7):not(#nc-nr8):not(#nc-nr9):not(#nc-nr10):not(#nc-nr11):not(#nc-nr12):not(#nc-nr13):not(#nc-nr14):not(#nc-nr15):not(#nc-nr16):not(#nc-nr17):not(#nc-nr18):not(#nc-nr19):not(#nc-nr20):not(#nc-nr21):not(#nc-nr22):not(#nc-nr23):not(#nc-nr24):not(#nc-nr25):not(#nc-nr26):not(#nc-nr27):not(#nc-nr28):not(#nc-nr29):not(#nc-nr30):not(#nc-nr31):not(#nc-nr32):not(#nc-nr33):not(#nc-nr34):not(#nc-nr35):not(#nc-nr36):not(#nc-nr37):not(#nc-nr38):not(#nc-nr39){ display: none !important; }
+@media (min-width: 1024px){
+  html body.has-mega > i.nc-vr[style*="margin-left:"]:not(#nc-nr0):not(#nc-nr1):not(#nc-nr2):not(#nc-nr3):not(#nc-nr4):not(#nc-nr5):not(#nc-nr6):not(#nc-nr7):not(#nc-nr8):not(#nc-nr9):not(#nc-nr10):not(#nc-nr11):not(#nc-nr12):not(#nc-nr13):not(#nc-nr14):not(#nc-nr15):not(#nc-nr16):not(#nc-nr17):not(#nc-nr18):not(#nc-nr19):not(#nc-nr20):not(#nc-nr21):not(#nc-nr22):not(#nc-nr23):not(#nc-nr24):not(#nc-nr25):not(#nc-nr26):not(#nc-nr27):not(#nc-nr28):not(#nc-nr29):not(#nc-nr30):not(#nc-nr31):not(#nc-nr32):not(#nc-nr33):not(#nc-nr34):not(#nc-nr35):not(#nc-nr36):not(#nc-nr37):not(#nc-nr38):not(#nc-nr39)::before,
+  html body.archive-page > i.nc-vr:not(#nc-nr0):not(#nc-nr1):not(#nc-nr2):not(#nc-nr3):not(#nc-nr4):not(#nc-nr5):not(#nc-nr6):not(#nc-nr7):not(#nc-nr8):not(#nc-nr9):not(#nc-nr10):not(#nc-nr11):not(#nc-nr12):not(#nc-nr13):not(#nc-nr14):not(#nc-nr15):not(#nc-nr16):not(#nc-nr17):not(#nc-nr18):not(#nc-nr19):not(#nc-nr20):not(#nc-nr21):not(#nc-nr22):not(#nc-nr23):not(#nc-nr24):not(#nc-nr25):not(#nc-nr26):not(#nc-nr27):not(#nc-nr28):not(#nc-nr29):not(#nc-nr30):not(#nc-nr31):not(#nc-nr32):not(#nc-nr33):not(#nc-nr34):not(#nc-nr35):not(#nc-nr36):not(#nc-nr37):not(#nc-nr38):not(#nc-nr39)::before{ top: calc(var(--nv-t, 96px) - 27px) !important; height: calc(100vh - var(--nv-t, 96px)) !important; }
+  html body:not(.word-page) main.has-mega.wm-banded.has-foot-band .page-rows > .movement.m--latest > .movement-body > .wrap > .card--mega.card--row-big:not(#nc-nr0):not(#nc-nr1):not(#nc-nr2):not(#nc-nr3):not(#nc-nr4):not(#nc-nr5):not(#nc-nr6):not(#nc-nr7):not(#nc-nr8):not(#nc-nr9):not(#nc-nr10):not(#nc-nr11):not(#nc-nr12):not(#nc-nr13):not(#nc-nr14):not(#nc-nr15):not(#nc-nr16):not(#nc-nr17):not(#nc-nr18):not(#nc-nr19):not(#nc-nr20):not(#nc-nr21):not(#nc-nr22):not(#nc-nr23):not(#nc-nr24):not(#nc-nr25):not(#nc-nr26):not(#nc-nr27):not(#nc-nr28):not(#nc-nr29):not(#nc-nr30):not(#nc-nr31):not(#nc-nr32):not(#nc-nr33):not(#nc-nr34):not(#nc-nr35):not(#nc-nr36):not(#nc-nr37):not(#nc-nr38):not(#nc-nr39){ --rows-h: calc(100svh - 69px - 81px) !important; }
+}

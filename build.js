@@ -339,7 +339,9 @@ function opBand(currentKey = '') {
   // (Subscribe out of the band since, to the banner pinned to the window's foot — "Remove subscribe from top band. Place
   // in a banner at the bottom of the site", 2026-10-28: subBanner)
   // (and back in it since, before Store, the banner gone — "Remove subscribe banner, add back next to Store", 2026-10-28)
-  const nav = [`<a class="rail-top__a" href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<span class="rail-top__a rail-top__store">Store<span class="rail-top__soon"> (Coming Soon)</span></span>`]
+  // (and Store out of it since — "Remove the store from nav", 2026-12-01; the nav's box kept as wide as it stood with it,
+  // style.css THE NAV WITHOUT STORE)
+  const nav = [`<a class="rail-top__a" href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`]
     .concat(ar ? [`<a class="rail-top__a" href="${escapeHtml(ar.href)}"${cur('archive')}>Archive</a>`] : [])
     .concat(ab ? [`<a class="rail-top__a" href="${escapeHtml(ab.href)}"${cur('about')}>About</a>`] : [])
     .join('<span class="rail-top__sep">, </span>');
@@ -349,7 +351,7 @@ function opBand(currentKey = '') {
     // (today's date at the band's left — "add a Tuesday, November 2, 2026 date Garamond to the left side of the top band",
     // 2026-11-03: the build's day here, the reader's own set on load, latest-rail.js; style.css THE DATE IN THE BAND)
     + `<time class="op-date">${new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric', timeZone: 'America/New_York' }).replace(/\//g, '.')}</time>`
-    + (TLM_WORDS ? `<a class="rail-tlm" href="#top" aria-label="${escapeHtml(SITE_TAGLINE)}" style="--rl-lwt: ${tlmLineW().toFixed(4)}"><span class="rail-tlm__g">The Last Magazine</span></a>` : '')
+    + (TLM_WORDS ? `<a class="rail-tlm" href="#top" aria-label="${escapeHtml(SITE_TAGLINE)}" style="--rl-lwt: ${tlmLineW().toFixed(4)}"><span class="rail-tlm__g">The Young American Magazine</span></a>` : '')
     // (THE NEW CRITIC in THE LAST MAGAZINE's place since, as tall, coming in as it goes over the last fifth of the
     // opening name's climb out of the window — "Over the last 20% of the new critic disappearing, have the last magazine
     // fade out in the nav band and be replaced by THE NEW CRITIC, same height", 2026-10-15; style.css THE NAME INTO THE
@@ -992,7 +994,7 @@ const BUILD_STAMP = crypto.createHash('sha1')
   .digest('hex').slice(0, 8);
 const FEED_URL = 'https://www.thenewcritic.com/feed';
 const SITE_NAME = 'The New Critic';
-const SITE_TAGLINE = 'The Last Magazine';
+const SITE_TAGLINE = 'The Young American Magazine';
 // THE COLUMN'S SIDE (2026-10-09): every section's column on this side of the
 // page, 'l' or 'r' — the root carries it as rail-side-l / rail-side-r for the
 // rules that differ by side (style.css). On the right again since "Move The
@@ -2430,7 +2432,7 @@ function bandDeks(m) {
     // user's word): the magazine's line is the About link now, first,
     // and the list stands centred in the band (style.css)
     const about = by('about');
-    const tlm = about ? a({ ...about, label: 'The Last Magazine' }) : '';
+    const tlm = about ? a({ ...about, label: 'The Young American Magazine' }) : '';
     return [tlm, a(by('archive')), '<span class="nav-links-dead">Events</span>', `<span class="nav-links-dead">Store (Coming Soon)</span>`].filter(Boolean).join(BAND_SEP);
   }
   const list = m === 'contra' ? CONTRA_CATEGORIES : RAIL_CATEGORIES;
@@ -2448,7 +2450,7 @@ function bandDate() {
 // charcoal of its own under the head band. It is back in the band's
 // middle, 2026-09-23, and the seam is struck — renderSectionBand.)
 function mastheadLine() {
-  return `<a href="./">The Last Magazine</a>
+  return `<a href="./">The Young American Magazine</a>
       <span>${bandDate()}</span>`;
 }
 // EVERY BAND READS IN THREE SLOTS, and the same three everywhere:
@@ -2479,7 +2481,7 @@ function bandName(html) {
 // THE BAND'S NAMES DO LINK, and to the TOP of the front page (#top is
 // the id on .page-rows), since the band is the one place the name is
 // furniture a reader steers by rather than a masthead.
-const TYAM_LINK = '<a href="./#top">The Last Magazine</a>';
+const TYAM_LINK = '<a href="./#top">The Young American Magazine</a>';
 // The section's own line, in the courier at the right.
 const BAND_LINES = {
   essays: 'The Greatest Writing on Gen Z',
@@ -2614,7 +2616,7 @@ function bandUnder() {
   const ab = by('about'), ar = by('archive');
   const sep = '<span class="band-under__sep">, </span>';
   const tlm = ab ? `<a class="band-under__a band-under__tlm" href="${escapeHtml(ab.href)}">${escapeHtml(SITE_TAGLINE)}</a>` : `<span class="band-under__tlm">${escapeHtml(SITE_TAGLINE)}</span>`;
-  const nav = [`<a class="band-under__a" href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<span class="band-under__a">Store (Coming Soon)</span>`]
+  const nav = [`<a class="band-under__a" href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`] // (no Store, as the band's: 2026-12-01)
     .concat(ar ? [`<a class="band-under__a" href="${escapeHtml(ar.href)}">Archive</a>`] : [])
     .concat(ab ? [`<a class="band-under__a" href="${escapeHtml(ab.href)}">About</a>`] : []).join(sep);
   const soc = [
@@ -2700,7 +2702,7 @@ function renderSectionBand(m, { mid = '', currentKey = '', bareMid = false, home
     // it has the middle to itself.
     // (on the front page the band holds only THE LAST MAGAZINE, a line
     // and not a link, the links gone down to the strip: 2026-09-30)
-    const links = home ? '<span class="band-inert">The Last Magazine</span>'
+    const links = home ? '<span class="band-inert">The Young American Magazine</span>'
       : currentKey
       ? bandDeks(m).replace(`<a href="${currentKey}.html">`, `<a href="${currentKey}.html" aria-current="page">`)
       : bandDeks(m);
@@ -2708,7 +2710,7 @@ function renderSectionBand(m, { mid = '', currentKey = '', bareMid = false, home
     // too (bareMid still keeps their own line out of it): it gives its
     // seat to the band's miniature THE NEW CRITIC as the big name goes
     // under the band (src/band-mark.js).
-    return `<nav class="section-band section-band--three section-band--head" aria-label="The Last Magazine">
+    return `<nav class="section-band section-band--three section-band--head" aria-label="The Young American Magazine">
     ${bandName('')}
     <p class="band-deks band-dek">${mid && !bareMid ? `<span>${escapeHtml(mid)}</span>` : ''}</p>
     <p class="band-deks">${links}</p>
