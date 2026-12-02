@@ -17945,7 +17945,7 @@ html:not(#nc-sp):not(#nc-sp):not(#nc-sp):not(#nc-sp):not(#nc-sp):not(#nc-sp):not
   white-space: pre !important; vertical-align: baseline !important;
 }
 html:not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl) body main .op-band > a.rail-tlm .rail-tlm__g{
-  font-family: neue-haas-grotesk-text, "Helvetica Neue", Arial, sans-serif !important; font-style: italic !important;
+  font-family: neue-haas-grotesk-text, "Helvetica Neue", Arial, sans-serif !important; font-style: normal !important; 
   font-size: 12.7px !important; letter-spacing: 0.81px !important; text-transform: uppercase !important;
   font-variation-settings: "wght" 500 !important; font-weight: 400 !important;
 }
