@@ -34966,6 +34966,8 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
    around and between them — its title, byline and dek; its picture, the
    room under the band; the opening of its text —
    both word columns on their middles. A phone keeps its one column.
+   (the three columns even again since, each picture no wider than its third —
+   "Make all columns the same width, sacrifice image width if necessary")
    (the charcoal gone since, both word columns the page's white — "Remove the
    charcoal on the body", "Make the backgrounds of both columns the color of
    the background")
@@ -34986,7 +34988,8 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
 .tri-list{ display: none; }
 /* (the ground a shade under white, the title's and the text's columns white on it — "Make the background color a
    slgihtly darker white. Keep columns white") */
-:root{ --tri-ground: #F3F2EE; }
+:root{ --tri-ground: #FDFDFB; }
+/* (the old light cream again since, ground and columns alike — "Revert background and column color to old light cream") */
 @media (min-width: 1024px) {
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .movement.m--latest > .movement-body > .wrap,
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .movement.m--latest > .movement-body > .row-divider,
@@ -35014,14 +35017,14 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
     --tri-bw: calc(304px + (100vw - 1024px) * 0.149);
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri {
-    display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 0; align-items: center; padding: 0 27px; margin: 0;
     background: transparent; color: #121417;
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-head {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; min-width: 0; padding: 0 54px; container-type: inline-size;
-    align-self: stretch; background: #fff;
+    align-self: stretch; background: var(--tri-ground);
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-title {
     font-family: garamond-premier-pro, "Playfair Display", Georgia, serif;
@@ -35044,10 +35047,9 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
      pictures stood; a square too wide for that is a smaller square, as the rows' was) */
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-pic {
     display: block; line-height: 0; overflow: hidden;
-    --tri-pa: min(var(--tri-h) * var(--tri-ar, 1), var(--tri-pw));
-    width: var(--tri-pa); height: var(--tri-h);
+    width: min(var(--tri-h) * var(--tri-ar, 1), 100%); height: var(--tri-h); justify-self: center;
   }
-  html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri--contra .tri-pic { width: min(var(--tri-h), var(--tri-pw)); height: min(var(--tri-h), var(--tri-pw)); }
+  html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri--contra .tri-pic { width: min(var(--tri-h), 100%); height: auto; aspect-ratio: 1; }
   /* (turning about row by row — "Alternate left and right for tryptich columns": the first title at the left, the
      next at the right, its text at the left) */
   /* (27 between one post and the next — "Should be 27px gap between posts") */
@@ -35063,7 +35065,7 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-body {
     min-width: 0; align-self: stretch; contain: size; box-sizing: border-box; overflow: hidden;
     display: flex; flex-direction: column; justify-content: safe center; padding: 54px;
-    background: #fff; color: #121417;
+    background: var(--tri-ground); color: #121417;
     font-family: neue-haas-grotesk-text, "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 13px; line-height: 19.2px; letter-spacing: 0.065px;
     font-variation-settings: "wght" 500; text-align: justify; hyphens: auto;
@@ -35092,4 +35094,11 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
     --tri-pw: calc(789px + (100vw - 1440px) * 0.5833);
     --tri-bw: calc(366px + (100vw - 1440px) * 0.2958);
   }
+}
+
+/* (the top band and the page behind the opening on the triptych's ground too — "Include top band in background color
+   change") */
+@media (min-width: 1024px) {
+  html:not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg).has-mega:not(.is-archive):not(.is-about) { background: var(--tri-ground) !important; }
+  html:not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg):not(#nc-tg) body:not(.archive-page):not(.about-page) main.has-mega .op-track > .op-band.op-band { background: var(--tri-ground) !important; }
 }
