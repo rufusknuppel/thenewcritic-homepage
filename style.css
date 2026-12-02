@@ -35710,3 +35710,8 @@ html:not(#nc-ln):not(#nc-ln):not(#nc-ln):not(#nc-ln):not(#nc-ln):not(#nc-ln):not
     animation: nc-tri-rule linear both; animation-timeline: --tri-v; animation-range: exit 0% exit 100%;
   }
 }
+/* (THE POSTS 81 APART — "Make distance between posts 27px*3", 2026-12-02: three 27s between one post's foot and the next
+   one's top, where there was one) */
+@media (min-width: 1024px){
+html:not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp):not(#nc-gp) body:not(.archive-page):not(.about-page) main.has-mega .tri-list > .tri + .tri{ margin-top: 81px !important; }
+}
