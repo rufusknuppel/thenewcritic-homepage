@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=44a6143f">
+<link rel="stylesheet" href="style.css?v=71433a00">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13512,25 +13512,7 @@ window.ncOpenH = function () {
     var cur = parseFloat(list.style.marginTop) || 0;
     var at = list.getBoundingClientRect().top - track.getBoundingClientRect().top - cur;
     var bs = getComputedStyle(band), ts = getComputedStyle(track);
-    var cn = document.querySelector('main.has-mega a.content-name'), cs = cn && getComputedStyle(cn);
-    var held = function (c) { return c && c.animationName.indexOf('nc-cn-ride') >= 0; };
-    var overN = 0;
-    if (held(cs)) {
-      var main = cn.offsetParent, cy = main ? -Math.round(main.getBoundingClientRect().top + scrollY) + 'px' : '';
-      if (cy && cn.style.getPropertyValue('--cn-y') !== cy) cn.style.setProperty('--cn-y', cy);
-      var top = 1e9, inkTop = 1e9;
-      [].forEach.call(cn.querySelectorAll('svg'), function (sv) {
-        var r = sv.getBoundingClientRect();
-        if (!r.height) return;
-        top = Math.min(top, r.top);
-        [].forEach.call(sv.querySelectorAll('path'), function (pa) { if (getComputedStyle(pa).display !== 'none') inkTop = Math.min(inkTop, pa.getBoundingClientRect().top); });
-      });
-      var over = top < 1e9 && inkTop < 1e9 ? Math.max(0, Math.ceil(top - inkTop)) + 'px' : '';
-      if (over && cn.style.getPropertyValue('--cn-over') !== over) cn.style.setProperty('--cn-over', over);
-      overN = parseFloat(over) || 0;
-    }
-    var under = held(cs) ? cn.offsetHeight + overN : 0;
-    var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight + under - at);
+    var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight - at);
     if (mt !== cur) list.style.marginTop = mt + 'px';
   };
   var trim = function () {
@@ -13583,14 +13565,6 @@ window.ncOpenH = function () {
     if (band.style.getPropertyValue('--secs-in') !== secsIn + 'px') band.style.setProperty('--secs-in', secsIn + 'px');
   };
   var run = function () { trim(); seat(); tlm(); };
-  var cnHide = function () {
-    var cn = document.querySelector('main.has-mega a.content-name');
-    if (!cn || getComputedStyle(cn).animationName.indexOf('nc-cn-ride') < 0) { if (cn) cn.classList.remove('tri-gone'); return; }
-    var gone = list.getBoundingClientRect().bottom < cn.getBoundingClientRect().bottom;
-    if (gone !== cn.classList.contains('tri-gone')) cn.classList.toggle('tri-gone', gone);
-  };
-  var cnT = false;
-  addEventListener('scroll', function () { if (!cnT) { cnT = true; requestAnimationFrame(function () { cnT = false; cnHide(); }); } }, { passive: true });
   run();
   addEventListener('load', run);
   addEventListener('newcritic:fitdone', run);
