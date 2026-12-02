@@ -68,8 +68,10 @@
       return r > l ? { l: l, r: r } : null;
     };
     var bl = band.getBoundingClientRect().left, n = ink(nm), b = ink(bd);
-    if (!n || !b) return;
-    var navIn = Math.round(n.r - bl), secsIn = Math.round(b.r - b.l + 27);
+    if (!n) return;
+    // (no bird at the right since — "Remove the bird from the right": the five land at 27 from the right, as the name
+    // does at the left)
+    var navIn = Math.round(n.r - bl), secsIn = b ? Math.round(b.r - b.l + 27) : 0;
     if (band.style.getPropertyValue('--nav-in') !== navIn + 'px') band.style.setProperty('--nav-in', navIn + 'px');
     if (band.style.getPropertyValue('--secs-in') !== secsIn + 'px') band.style.setProperty('--secs-in', secsIn + 'px');
   };

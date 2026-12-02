@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=36590109">
+<link rel="stylesheet" href="style.css?v=03450bd2">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13559,8 +13559,8 @@ window.ncOpenH = function () {
       return r > l ? { l: l, r: r } : null;
     };
     var bl = band.getBoundingClientRect().left, n = ink(nm), b = ink(bd);
-    if (!n || !b) return;
-    var navIn = Math.round(n.r - bl), secsIn = Math.round(b.r - b.l + 27);
+    if (!n) return;
+    var navIn = Math.round(n.r - bl), secsIn = b ? Math.round(b.r - b.l + 27) : 0;
     if (band.style.getPropertyValue('--nav-in') !== navIn + 'px') band.style.setProperty('--nav-in', navIn + 'px');
     if (band.style.getPropertyValue('--secs-in') !== secsIn + 'px') band.style.setProperty('--secs-in', secsIn + 'px');
   };
