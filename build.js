@@ -376,7 +376,7 @@ function opBand(currentKey = '') {
     // (the date back for a minute, between the nav and the five — "Bring back date, centered between the nav and the
     // sections" — and gone again, "Remove date", 2026-12-01)
     + `<nav class="op-secs" aria-label="Sections">${[['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']]
-      .map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep">, </span>')}${NAME_BIRD ? `<span class="op-secs__bird" aria-hidden="true">${NAME_BIRD.svg}</span>` : ''}</nav>`
+      .map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep">, </span>')}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
     + (TLM_WORDS ? `<a class="rail-tlm" href="#top" aria-label="${escapeHtml(SITE_TAGLINE)}" style="--rl-lwt: ${tlmLineW().toFixed(4)}"><span class="rail-tlm__g">The Young American’s Magazine</span></a>` : '')
     // (THE NEW CRITIC in THE LAST MAGAZINE's place since, as tall, coming in as it goes over the last fifth of the
     // opening name's climb out of the window — "Over the last 20% of the new critic disappearing, have the last magazine
