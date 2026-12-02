@@ -7,6 +7,11 @@
 (function () {
   var list = document.querySelector('main.has-mega .tri-list');
   if (!list) return;
+  // (every post as wide as the first — "Make all posts the same width as top post. do this by expanding title and body
+  // text columns": the first post's picture shape on the list, each row's side columns making up its own picture's
+  // shortfall; style.css ONE WIDTH FOR EVERY POST)
+  var first = list.querySelector('.tri');
+  if (first) list.style.setProperty('--tri-ar0', first.style.getPropertyValue('--tri-ar') || '1');
   var seat = function () {
     if (innerWidth < 1024) { list.style.removeProperty('margin-top'); return; }
     var band = document.querySelector('main.has-mega .op-band'), track = band && band.offsetParent;
