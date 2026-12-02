@@ -365,7 +365,11 @@ function opBand(currentKey = '') {
     + `<div class="rail-top"><div class="rail-top__nav">${nav}</div></div>`
     // (today's date at the band's left — "add a Tuesday, November 2, 2026 date Garamond to the left side of the top band",
     // 2026-11-03: the build's day here, the reader's own set on load, latest-rail.js; style.css THE DATE IN THE BAND)
-    + `<time class="op-date">${new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric', timeZone: 'America/New_York' }).replace(/\//g, '.')}</time>`
+    // (the date gone since, the sections in its place, in the metas' Neue, each to its first post on the front page —
+    // "Remove the date. Replace with Latest, Essays, Postscript, Contra, Editors' Picks in Neue", 2026-12-01; build.js
+    // triHtml's ids, style.css THE SECTIONS IN THE BAND)
+    + `<nav class="op-secs" aria-label="Sections">${[['latest', 'The Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Editors’ Picks']]
+      .map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep">, </span>')}</nav>`
     + (TLM_WORDS ? `<a class="rail-tlm" href="#top" aria-label="${escapeHtml(SITE_TAGLINE)}" style="--rl-lwt: ${tlmLineW().toFixed(4)}"><span class="rail-tlm__g">The Young American Magazine</span></a>` : '')
     // (THE NEW CRITIC in THE LAST MAGAZINE's place since, as tall, coming in as it goes over the last fifth of the
     // opening name's climb out of the window — "Over the last 20% of the new critic disappearing, have the last magazine
@@ -4419,6 +4423,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     if (p.boxZoom) v.push(`--tri-z: ${+p.boxZoom}`, `--tri-o: ${escapeHtml(p.boxPos || '50% 50%')}`);
     return v.length ? ` style="${v.join('; ')}"` : '';
   };
+  const triFirst = new Map(SECTIONS.map((sec) => [sec.posts[0], sec.key]));
   const triHtml = `<div class="tri-list">${SECTIONS.flatMap((sec) => sec.posts).map((p, i) => {
     const d = /_(\d+)x(\d+)\.[a-z]+$/i.exec(decodeURIComponent(p.image || ''));
     const ar = d && +d[1] > 0 && +d[2] > 0 ? Math.min(1.6, Math.max(0.6, +d[1] / +d[2])) : 1;
@@ -4432,7 +4437,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     const href = escapeHtml(p.link);
     // (the picture's shape by its kind, as the rows had it: a review square, a postscript 4:5, an essay its own)
     const k = kindOf(p);
-    return `<article class="tri tri--${k}${i % 2 ? ' tri--odd' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${triFirst.has(p) ? ` id="tri-${triFirst.get(p)}"` : ''} class="tri tri--${k}${i % 2 ? ' tri--odd' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head">${p.kicker ? `<p class="tri-kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}<a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}<p class="tri-when">${on ? `<span>${escapeHtml(on)}</span>` : ''}${on && sec ? '<span class="tri-sep"> · </span>' : ''}${sec ? `<a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a>` : ''}</p>${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 34vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}>` : ''}</a>
     <div class="tri-body">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>

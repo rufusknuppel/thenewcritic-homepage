@@ -1,7 +1,7 @@
 // THE TRIPTYCH SEATED AND TRIMMED (2026-12-01; build.js triHtml, style.css THE TRIPTYCH).
 // From 1024 up the front page's posts stand as .tri rows: title | picture | text. Two things CSS can't do:
 // - SEAT: the list's top on the band's foot, the way the first row stood under it, so the first picture starts at the band's
-//   foot. The band is sticky in .op-track, so its place in the track is its offsetTop.
+//   foot. The band is sticky in .op-track, so its place in the track is its top margin.
 // - TRIM: each text column holds the paragraphs that fit beside the picture, the last cut at a word with an ellipsis
 //   at the column's foot — the column on its middle, nothing clipped.
 (function () {
@@ -13,7 +13,10 @@
     if (!band || !track) return;
     var cur = parseFloat(list.style.marginTop) || 0;
     var at = list.getBoundingClientRect().top - track.getBoundingClientRect().top - cur;
-    var mt = Math.round(band.offsetTop + band.offsetHeight - at);
+    // (its place in the track by its own margin, not offsetTop: a stuck band's offsetTop carries the stick, and the list
+    // was thrown thousands down once the reader had scrolled; the band is the track's one child)
+    var bs = getComputedStyle(band), ts = getComputedStyle(track);
+    var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight - at);
     if (mt !== cur) list.style.marginTop = mt + 'px';
   };
   var trim = function () {
@@ -48,7 +51,21 @@
       }
     });
   };
-  var run = function () { trim(); seat(); };
+  // (THE SECTIONS LAND BETWEEN THE NAME AND THE NAV — "Shift the latest chunk on scroll so that it lands centered between
+  // wordmark and nav items": the band's five slide with the nav as the band pins, to the middle of the room between the
+  // name's end and the nav's start where the nav lands, 27 off the window's right; --secs-dx, style.css)
+  var secs = function () {
+    var band = document.querySelector('main.has-mega .op-band'), nm = band && band.querySelector(':scope > a.op-tnc');
+    var as = band ? band.querySelectorAll('.rail-top__nav .rail-top__a') : [];
+    if (!nm || !as.length) return;
+    var rg = document.createRange();
+    rg.setStartBefore(as[0]); rg.setEndAfter(as[as.length - 1]);
+    var navW = rg.getBoundingClientRect().width, W = document.documentElement.clientWidth;
+    var nameR = nm.getBoundingClientRect().right - band.getBoundingClientRect().left;
+    var dx = Math.round((nameR + (W - 27 - navW)) / 2 - W / 2);
+    if (band.style.getPropertyValue('--secs-dx') !== dx + 'px') band.style.setProperty('--secs-dx', dx + 'px');
+  };
+  var run = function () { trim(); seat(); secs(); };
   run();
   addEventListener('load', run);
   addEventListener('newcritic:fitdone', run);
@@ -61,6 +78,24 @@
     if (bd) { ro.observe(bd); if (bd.offsetParent) ro.observe(bd.offsetParent); }
   }
   [300, 1000, 2500].forEach(function (ms) { setTimeout(run, ms); });
+  // (arriving at a section from another page — the band's five, ./#tri-essays — the opening's own scroll to the top runs
+  // after the browser's jump: go to the post once the page has settled, under the pinned band, then leave the hand be)
+  var want = /^#tri-[a-z]+$/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null;
+  if (want) {
+    // (the page still grows and shifts as it settles: go again a few times in the first seconds, till the hand moves)
+    var held = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { addEventListener(ev, function () { held = true; }, { passive: true, once: true }); });
+    var go = function () {
+      if (held) return;
+      run();
+      var html = document.documentElement, sb = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      want.scrollIntoView({ block: 'start' });
+      html.style.scrollBehavior = sb;
+    };
+    addEventListener('newcritic:fitseated', function () { setTimeout(go, 50); });
+    [600, 1500, 3000, 5000].forEach(function (ms) { setTimeout(go, ms); });
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
   var t = 0;
   addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 150); });
