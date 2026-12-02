@@ -35488,3 +35488,11 @@ html:not(#nc-ty):not(#nc-ty):not(#nc-ty):not(#nc-ty):not(#nc-ty):not(#nc-ty):not
     padding-right: max(40.5px, calc((var(--tri-side, var(--tri-s)) - var(--tri-s)) / 2 + 40.5px)) !important;
   }
 }
+/* (the title column's contents kept to its old width the same way, on its middle, the column all charcoal — "Keep the
+   width of the title column the same way, but no different colored background") */
+@media (min-width: 1024px){
+  html:not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip):not(#nc-strip) body:not(.archive-page):not(.about-page) main.has-mega .tri > .tri-head{
+    padding-left: max(54px, calc((var(--tri-side, var(--tri-s)) - var(--tri-s)) / 2 + 54px)) !important;
+    padding-right: max(54px, calc((var(--tri-side, var(--tri-s)) - var(--tri-s)) / 2 + 54px)) !important;
+  }
+}
