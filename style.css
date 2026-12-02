@@ -35010,6 +35010,12 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
     /* (13.5 short of the room from the band's foot to the window's — "Posts should be 13.5px shorter than distance
        between bottom of top band and bottom of site") */
     --tri-h: calc(100svh - var(--opb-h, 69px) - 13.5px);
+    /* (the title's and the text's columns a fifth of the window, 240 to 400; the picture as wide as its shape asks at
+       the posts' one height, up to what the two columns and the 27s leave; a narrower picture centres the row, the
+       rest to the outer edges — "Make side columns narrower, and images variable widths, and add padding to outer
+       edges when necessary") */
+    --tri-s: clamp(240px, 20vw, 400px);
+    --tri-room: calc(100vw - 54px - 2 * var(--tri-s));
     /* (the picture and the text column as wide as the rows' were, read off them at 1024, 1440 and 1920 — 483 / 789 /
        1069 and 304 / 366 / 508 — and drawn straight between — "Columns should keep width from old state of site"; the
        title and text columns even either side of it since, "Columns should be equal width"; --tri-bw unused) */
@@ -35017,7 +35023,7 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
     --tri-bw: calc(304px + (100vw - 1024px) * 0.149);
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri {
-    display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid !important; grid-template-columns: var(--tri-s) auto var(--tri-s); justify-content: center;
     column-gap: 0; align-items: center; padding: 0 27px; margin: 0;
     background: transparent; color: #121417;
   }
@@ -35047,11 +35053,11 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
      pictures stood; a square too wide for that is a smaller square, as the rows' was) */
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-pic {
     display: block; line-height: 0; overflow: hidden;
-    width: min(var(--tri-h) * var(--tri-ar, 1), 100%); height: var(--tri-h); justify-self: center;
+    width: min(var(--tri-h) * var(--tri-ar, 1), var(--tri-room)); height: var(--tri-h);
   }
   /* (a review as tall as the rest since, its square given up where the third is narrower — "Keep all images the same
      height") */
-  html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri--contra .tri-pic { width: min(var(--tri-h), 100%); height: var(--tri-h); }
+  html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri--contra .tri-pic { width: min(var(--tri-h), var(--tri-room)); height: var(--tri-h); }
   /* (turning about row by row — "Alternate left and right for tryptich columns": the first title at the left, the
      next at the right, its text at the left) */
   /* (27 between one post and the next — "Should be 27px gap between posts") */
