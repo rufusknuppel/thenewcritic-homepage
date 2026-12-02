@@ -34966,6 +34966,12 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
    around and between them — its title, byline and dek; its picture, the
    room under the band; the opening of its text —
    both word columns on their middles. A phone keeps its one column.
+   (the charcoal gone since, both word columns the page's white — "Remove the
+   charcoal on the body", "Make the backgrounds of both columns the color of
+   the background")
+   (the title's and the text's words 54 off the picture and 54 off their other
+   sides — "Padding between title text and image and body text and image should
+   be 54px. should also match on other sides")
    (three even columns since, the text's against the picture and its words
    centred — "Want charcoal to connect to image", "Columns should be equal
    width", "Text should be centered in columns" — the block on the column's middle, its lines still justified, "Body text should remain justified"; "Columns should sit 27px
@@ -35005,13 +35011,13 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
     --tri-bw: calc(304px + (100vw - 1024px) * 0.149);
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri {
-    display: grid !important; grid-template-columns: minmax(0, 1fr) var(--tri-pw) minmax(0, 1fr);
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     column-gap: 0; align-items: center; padding: 0 27px; margin: 0;
     background: #fff; color: #121417;
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-head {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; min-width: 0; padding: 0 27px; container-type: inline-size;
+    text-align: center; min-width: 0; padding: 0 54px; container-type: inline-size;
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-title {
     font-family: garamond-premier-pro, "Playfair Display", Georgia, serif;
@@ -35029,7 +35035,15 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
     margin: 27px 0 0; font-family: garamond-premier-pro, "EB Garamond", Garamond, serif;
     font-style: italic; font-size: 17.5px; line-height: 21px; text-wrap: balance;
   }
-  html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-pic { display: block; line-height: 0; height: var(--tri-h); overflow: hidden; }
+  /* (the picture by its kind — "vary width based on image size, like in old repos. Square for contra, portrait for
+     postscript, variable width for essays": as tall as the room, as wide as its shape asks, no wider than the rows'
+     pictures stood; a square too wide for that is a smaller square, as the rows' was) */
+  html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-pic {
+    display: block; line-height: 0; overflow: hidden;
+    --tri-pa: min(var(--tri-h) * var(--tri-ar, 1), var(--tri-pw));
+    width: var(--tri-pa); height: var(--tri-h);
+  }
+  html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri--contra .tri-pic { width: min(var(--tri-h), var(--tri-pw)); height: min(var(--tri-h), var(--tri-pw)); }
   /* (turning about row by row — "Alternate left and right for tryptich columns": the first title at the left, the
      next at the right, its text at the left) */
   /* (27 between one post and the next — "Should be 27px gap between posts") */
@@ -35043,9 +35057,9 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
     transition: filter 0.3s ease;
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-body {
-    min-width: 0; align-self: stretch; height: var(--tri-h); box-sizing: border-box; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: safe center; padding: 27px;
-    background: #121417; color: #FDFDFB;
+    min-width: 0; align-self: stretch; contain: size; box-sizing: border-box; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: safe center; padding: 54px;
+    background: transparent; color: #121417;
     font-family: neue-haas-grotesk-text, "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 13px; line-height: 19.2px; letter-spacing: 0.065px;
     font-variation-settings: "wght" 500; text-align: justify; hyphens: auto;
@@ -35063,6 +35077,9 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
 }
 @media (hover: hover) and (min-width: 1024px) {
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-pic:hover img { filter: var(--nc-pic-lit, brightness(0.8)); }
+  /* (the site's link hover rings a hovered link in the paper's colour, 5.4 wide: on the picture's link it opened a seam
+     between the charcoal and the picture — "This gap appears on hover") */
+  html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega a.tri-pic:hover, html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega a.tri-pic:focus-visible { box-shadow: none !important; outline: none !important; }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-title:hover, html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-by a:hover, html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-when a:hover { color: var(--nc-lit-ink, #5F9EA0); }
 }
 
