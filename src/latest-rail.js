@@ -3354,7 +3354,11 @@ window.ncOpenH = function () {
       // (54 for a moment, as the page's outer margins — "Have inner gaps match outer gaps" — and back, "Reduce gap between image and
       // title column to 40.5px", 2026-11-03)
       // (54 since, "Increase gap between images and title columns to 54px", 2026-11-03)
-      var dx = ox + (fq.left > tR ? fq.left - 54 - tR : tL < fq.right ? 0 : fq.right + 54 - tL);
+      // (on the front page from 1024 up as far from the picture as from the room's other end since — window.__ncRowB, centre():
+      // the room less the picture and the words, halved, 2026-12-01)
+      var gW = 54, RBw = window.__ncRowB;
+      if (RBw) gW = Math.max(27, (RBw.R - RBw.L - fq.width - (tR - tL)) / 2);
+      var dx = ox + (fq.left > tR ? fq.left - gW - tR : tL < fq.right ? 0 : fq.right + gW - tL);
       // (the body where it stood under the dek since, the rule gone — "Remove rules between deks and body", 2026-10-16)
       var ruleT = dkB + 27, dy = 0;
       var sv = dx.toFixed(2) + 'px 0px', tv = '0px ' + dy.toFixed(2) + 'px';
@@ -3718,6 +3722,13 @@ window.ncOpenH = function () {
     var ruleX = swR ? Math.round(swR.left - (window.innerWidth - swR.right)) : 0, colL = ruleX ? ruleX - 27 : 0;
     // (the rows' room 54 on into where the rule stood, its border gone, the rows 27 right on it — duo-panel-fit.js PIC_FAR, 2026-12-01)
     if (colL && !/(archive|about)-page/.test(document.body.className)) colL += 54;
+    // (the room's ends for the front page's rows: 27 from the window's left, and 54 short of the bird's left tip as it
+    // stands at rest, its drawing scaled by --nc-bird-k2 about its box's middle)
+    window.__ncRowB = null;
+    if (wide && swR && swR.width && colL && !/(archive|about)-page/.test(document.body.className)) {
+      var k2B = parseFloat(sw.style.getPropertyValue('--nc-bird-k2')) || 1;
+      window.__ncRowB = { L: 27, R: Math.round((swR.left + swR.right) / 2 - k2B * swR.width / 2 - 54) };
+    }
     // (the rows' slide stood down for the measure, as the ink's is: read mid-slide they centre on where they were, "Why is this uneven")
     var slid = [].slice.call(document.querySelectorAll('.page-rows > .movement.m--latest > .movement-body > .wrap.wrap--sec'));
     slid.forEach(function (el) { el.style.setProperty('transition', 'none', 'important'); });
@@ -3731,6 +3742,12 @@ window.ncOpenH = function () {
       // (a picture wider than tall holding its far edge where it stood, 27 off the rows' room, the title column out to the room's edge: "grow images wider by 27px and push title columns out by 27px", 2026-11-04; a square or a 4:5 keeps its shape, and its row its centre)
       if (pr.width > pr.height + 1) { L9 = Math.min(L9, pr.left - 27); R9 = Math.max(R9, pr.right + 27); }
       var dx = Math.round((27 + colL) / 2 - (L9 + R9) / 2 + was);
+      // (the front page's pictures against the room's ends since, 27 from the window's left or 54 short of the bird, the
+      // words on the middle of what is left, as far from the picture as from the room's other end — "Flip top post so image
+      // is on the left. I want 54px between bird and largest posts as exists on the other side of the bird. I want equal
+      // spacing now between edge of text and edge of image", 2026-12-01: window.__ncRowB, bandRule sets the words)
+      var RB = window.__ncRowB;
+      if (RB) dx = Math.round((pr.left < br.left ? RB.L - pr.left : RB.R - pr.right) + was);
       if (Math.abs(dx - was) < 0.5) return;
       c.__ncDx = dx; c.style.setProperty('translate', dx + 'px 0', 'important');
     });

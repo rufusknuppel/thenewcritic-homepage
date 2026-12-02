@@ -4074,7 +4074,9 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
         // words at the left again since, "Flip the top post so titles is on the left")
         // (the top post's words at the right for an afternoon — "Flip top post so title column is on the right" — and at the left
         // again since, "Flip top post", 2026-11-03)
-        const toR = ((j % 2 === 0) !== (RAIL_SIDE === 'r')) !== (COLUMN_AT === 'l');
+        // (the top post's picture at the left again since, its words toward the column, the rest alternating from it — "Flip
+        // top post so image is on the left", 2026-12-01)
+        const toR = !(((j % 2 === 0) !== (RAIL_SIDE === 'r')) !== (COLUMN_AT === 'l'));
         blocks.push(card(row[0], 'a', { solo: true, ka: 1, kb: 0.0001, alignR: toR, slide: toR ? 'r' : 'l' }));
       } else {
         // (a pair's two slide toward one another on its section's first
