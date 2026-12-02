@@ -367,8 +367,9 @@ function opBand(currentKey = '') {
     // 2026-11-03: the build's day here, the reader's own set on load, latest-rail.js; style.css THE DATE IN THE BAND)
     // (the date gone since, the sections in its place, in the metas' Neue, each to its first post on the front page —
     // "Remove the date. Replace with Latest, Essays, Postscript, Contra, Editors' Picks in Neue", 2026-12-01; build.js
-    // triHtml's ids, style.css THE SECTIONS IN THE BAND)
-    + `<nav class="op-secs" aria-label="Sections">${[['latest', 'The Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Editors’ Picks']]
+    // triHtml's ids, style.css THE SECTIONS IN THE BAND; "Latest, Essays, Postscript, Contra, Classics" since, the
+    // editors' picks called Classics)
+    + `<nav class="op-secs" aria-label="Sections">${[['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']]
       .map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep">, </span>')}</nav>`
     + (TLM_WORDS ? `<a class="rail-tlm" href="#top" aria-label="${escapeHtml(SITE_TAGLINE)}" style="--rl-lwt: ${tlmLineW().toFixed(4)}"><span class="rail-tlm__g">The Young American Magazine</span></a>` : '')
     // (THE NEW CRITIC in THE LAST MAGAZINE's place since, as tall, coming in as it goes over the last fifth of the
