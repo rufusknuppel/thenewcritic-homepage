@@ -35319,3 +35319,9 @@ html:not(#nc-ty):not(#nc-ty):not(#nc-ty):not(#nc-ty):not(#nc-ty):not(#nc-ty):not
 
 /* (THE PAPER A SHADE DARKER — "Make the background of the site slightly darker", 2026-12-02: the site's cream, #FDFDFB,
    to #F4F4F1 everywhere it stood — the page, the band, the name's ground, the foot — and the scripts' copies of it) */
+
+/* (THE TITLE COLUMN IN CHARCOAL — "Make the background of the title column charcoal", 2026-12-02: the title column
+   charcoal, its type in the paper's colour; the text column stays white) */
+@media (min-width: 1024px){
+  html:not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char):not(#nc-char) body:not(.archive-page):not(.about-page) main.has-mega .tri-head{ background: #121417 !important; color: #F4F4F1 !important; }
+}
