@@ -405,7 +405,9 @@ function siteFooter() {
   ].map(([href, label]) => `<a class="nc-foot__a" href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${label}</a>`).join(', ');
   return `<i class="nc-vr" aria-hidden="true"></i><i class="nc-vr nc-vr--2" aria-hidden="true"></i><footer class="nc-foot" aria-label="Colophon">`
     // (the name out of the colophon, the line of socials, copyright and Est. alone under its rule — "Remove the wordmark from the footer", 2026-11-05)
-    + `<div class="nc-foot__band"><p class="nc-foot__soc">${socials}</p><p class="nc-foot__copy"><span class="nc-foot__a">© The New Critic, Inc.</span></p><p class="nc-foot__est"><span class="nc-foot__a">Est. May 2025</span></p></div>`
+    + `<div class="nc-foot__band"><p class="nc-foot__soc">${socials}</p><p class="nc-foot__copy"><span class="nc-foot__a">The Young American’s Magazine</span></p><p class="nc-foot__est"><span class="nc-foot__a">© The New Critic, Inc.</span></p></div>`
+    // (the copyright at the right since, where Est. stood, and the middle The Young American's Magazine — "Replace EST
+    // with the copyright, replace copyright with The Young American's Magazine", 2026-12-01)
     // (the name back, under the line and mirrored top to bottom — "Add the wordmark back to the footer under the colophon but mirror it vertically", 2026-11-06)
     + `<a class="nc-foot__name nc-foot__name--under" href="#top" aria-label="${escapeHtml(SITE_NAME)}">${bandBlockWords()}</a>`
     + `</footer><script>(function(){var f=document.querySelector('.nc-foot');if(!f)return;[].slice.call(document.querySelectorAll('body > .nc-vr')).reverse().forEach(function(v){document.body.insertBefore(v,document.body.firstChild);});var seat=function(){`
