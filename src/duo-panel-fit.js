@@ -11879,6 +11879,8 @@
     return a;
   }
   var INK_SEL = 'a:not(.latest-cover):not(.latest-plate):not(.card-image-link):not(.swap-body)'
+    // (the party banner's link only turns white, no ink block behind it — "Should just flip text to white!", 2026-12-02)
+    + ':not(.party-banner__a)'
     + ':not(.ticker-cover-link):not(.latest-stack):not(.topbar-wordmark):not(.nav-wordmark-link)'
     // .has-hit is NOT excluded: it sits on the oversized wordmark LINK
     // (named out above) but also on .banner-name and .reprint-name,
