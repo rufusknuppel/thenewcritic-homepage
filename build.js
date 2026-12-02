@@ -308,6 +308,13 @@ function bandBlockWords(sp = NAME_SP) {
     + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}${NAME_BIRD ? NAME_BIRD.svg : ''}</span></span>`
     + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}</span></span></span>`;
 }
+// (the name with its bird after CRITIC, half a word space on, in place of between NEW and CRITIC — "Move critic to
+// the other side of bird in the top band", "Then move Critic over in the top band too", 2026-12-02)
+function birdAfterCritic(words) {
+  if (!NAME_BIRD) return words;
+  const after = NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--after"');
+  return words.replace(NAME_BIRD.svg, '').replace(/(<span class="tnc-words__grp[^"]*"><span class="tnc-words__row">)((?:(?!<span class="tnc-words__grp)[\s\S])*?<\/svg>)((?:(?!<span class="tnc-words__grp)[\s\S])*)$/, (m, a1, a2, a3) => a1 + a2 + after + a3);
+}
 function stampWords() {
   // (the hand-drawn letters as their drawing spaces them, NEW's gaps every word's; the words half as far apart again
   // as the drawing's own word space — "increase the space between the words by 50%", kept when the bars went — "But
@@ -372,7 +379,7 @@ function opBand(currentKey = '') {
     // the five's, which slides out to the bird; the date, in the metas' Neue, on the middle in the tagline's old slot,
     // the reader's own day set on load, tri-fit.js)
     // (the front page only; the Archive and About keep the nav in the left slot, currentKey set there)
-    + (currentKey ? `<div class="rail-top"><div class="rail-top__nav">${nav}</div></div>` : `<div class="rail-top"><div class="rail-top__nav rail-top__nav--tag"><a class="rail-top__a" href="${escapeHtml((ab && ab.href) || 'about.html')}">The Young American’s Magazine</a></div></div>`)
+    + (currentKey ? `<div class="rail-top"><div class="rail-top__nav">${nav}</div></div>` : `<div class="rail-top"><div class="rail-top__nav rail-top__nav--tag"><span class="rail-top__tag"><a class="rail-top__a" href="${escapeHtml((ab && ab.href) || 'about.html')}">The Young American’s Magazine</a></span><span class="rail-top__phone">${nav}</span></div></div>`)
     // (today's date at the band's left — "add a Tuesday, November 2, 2026 date Garamond to the left side of the top band",
     // 2026-11-03: the build's day here, the reader's own set on load, latest-rail.js; style.css THE DATE IN THE BAND)
     // (the date gone since, the sections in its place, in the metas' Neue, each to its first post on the front page —
@@ -387,7 +394,8 @@ function opBand(currentKey = '') {
     // opening name's climb out of the window — "Over the last 20% of the new critic disappearing, have the last magazine
     // fade out in the nav band and be replaced by THE NEW CRITIC, same height", 2026-10-15; style.css THE NAME INTO THE
     // BAND)
-    + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${bandBlockWords()}</a>`
+    // (the bird after CRITIC here too, the bird at the band's right gone — "Then move Critic over in the top band too", 2026-12-02)
+    + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${birdAfterCritic(bandBlockWords())}</a>`
     // (the name's bird at the band's top right once the band pins, the name at its left without it — "When band hits, move the
     // bird to the top right of the band, leaving just The New Critic in the top left", 2026-12-01; style.css THE BIRD AT THE
     // BAND'S RIGHT)
@@ -555,8 +563,15 @@ function contentNameBlock() {
   const tlmK = TLM_WORDS ? spacedWord('critic', LETTER_K).ar / tlmLineW() : 0;
   const words = !TLM_WORDS ? bandBlockWords() : bandBlockWords().replace(/(<span class="tnc-words__grp)("><span class="tnc-words__row">)((?:(?!<span class="tnc-words__grp)[\s\S])*)$/,
     (m, a1, a2, rest) => `${a1} tnc-words__grp--critic${a2}${rest.replace(/<\/span><\/span>$/, `</span><span class="content-name__tlm" aria-label="${escapeHtml(SITE_TAGLINE)}">${tlmWords()}</span></span>`)}`);
+  // (THE BIRD AFTER CRITIC — "Move critic to the other side of bird in the top band", 2026-12-02: the opening name
+  // reads THE NEW CRITIC and then the bird, half a word space after CRITIC, NEW to CRITIC a whole one; its line half a
+  // space longer for it, so it refits its room. The band's and the foot's names keep the bird between NEW and CRITIC)
+  const after = NAME_BIRD ? NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--after"') : '';
+  const words2 = !NAME_BIRD ? words : words.replace(NAME_BIRD.svg, '')
+    .replace(/(tnc-words__grp--critic"><span class="tnc-words__row">[\s\S]*?<\/svg>)/, (m) => m + after);
+  const lw = bandBlockLineW() + (NAME_BIRD ? 0.5 * NAME_SP * WM_SPACE : 0);
   return cn.replace('<a class="content-name content-name--stamp"', '<a class="content-name content-name--stamp content-name--block"')
-    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${bandBlockLineW().toFixed(4)}; --cn-lwb0: ${bandBlockLineW().toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words}</span></a>`);
+    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${lw.toFixed(4)}; --cn-lwb0: ${lw.toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words2}</span></a>`);
 }
 function contentName() {
   const TNC_MARK = TNC_BOX;
