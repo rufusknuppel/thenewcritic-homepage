@@ -34955,7 +34955,8 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
    both word columns on their middles. A phone keeps its one column.
    (the three columns even again since, each picture no wider than its third —
    "Make all columns the same width, sacrifice image width if necessary")
-   (the title's and the text's columns pure white on the cream since — "Make backgrounds of columns pure white")
+   (the title's and the text's columns pure white on the cream for a while — "Make backgrounds of columns pure white" —
+   and charcoal with white words since, "Make the background of both columns charcoal")
    (the charcoal gone since, both word columns the page's white — "Remove the
    charcoal on the body", "Make the backgrounds of both columns the color of
    the background")
@@ -35018,12 +35019,12 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-head {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; min-width: 0; padding: 0 54px; container-type: inline-size;
-    align-self: stretch; background: #fff;
+    align-self: stretch; background: #121417; color: #FDFDFB;
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-title {
     font-family: garamond-premier-pro, "Playfair Display", Georgia, serif;
     font-size: min(43.75px, 21cqi); line-height: 1; font-variation-settings: "wght" 500;
-    color: #121417; text-decoration: none; text-wrap: balance;
+    color: inherit; text-decoration: none; text-wrap: balance;
   }
   /* (the kicker on its own line over the title, in the byline's Neue, 27 over it — "Add the kickers in their own line
      of Neue above the titles") */
@@ -35069,7 +35070,7 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-body {
     min-width: 0; align-self: stretch; contain: size; box-sizing: border-box; overflow: hidden;
     display: flex; flex-direction: column; justify-content: safe center; padding: 54px;
-    background: #fff; color: #121417;
+    background: #121417; color: #FDFDFB;
     font-family: neue-haas-grotesk-text, "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 13px; line-height: 19.2px; letter-spacing: 0.065px;
     font-variation-settings: "wght" 500; text-align: justify; hyphens: auto;

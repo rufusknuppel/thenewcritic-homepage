@@ -17832,12 +17832,12 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-head {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; min-width: 0; padding: 0 54px; container-type: inline-size;
-    align-self: stretch; background: #fff;
+    align-self: stretch; background: #121417; color: #FDFDFB;
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-title {
     font-family: garamond-premier-pro, "Playfair Display", Georgia, serif;
     font-size: min(43.75px, 21cqi); line-height: 1; font-variation-settings: "wght" 500;
-    color: #121417; text-decoration: none; text-wrap: balance;
+    color: inherit; text-decoration: none; text-wrap: balance;
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-kick { padding-bottom: 27px; }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-sec--alone { padding-bottom: 27px; }
@@ -17871,7 +17871,7 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-body {
     min-width: 0; align-self: stretch; contain: size; box-sizing: border-box; overflow: hidden;
     display: flex; flex-direction: column; justify-content: safe center; padding: 54px;
-    background: #fff; color: #121417;
+    background: #121417; color: #FDFDFB;
     font-family: neue-haas-grotesk-text, "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 13px; line-height: 19.2px; letter-spacing: 0.065px;
     font-variation-settings: "wght" 500; text-align: justify; hyphens: auto;
