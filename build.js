@@ -282,11 +282,24 @@ function tlmWords() {
 // words half as far apart again as its word space, as the column's stamp had them; bandBlockWords)
 // (the words SP word spaces apart, half as far again by default; the opening's name a fifth further than the drawing's
 // since — NAME_SPACE, THE BIRD BETWEEN NEW AND CRITIC)
-const bandBlockLineW = (sp = 1.5) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE;
+// THE BIRD IN THE NAME (2026-12-01 — "Move the bird into the top wordmark", "Make it the same height", "As the letters", "Also
+// add it proportionally beside the top band too"): the column's swallow (assets/bird-column.svg, whose ink touches its box
+// on every side) drawn as a word of the name between NEW and CRITIC, as tall as the capitals, a word space either side; in
+// the opening's name and the band's small one alike, and counted in the line's width so each fits as before.
+const NAME_BIRD = (() => {
+  const f = path.join(__dirname, 'assets', 'bird-column.svg');
+  const own = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+  const vb = (own.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/) || []).slice(1).map(Number);
+  if (vb.length !== 2) return null;
+  const paths = (own.match(/<path\b[^>]*\/>/g) || []).map((pa) => pa.replace(/\sfill="[^"]*"/, '')).join('');
+  return { ar: vb[0] / vb[1], svg: `<svg class="tnc-bird" viewBox="0 0 ${vb[0]} ${vb[1]}" aria-hidden="true" focusable="false">${paths}</svg>` };
+})();
+const bandBlockLineW = (sp = 1.5) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
+  + (NAME_BIRD ? NAME_BIRD.ar + sp * WM_SPACE : 0);
 function bandBlockWords(sp = 1.5) {
   const w = (x) => spacedWord(x, LETTER_K).svg;
   return `<span class="tnc-words" style="--tw-space: ${(sp * WM_SPACE).toFixed(4)}">`
-    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}</span></span>`
+    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}${NAME_BIRD ? NAME_BIRD.svg : ''}</span></span>`
     + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}</span></span></span>`;
 }
 function stampWords() {
