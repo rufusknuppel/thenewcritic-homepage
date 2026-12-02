@@ -4653,7 +4653,8 @@ ${renderStampDefs()}
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- THE PARTY BANNER (2026-12-02 — "Add a 54px teal banner to the top of the site that says in Neue: Register for our
      party on January 9th in New York!"): style.css THE PARTY BANNER -->
-<p class="party-banner">Register for our party on January 9th in New York!</p>
+<p class="party-banner"><a class="party-banner__a" href="https://lu.ma" target="_blank" rel="noopener">Register for our party on January 9th in New York!</a></p>
+<!-- (the event's own Luma page still to come — the site's for now) -->
 
 <!-- (The site header — the wordmark — stands INSIDE the first
      movement now, under its band and the blue field: see

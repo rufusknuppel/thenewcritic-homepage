@@ -36,6 +36,10 @@
 //             CSS background-position, e.g. '50% 52.5%'
 
 module.exports = {
+  'big-time-college-football': {
+    // ("Use 'Sporting Memories' for kicker of College football post", 2026-12-02)
+    kicker: 'Sporting Memories',
+  },
   // (the paper above and below the drawing cropped out of the frame —
   // "Zoom to remove white border from most recent post", 2026-10-28: the
   // drawing stands from 5.5% to 93.6% of the scan's height; 1.18 at 47%
