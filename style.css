@@ -34998,7 +34998,7 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
     display: block !important; position: relative; z-index: 1; background: var(--tri-ground);
     /* (13.5 short of the room from the band's foot to the window's — "Posts should be 13.5px shorter than distance
        between bottom of top band and bottom of site") */
-    --tri-h: calc(100svh - var(--opb-h, 69px) - 13.5px - 27px); /* (54 shorter for a minute — "Reduce the height of the posts/columns by 54px" — and 27 since, "Reduce by 27px") */
+    --tri-h: calc(100svh - var(--opb-h, 69px) - 13.5px - 81px); /* (54 shorter — "Reduce the height of the posts/columns by 54px" — and 27 more, "Reduce by 27px", "Sorry, I meant another") */
     /* (the title's and the text's columns a fifth of the window, 240 to 400; the picture as wide as its shape asks at
        the posts' one height, up to what the two columns and the 27s leave; a narrower picture centres the row, the
        rest to the outer edges — "Make side columns narrower, and images variable widths, and add padding to outer
