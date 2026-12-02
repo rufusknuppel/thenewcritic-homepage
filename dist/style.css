@@ -18195,9 +18195,12 @@ html body > p.party-banner.party-banner > .party-banner__a--paid{ justify-self: 
 @media (max-width: 1023.98px){
   html body > p.party-banner.party-banner{ grid-template-columns: 1fr; height: 81px !important; align-content: center; row-gap: 6px; padding: 0 16px !important; }
   html body > p.party-banner.party-banner > .party-banner__a{ justify-self: center !important; }
-  html body.has-mega:not(.archive-page):not(.about-page):has(> p.party-banner){ padding-top: 90px !important; }
-  html body > p.party-banner.party-banner{ height: 90px !important; } 
+  html body.has-mega:not(.archive-page):not(.about-page):has(> p.party-banner){ padding-top: 108px !important; }
+  html body > p.party-banner.party-banner{ height: 108px !important; } 
 }
-@media (min-width: 1024px) and (max-width: 1149.98px){ html body > p.party-banner.party-banner{ font-size: 11.5px !important; letter-spacing: 0.04em !important; } }
+@media (min-width: 1024px) and (max-width: 1279.98px){ html body > p.party-banner.party-banner{ font-size: 11px !important; letter-spacing: 0.03em !important; } } 
 html body > p.party-banner.party-banner > .party-banner__a{ white-space: nowrap; }
-@media (max-width: 1023.98px){ html body > p.party-banner.party-banner > .party-banner__a--party{ white-space: normal; } }
+@media (max-width: 1023.98px){ html body > p.party-banner.party-banner > .party-banner__a{ white-space: normal; text-align: center; } }
+html body > p.party-banner.party-banner{ display: flex !important; justify-content: space-between !important; color: #FFFFFF !important; }
+html:not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb) body > p.party-banner.party-banner > a.party-banner__a.party-banner__a:is(:hover, :focus-visible){ color: #121417 !important; -webkit-text-fill-color: #121417 !important; }
+@media (max-width: 1023.98px){ html body > p.party-banner.party-banner{ flex-direction: column; justify-content: center !important; align-items: center; gap: 6px; } }

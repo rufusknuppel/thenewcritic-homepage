@@ -35605,7 +35605,7 @@ html:not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not
 html:not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb) body > p.party-banner.party-banner > a.party-banner__a.party-banner__a:is(:hover, :focus-visible){ color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; } /* (the site's link hover paints the letters teal by their fill, the banner's own colour, so they vanished — "Hover not working for register") */
 /* (THE BANNER'S THREE — "Add to the banner at the top: SIGN UP FOR OUR FREE NEWSLETTER SUBSCRIBE FOR $30 / YEAR — 40%
    OFF", 2026-12-02: the free newsletter at the left, 27 in, the party on the middle, the paid offer at the right, 27 in,
-   each white under the hand; on a phone the three stacked on their middle in a 90 banner, the page 90 down under it) */
+   each white under the hand; on a phone the three stacked on their middle in a 108 banner, the page 108 down under it) */
 html body > p.party-banner.party-banner{ display: grid !important; grid-template-columns: 1fr auto 1fr; column-gap: 27px; justify-content: stretch !important; }
 html body > p.party-banner.party-banner > .party-banner__a--free{ justify-self: start; }
 html body > p.party-banner.party-banner > .party-banner__a--party{ justify-self: center; }
@@ -35613,10 +35613,16 @@ html body > p.party-banner.party-banner > .party-banner__a--paid{ justify-self: 
 @media (max-width: 1023.98px){
   html body > p.party-banner.party-banner{ grid-template-columns: 1fr; height: 81px !important; align-content: center; row-gap: 6px; padding: 0 16px !important; }
   html body > p.party-banner.party-banner > .party-banner__a{ justify-self: center !important; }
-  html body.has-mega:not(.archive-page):not(.about-page):has(> p.party-banner){ padding-top: 90px !important; }
-  html body > p.party-banner.party-banner{ height: 90px !important; } /* (the party's line takes two on a phone) */
+  html body.has-mega:not(.archive-page):not(.about-page):has(> p.party-banner){ padding-top: 108px !important; }
+  html body > p.party-banner.party-banner{ height: 108px !important; } /* (the party's line and the offer's take two each on a phone) */
 }
 /* (from 1024 to 1150 the three a touch smaller and closer set, so each keeps to one line) */
-@media (min-width: 1024px) and (max-width: 1149.98px){ html body > p.party-banner.party-banner{ font-size: 11.5px !important; letter-spacing: 0.04em !important; } }
+@media (min-width: 1024px) and (max-width: 1279.98px){ html body > p.party-banner.party-banner{ font-size: 11px !important; letter-spacing: 0.03em !important; } } /* (to 1280 since the offer grew, "40% off until January 1") */
 html body > p.party-banner.party-banner > .party-banner__a{ white-space: nowrap; }
-@media (max-width: 1023.98px){ html body > p.party-banner.party-banner > .party-banner__a--party{ white-space: normal; } }
+@media (max-width: 1023.98px){ html body > p.party-banner.party-banner > .party-banner__a{ white-space: normal; text-align: center; } }
+/* (the banner's words white, charcoal under the hand — "Want text to be white and hover black"; Register on the middle of
+   the room between the other two, the gaps either side of it equal — "Want Register centered between the other two",
+   2026-12-02) */
+html body > p.party-banner.party-banner{ display: flex !important; justify-content: space-between !important; color: #FFFFFF !important; }
+html:not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb):not(#nc-pb) body > p.party-banner.party-banner > a.party-banner__a.party-banner__a:is(:hover, :focus-visible){ color: #121417 !important; -webkit-text-fill-color: #121417 !important; }
+@media (max-width: 1023.98px){ html body > p.party-banner.party-banner{ flex-direction: column; justify-content: center !important; align-items: center; gap: 6px; } }
