@@ -34968,7 +34968,7 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
    both word columns on their middles. A phone keeps its one column.
    (three even columns since, the text's against the picture and its words
    centred — "Want charcoal to connect to image", "Columns should be equal
-   width", "Text should be centered in columns", "Columns should sit 27px
+   width", "Text should be centered in columns" — the block on the column's middle, its lines still justified, "Body text should remain justified"; "Columns should sit 27px
    from sides at max"; the pictures zoomed as the rows' were and dimmed under
    the hand — "Why don't images hover in the same way they used to? Or zoom?")
    (27 at the triptych's outer edges, none over or under a row, the text column
@@ -35039,7 +35039,7 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
     background: #121417; color: #FDFDFB;
     font-family: neue-haas-grotesk-text, "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 13px; line-height: 19.2px; letter-spacing: 0.065px;
-    font-variation-settings: "wght" 500; text-align: center; hyphens: auto;
+    font-variation-settings: "wght" 500; text-align: justify; hyphens: auto;
   }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-body p { margin: 0 0 19.2px; }
   html:not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr):not(#nc-tr) body:not(.archive-page):not(.about-page) main.has-mega .tri-body p:last-child { margin-bottom: 0; }
