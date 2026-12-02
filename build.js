@@ -296,9 +296,13 @@ const NAME_BIRD = (() => {
   const paths = (own.match(/<path\b[^>]*\/>/g) || []).map((pa) => pa.replace(/\sfill="[^"]*"/, '')).join('');
   return { ar: vb[0] / vb[1], svg: `<svg class="tnc-bird" viewBox="0 0 ${vb[0]} ${vb[1]}" aria-hidden="true" focusable="false">${paths}</svg>` };
 })();
-const bandBlockLineW = (sp = 1.5) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
+// (the words and the bird a fifth closer than they stood, 1.2 of the drawing's word space where they had 1.5 — "decrease
+// spacing between the words and bird in the wordmark by 20%", 2026-12-02; the line's width counted at the same, so each
+// copy of the name refits its room)
+const NAME_SP = 1.2;
+const bandBlockLineW = (sp = NAME_SP) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
   + (NAME_BIRD ? NAME_BIRD.ar : 0); // (half a word space either side of it, the one space between NEW and CRITIC split)
-function bandBlockWords(sp = 1.5) {
+function bandBlockWords(sp = NAME_SP) {
   const w = (x) => spacedWord(x, LETTER_K).svg;
   return `<span class="tnc-words" style="--tw-space: ${(sp * WM_SPACE).toFixed(4)}">`
     + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}${NAME_BIRD ? NAME_BIRD.svg : ''}</span></span>`
@@ -4446,7 +4450,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     const href = escapeHtml(p.link);
     // (the picture's shape by its kind, as the rows had it: a review square, a postscript 4:5, an essay its own)
     const k = kindOf(p);
-    return `<article${triFirst.has(p) ? ` id="tri-${triFirst.get(p)}"` : ''} class="tri tri--${k}${i % 2 ? '' : ' tri--odd'}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${triFirst.has(p) ? ` id="tri-${triFirst.get(p)}"` : ''} class="tri tri--${k}${i % 2 ? ' tri--odd' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head">${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}<a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${p.kicker ? `<p class="tri-kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${sec ? `<p class="tri-sec${p.kicker ? '' : ' tri-sec--alone'}"><a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
