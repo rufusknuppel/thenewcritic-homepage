@@ -111,6 +111,16 @@
     if (band.style.getPropertyValue('--nav-x') !== v) band.style.setProperty('--nav-x', v);
   };
   var run = function () { trim(); seat(); tlm(); stem(); };
+  // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column
+  // under the image. Have an arrow on the image that causes it to slide"; style.css THE TEXT TUCKED UNDER THE PICTURE)
+  list.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.tri-arrow');
+    if (!a) return;
+    var t = a.closest('.tri'), open = !t.classList.contains('tri--open');
+    t.classList.toggle('tri--open', open);
+    a.setAttribute('aria-expanded', open ? 'true' : 'false');
+    a.setAttribute('aria-label', open ? 'Back to the title' : 'Read the opening');
+  });
   run();
   addEventListener('load', run);
   addEventListener('newcritic:fitdone', run);

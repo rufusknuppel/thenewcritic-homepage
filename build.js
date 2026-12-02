@@ -4446,8 +4446,10 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     const k = kindOf(p);
     return `<article${triFirst.has(p) ? ` id="tri-${triFirst.get(p)}"` : ''} class="tri tri--${k}${i % 2 ? ' tri--odd' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head">${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}<a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${p.kicker ? `<p class="tri-kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${sec ? `<p class="tri-sec${p.kicker ? '' : ' tri-sec--alone'}"><a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
-    <a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 34vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}>` : ''}</a>
-    <div class="tri-body">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
+    <div class="tri-stage">
+    <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
+    <div class="tri-mover"><a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 34vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}>` : ''}</a><button class="tri-arrow" type="button" aria-expanded="false" aria-controls="tri-body-${i}" aria-label="Read the opening"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
+    </div>
   </article>`;
   }).join('\n')}</div>`;
   const railPosts = SECTIONS.flatMap((sec) => sec.posts);
