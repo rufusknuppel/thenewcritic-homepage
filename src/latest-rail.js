@@ -3354,10 +3354,10 @@ window.ncOpenH = function () {
       // (54 for a moment, as the page's outer margins — "Have inner gaps match outer gaps" — and back, "Reduce gap between image and
       // title column to 40.5px", 2026-11-03)
       // (54 since, "Increase gap between images and title columns to 54px", 2026-11-03)
-      // (on the front page from 1024 up as far from the picture as from the room's other end since — window.__ncRowB, centre():
-      // the room less the picture and the words, halved, 2026-12-01)
-      var gW = 54, RBw = window.__ncRowB;
-      if (RBw) gW = Math.max(27, (RBw.R - RBw.L - fq.width - (tR - tL)) / 2);
+      // (on the front page from 1024 up as far from the picture as from the room's other end for an hour — window.__ncRowB,
+      // centre(), 2026-12-01)
+      // (the standard 54 again since, the words no longer evened out — "Keep gap between text and image standard", 2026-12-01)
+      var gW = 54;
       var dx = ox + (fq.left > tR ? fq.left - gW - tR : tL < fq.right ? 0 : fq.right + gW - tL);
       // (the body where it stood under the dek since, the rule gone — "Remove rules between deks and body", 2026-10-16)
       var ruleT = dkB + 27, dy = 0;
@@ -3745,7 +3745,7 @@ window.ncOpenH = function () {
       // (the front page's pictures against the room's ends since, 27 from the window's left or 54 short of the bird, the
       // words on the middle of what is left, as far from the picture as from the room's other end — "Flip top post so image
       // is on the left. I want 54px between bird and largest posts as exists on the other side of the bird. I want equal
-      // spacing now between edge of text and edge of image", 2026-12-01: window.__ncRowB, bandRule sets the words)
+      // spacing now between edge of text and edge of image", 2026-12-01: window.__ncRowB; the words 54 off the picture, bandRule)
       var RB = window.__ncRowB;
       if (RB) dx = Math.round((pr.left < br.left ? RB.L - pr.left : RB.R - pr.right) + was);
       if (Math.abs(dx - was) < 0.5) return;
