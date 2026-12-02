@@ -134,10 +134,14 @@
   var span = function () {
     var t = list.querySelector('.tri');
     if (!t || innerWidth < 1024) { list.style.removeProperty('--tri-k'); return; }
-    var h = t.querySelector('.tri-head'), pc = t.querySelector('.tri-pic');
-    if (!h || !pc) return;
+    // (the first post's width unscaled, from a probe laid out by the same sum — the first post's own boxes no longer
+    // tell it since its picture went to half the row, "Make top image half the width of the post")
     var k = parseFloat(list.style.getPropertyValue('--tri-k')) || 1;
-    var w0 = (h.getBoundingClientRect().width + pc.getBoundingClientRect().width) / k, room = t.clientWidth - 54;
+    var pr = document.createElement('div');
+    pr.style.cssText = 'position:absolute;visibility:hidden;height:0;width:calc(var(--tri-s) + min(var(--tri-h) * var(--tri-ar0, 1), var(--tri-room)) + 27px)';
+    list.appendChild(pr);
+    var w0 = pr.getBoundingClientRect().width, room = t.clientWidth - 54;
+    pr.remove();
     if (!(w0 > 0) || !(room > 0)) return;
     var nk = Math.max(1, room / w0);
     if (Math.abs(nk - k) > 1e-4) list.style.setProperty('--tri-k', nk.toFixed(5));
