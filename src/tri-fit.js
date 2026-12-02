@@ -51,9 +51,10 @@
       }
     });
   };
-  // (THE TAGLINE ON THE MIDDLE OF ITS ROOM AT THE OPENING — "Center tagline on open between section titles and nav": the
-  // middle between the five's end and the nav's start where they stand before the band pins — the five 54 in, the nav
-  // its slide short of the 27, --opb-soc-r; --tlm-x, style.css)
+  // (THE NAME ON THE MIDDLE OF ITS ROOM — "Center tagline on open between section titles and nav", "Have the wordmark in
+  // top band be centered like the tagline", and the two ends switched since, "switch nav and sections": the nav at the
+  // left, the five at the right, each 54 in at the opening and 27 once the band pins; the name, and the tagline while it
+  // stood, on the middle between the nav's end and the five's start; --tlm-x, --tnc-x, style.css)
   var tlm = function () {
     var band = document.querySelector('main.has-mega .op-band'), sx = band && band.querySelector(':scope > nav.op-secs');
     var nv = band && band.querySelector('.rail-top__nav'), as = nv ? nv.querySelectorAll('.rail-top__a') : [];
@@ -61,13 +62,9 @@
     var W = document.documentElement.clientWidth;
     var rg = document.createRange();
     rg.setStartBefore(as[0]); rg.setEndAfter(as[as.length - 1]);
-    var navW = rg.getBoundingClientRect().width;
-    var socR = parseFloat(getComputedStyle(nv).getPropertyValue('--opb-soc-r')) || 27;
-    var x = Math.round((54 + sx.offsetWidth + (W - socR - navW)) / 2);
-    // (and the name, as the band pins, on the middle between where the five and the nav land, 27 off either side —
-    // "Have the wordmark in top band be centered like the tagline"; --tnc-x)
-    var y = Math.round((27 + sx.offsetWidth + (W - 27 - navW)) / 2);
-    if (getComputedStyle(sx).display === 'none') { x = Math.round(W / 2); y = x; }
+    var navW = rg.getBoundingClientRect().width, on = getComputedStyle(sx).display !== 'none';
+    var mid = function (m) { return Math.round(on ? (m + navW + (W - m - sx.offsetWidth)) / 2 : W / 2); };
+    var x = mid(54), y = mid(27);
     if (band.style.getPropertyValue('--tlm-x') !== x + 'px') band.style.setProperty('--tlm-x', x + 'px');
     if (band.style.getPropertyValue('--tnc-x') !== y + 'px') band.style.setProperty('--tnc-x', y + 'px');
   };
