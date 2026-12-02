@@ -64,8 +64,12 @@
     var navW = rg.getBoundingClientRect().width;
     var socR = parseFloat(getComputedStyle(nv).getPropertyValue('--opb-soc-r')) || 27;
     var x = Math.round((54 + sx.offsetWidth + (W - socR - navW)) / 2);
-    if (getComputedStyle(sx).display === 'none') x = Math.round(W / 2);
+    // (and the name, as the band pins, on the middle between where the five and the nav land, 27 off either side —
+    // "Have the wordmark in top band be centered like the tagline"; --tnc-x)
+    var y = Math.round((27 + sx.offsetWidth + (W - 27 - navW)) / 2);
+    if (getComputedStyle(sx).display === 'none') { x = Math.round(W / 2); y = x; }
     if (band.style.getPropertyValue('--tlm-x') !== x + 'px') band.style.setProperty('--tlm-x', x + 'px');
+    if (band.style.getPropertyValue('--tnc-x') !== y + 'px') band.style.setProperty('--tnc-x', y + 'px');
   };
   var run = function () { trim(); seat(); tlm(); };
   run();

@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=2450bf6b">
+<link rel="stylesheet" href="style.css?v=80dbff20">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13556,8 +13556,10 @@ window.ncOpenH = function () {
     var navW = rg.getBoundingClientRect().width;
     var socR = parseFloat(getComputedStyle(nv).getPropertyValue('--opb-soc-r')) || 27;
     var x = Math.round((54 + sx.offsetWidth + (W - socR - navW)) / 2);
-    if (getComputedStyle(sx).display === 'none') x = Math.round(W / 2);
+    var y = Math.round((27 + sx.offsetWidth + (W - 27 - navW)) / 2);
+    if (getComputedStyle(sx).display === 'none') { x = Math.round(W / 2); y = x; }
     if (band.style.getPropertyValue('--tlm-x') !== x + 'px') band.style.setProperty('--tlm-x', x + 'px');
+    if (band.style.getPropertyValue('--tnc-x') !== y + 'px') band.style.setProperty('--tnc-x', y + 'px');
   };
   var run = function () { trim(); seat(); tlm(); };
   run();
