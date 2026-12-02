@@ -34901,7 +34901,10 @@ html body main .op-band .rail-top__a[href$="/subscribe"]:not(#nc-sw0):not(#nc-sw
    image look centered between top band gap and bottom gap"): the window less
    the band's 69 and 13.5 over and under; a post picked in the side column
    comes to the middle of the room under the band (latest-rail.js), 13.5 from
-   each end. */
+   each end. (13.5 under the band's name's ink foot since, not the band's —
+   "I want the gap between the image and the wordmark to match the gap at the
+   bottom of the screen": the name's ink ends 56.75 down, the picked post set
+   13.5 over the window's foot, latest-rail.js) */
 @media (min-width: 1024px){
-  html body:not(.word-page) main.has-mega.wm-banded.has-foot-band .page-rows > .movement.m--latest > .movement-body > .wrap > .card--mega.card--row-big:not(#nc-ih0):not(#nc-ih1):not(#nc-ih2):not(#nc-ih3):not(#nc-ih4):not(#nc-ih5):not(#nc-ih6):not(#nc-ih7):not(#nc-ih8):not(#nc-ih9):not(#nc-ih10):not(#nc-ih11):not(#nc-ih12):not(#nc-ih13):not(#nc-ih14):not(#nc-ih15):not(#nc-ih16):not(#nc-ih17):not(#nc-ih18):not(#nc-ih19):not(#nc-ih20):not(#nc-ih21):not(#nc-ih22):not(#nc-ih23):not(#nc-ih24):not(#nc-ih25):not(#nc-ih26):not(#nc-ih27):not(#nc-ih28):not(#nc-ih29):not(#nc-ih30):not(#nc-ih31):not(#nc-ih32):not(#nc-ih33):not(#nc-ih34):not(#nc-ih35):not(#nc-ih36):not(#nc-ih37):not(#nc-ih38):not(#nc-ih39):not(#nc-ih40){ --rows-h: calc(100svh - 69px - 27px) !important; }
+  html body:not(.word-page) main.has-mega.wm-banded.has-foot-band .page-rows > .movement.m--latest > .movement-body > .wrap > .card--mega.card--row-big:not(#nc-ih0):not(#nc-ih1):not(#nc-ih2):not(#nc-ih3):not(#nc-ih4):not(#nc-ih5):not(#nc-ih6):not(#nc-ih7):not(#nc-ih8):not(#nc-ih9):not(#nc-ih10):not(#nc-ih11):not(#nc-ih12):not(#nc-ih13):not(#nc-ih14):not(#nc-ih15):not(#nc-ih16):not(#nc-ih17):not(#nc-ih18):not(#nc-ih19):not(#nc-ih20):not(#nc-ih21):not(#nc-ih22):not(#nc-ih23):not(#nc-ih24):not(#nc-ih25):not(#nc-ih26):not(#nc-ih27):not(#nc-ih28):not(#nc-ih29):not(#nc-ih30):not(#nc-ih31):not(#nc-ih32):not(#nc-ih33):not(#nc-ih34):not(#nc-ih35):not(#nc-ih36):not(#nc-ih37):not(#nc-ih38):not(#nc-ih39):not(#nc-ih40){ --rows-h: calc(100svh - 56.75px - 27px) !important; }
 }

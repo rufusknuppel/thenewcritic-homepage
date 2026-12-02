@@ -1997,6 +1997,9 @@ var ncStemX = function () {
     if (opB && window.innerWidth >= 1024) rule = opB.offsetHeight;
     var room = window.innerHeight - fb - (foot + rule);
     var air = bot != null && bot - top < room ? (room - (bot - top)) / 2 : 54;
+    // (on the front page from 1024 up its foot 13.5 over the window's since, so it stands as far under the band's name's
+    // ink as over the window's foot — the picture that tall, style.css THE PICTURES THE ROOM UNDER THE BAND, 2026-12-01)
+    if (opB && window.innerWidth >= 1024 && bot != null && !/(archive|about)-page/.test(document.body.className)) { foot = 0; rule = 0; air = window.innerHeight - 13.5 - (bot - top); }
     window.scrollTo({ top: Math.max(0, top + window.pageYOffset - foot - rule - air), behavior: 'smooth' });
   });
 })();

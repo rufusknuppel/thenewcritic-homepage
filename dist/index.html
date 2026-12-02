@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=8104520c">
+<link rel="stylesheet" href="style.css?v=244f3742">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -12126,6 +12126,7 @@ var ncStemX = function () {
     if (opB && window.innerWidth >= 1024) rule = opB.offsetHeight;
     var room = window.innerHeight - fb - (foot + rule);
     var air = bot != null && bot - top < room ? (room - (bot - top)) / 2 : 54;
+    if (opB && window.innerWidth >= 1024 && bot != null && !/(archive|about)-page/.test(document.body.className)) { foot = 0; rule = 0; air = window.innerHeight - 13.5 - (bot - top); }
     window.scrollTo({ top: Math.max(0, top + window.pageYOffset - foot - rule - air), behavior: 'smooth' });
   });
 })();
