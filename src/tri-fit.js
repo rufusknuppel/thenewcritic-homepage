@@ -51,7 +51,23 @@
       }
     });
   };
-  var run = function () { trim(); seat(); };
+  // (THE TAGLINE ON THE MIDDLE OF ITS ROOM AT THE OPENING — "Center tagline on open between section titles and nav": the
+  // middle between the five's end and the nav's start where they stand before the band pins — the five 54 in, the nav
+  // its slide short of the 27, --opb-soc-r; --tlm-x, style.css)
+  var tlm = function () {
+    var band = document.querySelector('main.has-mega .op-band'), sx = band && band.querySelector(':scope > nav.op-secs');
+    var nv = band && band.querySelector('.rail-top__nav'), as = nv ? nv.querySelectorAll('.rail-top__a') : [];
+    if (!sx || !as.length) return;
+    var W = document.documentElement.clientWidth;
+    var rg = document.createRange();
+    rg.setStartBefore(as[0]); rg.setEndAfter(as[as.length - 1]);
+    var navW = rg.getBoundingClientRect().width;
+    var socR = parseFloat(getComputedStyle(nv).getPropertyValue('--opb-soc-r')) || 27;
+    var x = Math.round((54 + sx.offsetWidth + (W - socR - navW)) / 2);
+    if (getComputedStyle(sx).display === 'none') x = Math.round(W / 2);
+    if (band.style.getPropertyValue('--tlm-x') !== x + 'px') band.style.setProperty('--tlm-x', x + 'px');
+  };
+  var run = function () { trim(); seat(); tlm(); };
   run();
   addEventListener('load', run);
   addEventListener('newcritic:fitdone', run);
