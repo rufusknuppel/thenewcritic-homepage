@@ -3439,6 +3439,10 @@ window.ncOpenH = function () {
         if (e.classList.contains('card-frame')) { if (ct == null) ct = r.top + syC; cb = r.bottom + syC; }
       });
     });
+    // (no row in view — the front page's triptych stands in for the rows from 1024 up, 2026-12-01 — and the column is
+    // the window: left at ±1e9, the dashes below counted 12 at a time across two billion pixels, filled the tab's memory
+    // and crashed it)
+    if (!(cr > cl)) { cl = 0; cr = document.documentElement.clientWidth; }
     // (in main, under the pinned band, not over it — main its own stacking, the band's track 80 in it)
     var mainC = document.querySelector('main.has-mega') || document.querySelector('main'), mq = mainC.getBoundingClientRect();
     var sides = mainC.querySelectorAll(':scope > .nc-col-side');

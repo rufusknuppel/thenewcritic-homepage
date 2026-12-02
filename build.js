@@ -4399,6 +4399,33 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     return cue(SECTIONS[si - 1], 'prev') + (colo || cue(SECTIONS[si + 1], 'next'));
   }
   const latestRailHtml = SECTIONS.map((sec, si) => railHtml(sec, si)).join('');
+  // THE TRIPTYCH (2026-12-01, "Remove the side column. Separate the body
+  // text into one column and the title into another column, forming a
+  // tryptch around the image. Should be pure white background with 54px
+  // padding. Title column should be centered vertically, so should body
+  // text"): every post on the front page, in the rows' own order, as three
+  // panels — its title, byline and dek; its picture; the opening of its
+  // text — each column on its middle. From 1024 up it stands in for the
+  // rows and the side column (style.css, THE TRIPTYCH); a phone keeps its
+  // one column.
+  const TRI_CHARS = 4000;
+  const triHtml = `<div class="tri-list">${SECTIONS.flatMap((sec) => sec.posts).map((p, i) => {
+    const d = /_(\d+)x(\d+)\.[a-z]+$/i.exec(decodeURIComponent(p.image || ''));
+    const ar = d && +d[1] > 0 && +d[2] > 0 ? Math.min(1.6, Math.max(0.6, +d[1] / +d[2])) : 1;
+    const sec = SECTION_BY_LINK.get(p.link) || '';
+    const by = authorDisplay(p, false);
+    const on = arcIndexDate(p);
+    const kind = /contra/i.test(sec) ? 'contra' : '';
+    const dek = p.subtitle ? (kind ? contraWorkDek(capDek(p.subtitle)) : escapeHtml(capDek(p.subtitle))) : '';
+    const paras = (p.previewParagraphs && p.previewParagraphs.length ? p.previewParagraphs : (p.preview ? [p.preview] : []));
+    let n = 0; const keep = paras.filter((t) => { if (n >= TRI_CHARS) return false; n += t.length; return true; });
+    const href = escapeHtml(p.link);
+    return `<article class="tri${i % 2 ? ' tri--odd' : ''}" style="--tri-ar:${ar.toFixed(4)}">
+    <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}<p class="tri-when">${on ? `<span>${escapeHtml(on)}</span>` : ''}${on && sec ? '<span class="tri-sep"> · </span>' : ''}${sec ? `<a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a>` : ''}</p>${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
+    <a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 50vw, 100vw')} alt="" loading="lazy" decoding="async">` : ''}</a>
+    <div class="tri-body">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
+  </article>`;
+  }).join('\n')}</div>`;
   const railPosts = SECTIONS.flatMap((sec) => sec.posts);
   console.log(`ROWS ${rowsMade} (${SECTIONS.map((sec) => `${sec.key} ${sec.posts.length}`).join(', ')}; columns ${railPosts.length})`);
   void SUBSCRIBE_ABOVE; void SUBSCRIBE_BELOW;
@@ -4480,7 +4507,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // (and the room the colophon is drawn up over, so the last section's
   // last row can hold at the window's foot while the colophon comes up
   // over it — style.css, THE COLOPHON PULLS UP)
-  const closeMovement = () => { if (open) { duoHtml += `${railHere ? `\n  <div class="sec-tail" aria-hidden="true"></div>${latestRailHtml}` : ''}\n  </div>\n  </div>`; open = false; railHere = false; } };
+  const closeMovement = () => { if (open) { duoHtml += `${railHere ? `\n  <div class="sec-tail" aria-hidden="true"></div>${latestRailHtml}\n  ${triHtml}` : ''}\n  </div>\n  </div>`; open = false; railHere = false; } };
   blocks.forEach((block, i) => {
     const isBanner = /class="page-banner/.test(block);
     const isWord = /class="ops-word/.test(block);
@@ -4659,6 +4686,9 @@ ${renderLineDrawScript()}
 ${renderRailFixScript()}
 ${renderBandMarkScript()}
 ${renderLatestRailScript()}
+<script>
+${slimJs(fs.readFileSync(path.join(__dirname, 'src/tri-fit.js'), 'utf8'))}
+</script>
 ${renderEditModeScript()}
 ${renderCoverCueScript()}
 ${renderCardRevealScript()}
