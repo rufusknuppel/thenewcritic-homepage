@@ -51,21 +51,7 @@
       }
     });
   };
-  // (THE SECTIONS LAND BETWEEN THE NAME AND THE NAV — "Shift the latest chunk on scroll so that it lands centered between
-  // wordmark and nav items": the band's five slide with the nav as the band pins, to the middle of the room between the
-  // name's end and the nav's start where the nav lands, 27 off the window's right; --secs-dx, style.css)
-  var secs = function () {
-    var band = document.querySelector('main.has-mega .op-band'), nm = band && band.querySelector(':scope > a.op-tnc');
-    var as = band ? band.querySelectorAll('.rail-top__nav .rail-top__a') : [];
-    if (!nm || !as.length) return;
-    var rg = document.createRange();
-    rg.setStartBefore(as[0]); rg.setEndAfter(as[as.length - 1]);
-    var navW = rg.getBoundingClientRect().width, W = document.documentElement.clientWidth;
-    var nameR = nm.getBoundingClientRect().right - band.getBoundingClientRect().left;
-    var dx = Math.round((nameR + (W - 27 - navW)) / 2 - W / 2);
-    if (band.style.getPropertyValue('--secs-dx') !== dx + 'px') band.style.setProperty('--secs-dx', dx + 'px');
-  };
-  var run = function () { trim(); seat(); secs(); };
+  var run = function () { trim(); seat(); };
   run();
   addEventListener('load', run);
   addEventListener('newcritic:fitdone', run);

@@ -326,7 +326,7 @@ function contentSocials() {
     ['https://www.thenewcritic.com', 'Substack'],
     ['https://www.instagram.com/the_newcritic/', 'Instagram'],
     ['mailto:editors@thenewcritic.com', 'Email'],
-  ].map(([href, label]) => `<a class="content-socials__a" href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${label}</a>`).join('<span class="content-socials__sep">, </span>')}</div>`;
+  ].map(([href, label]) => `<a class="content-socials__a" href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${label}</a>`).join('<span class="content-socials__sep"> · </span>')}</div>`;
 }
 // THE BAND UNDER THE NAME (2026-10-15 — "Rather than having the pull-up. Have the wordmark scroll away and the 54px under
 // the wordmark pin to the top of the site", "Remove the rule under the wordmark. Move nav into the 54px under THE and
@@ -359,7 +359,7 @@ function opBand(currentKey = '') {
   const nav = [`<a class="rail-top__a" href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`]
     .concat(ar ? [`<a class="rail-top__a" href="${escapeHtml(ar.href)}"${cur('archive')}>Archive</a>`] : [])
     .concat(ab ? [`<a class="rail-top__a" href="${escapeHtml(ab.href)}"${cur('about')}>About</a>`] : [])
-    .join('<span class="rail-top__sep">, </span>');
+    .join('<span class="rail-top__sep"> · </span>');
   const soc = contentSocials().replace('class="content-socials"', 'class="rail-socials"').replace(/content-socials__/g, 'rail-socials__');
   return `<div class="op-track"><div class="op-band">`
     + `<div class="rail-top"><div class="rail-top__nav">${nav}</div></div>`
@@ -369,7 +369,7 @@ function opBand(currentKey = '') {
     // "Remove the date. Replace with Latest, Essays, Postscript, Contra, Editors' Picks in Neue", 2026-12-01; build.js
     // triHtml's ids, style.css THE SECTIONS IN THE BAND)
     + `<nav class="op-secs" aria-label="Sections">${[['latest', 'The Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Editors’ Picks']]
-      .map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep">, </span>')}</nav>`
+      .map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep"> · </span>')}</nav>`
     + (TLM_WORDS ? `<a class="rail-tlm" href="#top" aria-label="${escapeHtml(SITE_TAGLINE)}" style="--rl-lwt: ${tlmLineW().toFixed(4)}"><span class="rail-tlm__g">The Young American Magazine</span></a>` : '')
     // (THE NEW CRITIC in THE LAST MAGAZINE's place since, as tall, coming in as it goes over the last fifth of the
     // opening name's climb out of the window — "Over the last 20% of the new critic disappearing, have the last magazine
@@ -2444,7 +2444,8 @@ const SECTION_BANDS = {
 // charcoal comma on a charcoal block reads as a nick out of the mark.
 // Each separator is its own span, so the ones beside a marked word can
 // take the block's own ink. The character and the space are unchanged.
-const BAND_SEP = '<span class="band-sep">, </span>';
+// (dots for the commas in the band and the colophon since — "Remove commas, replace with dots in top band and colophon", 2026-12-01)
+const BAND_SEP = '<span class="band-sep"> · </span>';
 function bandDeks(m) {
   if (m === 'latest') {
     const by = (key) => SITE_LINKS.find((l) => l.key === key);
@@ -2637,7 +2638,7 @@ function themeChip() {
 function bandUnder() {
   const by = (key) => SITE_LINKS.find((l) => l.key === key);
   const ab = by('about'), ar = by('archive');
-  const sep = '<span class="band-under__sep">, </span>';
+  const sep = '<span class="band-under__sep"> · </span>';
   const tlm = ab ? `<a class="band-under__a band-under__tlm" href="${escapeHtml(ab.href)}">${escapeHtml(SITE_TAGLINE)}</a>` : `<span class="band-under__tlm">${escapeHtml(SITE_TAGLINE)}</span>`;
   const nav = [`<a class="band-under__a" href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`] // (no Store, as the band's: 2026-12-01)
     .concat(ar ? [`<a class="band-under__a" href="${escapeHtml(ar.href)}">Archive</a>`] : [])
@@ -4165,7 +4166,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   const railNav = () => {
     const by = (key) => SITE_LINKS.find((l) => l.key === key);
     const ab = by('about'), ar = by('archive');
-    const sep = '<span class="rail-nav__sep">, </span>';
+    const sep = '<span class="rail-nav__sep"> · </span>';
     return `<nav class="rail-nav" aria-label="The New Critic">`
       + (ab ? `<a class="rail-nav__tlm" href="${escapeHtml(ab.href)}">${escapeHtml(SITE_TAGLINE)}</a>` : `<span class="rail-nav__tlm">${escapeHtml(SITE_TAGLINE)}</span>`)
       + `<span class="rail-nav__row"><a class="rail-nav__a" href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>${sep}<span class="rail-nav__a">Store (Coming Soon)</span>`
