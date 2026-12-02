@@ -4409,6 +4409,16 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // rows and the side column (style.css, THE TRIPTYCH); a phone keeps its
   // one column.
   const TRI_CHARS = 4000;
+  // (each picture zoomed and placed as the rows' own were — content-overrides.js boxZoom / boxPos, "zoomed past its paper":
+  // a scale about the point that keeps the box's edges where the background's would sit; and where it is cropped, on the
+  // post's focal point or its face)
+  const triPicStyle = (p) => {
+    const v = [];
+    if (p.focal) v.push(`object-position: ${escapeHtml(p.focal)}`);
+    else if (p.head) v.push(`object-position: ${(p.head[0] * 100).toFixed(1)}% ${(p.head[1] * 100).toFixed(1)}%`);
+    if (p.boxZoom) v.push(`--tri-z: ${+p.boxZoom}`, `--tri-o: ${escapeHtml(p.boxPos || '50% 50%')}`);
+    return v.length ? ` style="${v.join('; ')}"` : '';
+  };
   const triHtml = `<div class="tri-list">${SECTIONS.flatMap((sec) => sec.posts).map((p, i) => {
     const d = /_(\d+)x(\d+)\.[a-z]+$/i.exec(decodeURIComponent(p.image || ''));
     const ar = d && +d[1] > 0 && +d[2] > 0 ? Math.min(1.6, Math.max(0.6, +d[1] / +d[2])) : 1;
@@ -4422,7 +4432,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     const href = escapeHtml(p.link);
     return `<article class="tri${i % 2 ? ' tri--odd' : ''}" style="--tri-ar:${ar.toFixed(4)}">
     <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}<p class="tri-when">${on ? `<span>${escapeHtml(on)}</span>` : ''}${on && sec ? '<span class="tri-sep"> · </span>' : ''}${sec ? `<a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a>` : ''}</p>${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
-    <a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 50vw, 100vw')} alt="" loading="lazy" decoding="async">` : ''}</a>
+    <a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 34vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}>` : ''}</a>
     <div class="tri-body">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
   </article>`;
   }).join('\n')}</div>`;

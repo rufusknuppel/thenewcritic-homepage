@@ -21,7 +21,7 @@
     [].forEach.call(list.querySelectorAll('.tri-body'), function (b) {
       var more = b.querySelector('.tri-more');
       if (!b.__src) b.__src = [].map.call(b.querySelectorAll('p:not(.tri-more)'), function (p) { return p.innerHTML; });
-      var room = b.parentElement.querySelector('.tri-pic img');
+      var room = b.parentElement.querySelector('.tri-pic'); // (the box, not the img: a zoom's scale would count)
       var H = room ? room.getBoundingClientRect().height : 0;
       if (!H) return;
       var key = H + 'x' + b.clientWidth + (document.fonts ? document.fonts.status : '');
