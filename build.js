@@ -4444,7 +4444,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     const href = escapeHtml(p.link);
     // (the picture's shape by its kind, as the rows had it: a review square, a postscript 4:5, an essay its own)
     const k = kindOf(p);
-    return `<article${triFirst.has(p) ? ` id="tri-${triFirst.get(p)}"` : ''} class="tri tri--${k}${i % 2 ? ' tri--odd' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${triFirst.has(p) ? ` id="tri-${triFirst.get(p)}"` : ''} class="tri tri--${k}${i % 2 ? '' : ' tri--odd'}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head">${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}<a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${p.kicker ? `<p class="tri-kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${sec ? `<p class="tri-sec${p.kicker ? '' : ' tri-sec--alone'}"><a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
