@@ -124,6 +124,13 @@
     var t = a.closest('.tri'), open = !t.classList.contains('tri--open');
     t.classList.toggle('tri--open', open);
     t.classList.toggle('tri--shut', !open); // (the arrow's hop back, only once it has been opened)
+    // (no hover on the picture till the slide is over)
+    t.classList.add('tri--moving');
+    var mv = t.querySelector('.tri-mover'), done = function (ev) {
+      if (ev && (ev.target !== mv || ev.propertyName !== 'transform')) return;
+      mv.removeEventListener('transitionend', done); clearTimeout(t.__mvT); t.classList.remove('tri--moving');
+    };
+    if (mv) { mv.addEventListener('transitionend', done); clearTimeout(t.__mvT); t.__mvT = setTimeout(done, 900); }
     a.setAttribute('aria-expanded', open ? 'true' : 'false');
     a.setAttribute('aria-label', open ? 'Back to the title' : 'Read the opening');
   });

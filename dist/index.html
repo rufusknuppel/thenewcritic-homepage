@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=84ac82d9">
+<link rel="stylesheet" href="style.css?v=84f55d76">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13660,6 +13660,12 @@ window.ncOpenH = function () {
     var t = a.closest('.tri'), open = !t.classList.contains('tri--open');
     t.classList.toggle('tri--open', open);
     t.classList.toggle('tri--shut', !open); // (the arrow's hop back, only once it has been opened)
+    t.classList.add('tri--moving');
+    var mv = t.querySelector('.tri-mover'), done = function (ev) {
+      if (ev && (ev.target !== mv || ev.propertyName !== 'transform')) return;
+      mv.removeEventListener('transitionend', done); clearTimeout(t.__mvT); t.classList.remove('tri--moving');
+    };
+    if (mv) { mv.addEventListener('transitionend', done); clearTimeout(t.__mvT); t.__mvT = setTimeout(done, 900); }
     a.setAttribute('aria-expanded', open ? 'true' : 'false');
     a.setAttribute('aria-label', open ? 'Back to the title' : 'Read the opening');
   });
