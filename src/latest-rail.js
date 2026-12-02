@@ -3750,7 +3750,9 @@ window.ncOpenH = function () {
       // is on the left. I want 54px between bird and largest posts as exists on the other side of the bird. I want equal
       // spacing now between edge of text and edge of image", 2026-12-01: window.__ncRowB; the words 54 off the picture, bandRule)
       var RB = window.__ncRowB;
-      if (RB) dx = Math.round((pr.left < br.left ? RB.L - pr.left : RB.R - pr.right) + was);
+      // (each on the room's middle since, its picture and its words together — "Postscripts should be centered", "Center all
+      // posts", 2026-12-01)
+      if (RB) dx = Math.round((RB.L + RB.R) / 2 - (Math.min(pr.left, br.left) + Math.max(pr.right, br.right)) / 2 + was);
       if (Math.abs(dx - was) < 0.5) return;
       c.__ncDx = dx; c.style.setProperty('translate', dx + 'px 0', 'important');
     });
