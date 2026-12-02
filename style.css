@@ -35014,7 +35014,7 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
        the posts' one height, up to what the two columns and the 27s leave; a narrower picture centres the row, the
        rest to the outer edges — "Make side columns narrower, and images variable widths, and add padding to outer
        edges when necessary") */
-    --tri-s: clamp(240px, 20vw, 400px);
+    --tri-s: calc(clamp(240px, 20vw, 400px) + 27px); /* (27 wider each since — "Expand columns by 27px each") */
     --tri-room: calc(100vw - 54px - 2 * var(--tri-s));
     /* (the picture and the text column as wide as the rows' were, read off them at 1024, 1440 and 1920 — 483 / 789 /
        1069 and 304 / 366 / 508 — and drawn straight between — "Columns should keep width from old state of site"; the
@@ -35113,3 +35113,14 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
 
 /* (THE BAND 27 TALLER, 2026-12-01, reverted the same day — "Revert top band shift": the band 69, the name and the bird 42
    again; --opb-h and --nc-name at their defaults) */
+
+/* THE NAME SWAPS AT A STROKE (2026-12-01 — "Remove the fade-in fade out on the wordmark in top band, just do clean snap
+   replacement"): The Young American Magazine and THE NEW CRITIC (its bird with it) trade places in one frame, on the
+   scroll at the line where the one's fade used to end and the other's begin (175.75 down; at the foot, the same line
+   from the footer's entry) — each fade a single step, the outgoing one held to its range's end, the incoming one
+   whole from its range's start. The band's ends still slide (nc-band-l, -r) */
+@media (min-width: 1024px){
+  html:not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn) body main .op-track > .op-band > a.rail-tlm{ animation-timing-function: steps(1, jump-end), steps(1, jump-start), linear, linear !important; }
+  html:not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn) body main .op-track > .op-band > a.op-tnc,
+  html:not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn):not(#nc-sn) body main .op-track > .op-band > .op-bird{ animation-timing-function: steps(1, jump-start), steps(1, jump-end) !important; }
+}
