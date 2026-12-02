@@ -9876,7 +9876,7 @@
         var W2 = fw.toFixed(2), Wr = (fw - FORK_RUN).toFixed(2), Wo = (fw - FORK_RUN - o).toFixed(2), Ro = (FORK_RUN + o).toFixed(2);
         var dL = 'M0 ' + (R + o) + 'L' + FORK_RUN + ' ' + o + 'H' + Wo + 'V' + (2 * R + o) + 'H' + FORK_RUN + 'Z';
         var dR = 'M' + Ro + ' ' + o + 'H' + Wr + 'L' + W2 + ' ' + (R + o) + 'L' + Wr + ' ' + (2 * R + o) + 'H' + Ro + 'Z';
-        var pth = function (cls, d) { return '<path class="' + cls + '" d="' + d + '" stroke-width="' + (hi ? 0.5 : 1) + '" style="fill: var(--fork-fill, #121417); stroke: var(--nc-rule, #FDFDFB)"/>'; };
+        var pth = function (cls, d) { return '<path class="' + cls + '" d="' + d + '" stroke-width="' + (hi ? 0.5 : 1) + '" style="fill: var(--fork-fill, #121417); stroke: var(--nc-rule, #F4F4F1)"/>'; };
         var svg = '<svg width="' + W2 + '" height="' + (2 * R + 1) + '" viewBox="0 0 ' + W2 + ' ' + (2 * R + 1) + '" overflow="visible">' + pth('fk-pic-l', dL) + pth('fk-pic-r', dR) + '</svg>';
         if (fk.__st !== fst) { fk.__st = fst; fk.style.cssText = fst; }
         if (fk.__svg !== svg) { fk.__svg = svg; fk.innerHTML = svg; }
@@ -9884,7 +9884,7 @@
         // 2026-10-22: written on it, past the sheet's heavier rules, charcoal under the hand where the sheet turns
         // --fork-ink; style.css THE FORK FILLED)
         if (j.mmEl) [j.mmEl].concat([].slice.call(j.mmEl.querySelectorAll('a'))).forEach(function (e) {
-          e.style.setProperty('color', 'var(--fork-ink, #FDFDFB)', 'important'); e.style.setProperty('-webkit-text-fill-color', 'var(--fork-ink, #FDFDFB)', 'important');
+          e.style.setProperty('color', 'var(--fork-ink, #F4F4F1)', 'important'); e.style.setProperty('-webkit-text-fill-color', 'var(--fork-ink, #F4F4F1)', 'important');
         });
         // (the fork under the hand the ink, its half pixel of the red round it showing — "do the same hover on the
         // homepage for authors", 2026-10-24, as the archive's writer's tag: the fork is no child of the byline's link, so
