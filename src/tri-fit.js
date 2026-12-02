@@ -64,7 +64,7 @@
     rg.setStartBefore(as[0]); rg.setEndAfter(as[as.length - 1]);
     var navW = rg.getBoundingClientRect().width, on = getComputedStyle(sx).display !== 'none';
     var mid = function (m) { return Math.round(on ? (m + navW + (W - m - sx.offsetWidth)) / 2 : W / 2); };
-    var x = mid(54), y = mid(27);
+    var x = mid(27), y = mid(27); // (both ends 27 in from the first since — "Remove the shift")
     if (band.style.getPropertyValue('--tlm-x') !== x + 'px') band.style.setProperty('--tlm-x', x + 'px');
     if (band.style.getPropertyValue('--tnc-x') !== y + 'px') band.style.setProperty('--tnc-x', y + 'px');
   };
