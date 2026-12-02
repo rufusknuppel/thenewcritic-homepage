@@ -4440,7 +4440,9 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     const kind = /contra/i.test(sec) ? 'contra' : '';
     const dek = p.subtitle ? (kind ? contraWorkDek(capDek(p.subtitle)) : escapeHtml(capDek(p.subtitle))) : '';
     const paras = (p.previewParagraphs && p.previewParagraphs.length ? p.previewParagraphs : (p.preview ? [p.preview] : []));
-    let n = 0; const keep = paras.filter((t) => { if (n >= TRI_CHARS) return false; n += t.length; return true; });
+    // (an essay's two columns hold about twice the text — "Have two columns for the body text")
+    const cap = kindOf(p) === 'essay' ? TRI_CHARS * 2 : TRI_CHARS;
+    let n = 0; const keep = paras.filter((t) => { if (n >= cap) return false; n += t.length; return true; });
     const href = escapeHtml(p.link);
     // (the picture's shape by its kind, as the rows had it: a review square, a postscript 4:5, an essay its own)
     const k = kindOf(p);

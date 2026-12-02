@@ -37,10 +37,17 @@
       b.__key = key;
       [].forEach.call(b.querySelectorAll('p:not(.tri-more)'), function (p) { p.remove(); });
       b.style.removeProperty('line-height');
-      var pad = parseFloat(getComputedStyle(b).paddingTop) + parseFloat(getComputedStyle(b).paddingBottom);
+      var bcs = getComputedStyle(b), pad = parseFloat(bcs.paddingTop) + parseFloat(bcs.paddingBottom);
+      // (in two columns — the full-width posts since "Have two columns for the body text" — the text fits while its last
+      // line stays inside the column box: down the first column, on into the second, none spilling into a third)
+      var cols = parseInt(bcs.columnCount, 10) > 1;
       var fits = function () {
         var ps = b.querySelectorAll('p');
         if (!ps.length) return true;
+        if (cols) {
+          var br = b.getBoundingClientRect(), rs = ps[ps.length - 1].getClientRects(), z = rs[rs.length - 1];
+          return !z || (z.right <= br.right - parseFloat(bcs.paddingRight) + 0.5 && z.bottom <= br.bottom - parseFloat(bcs.paddingBottom) + 0.5);
+        }
         return ps[ps.length - 1].getBoundingClientRect().bottom - ps[0].getBoundingClientRect().top <= H - pad - 2;
       };
       for (var i = 0; i < b.__src.length; i++) {
@@ -60,7 +67,7 @@
       // (the fraction of a line left at the foot shared out as leading, so the last baseline sits on the picture's foot:
       // n lines open by d each move the foot (n - 1)·d, the first and last lines' trimmed halves taking the rest)
       var ps = b.querySelectorAll('p'), LH = parseFloat(getComputedStyle(b).lineHeight);
-      if (ps.length && LH) {
+      if (ps.length && LH && !cols) {
         var n = 0;
         [].forEach.call(ps, function (q) { n += Math.ceil(q.getBoundingClientRect().height / LH - 1e-3); });
         var lh = LH;
