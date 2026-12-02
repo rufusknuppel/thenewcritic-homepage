@@ -372,6 +372,10 @@ function opBand(currentKey = '') {
     // fade out in the nav band and be replaced by THE NEW CRITIC, same height", 2026-10-15; style.css THE NAME INTO THE
     // BAND)
     + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${bandBlockWords()}</a>`
+    // (the name's bird at the band's top right once the band pins, the name at its left without it — "When band hits, move the
+    // bird to the top right of the band, leaving just The New Critic in the top left", 2026-12-01; style.css THE BIRD AT THE
+    // BAND'S RIGHT)
+    + (NAME_BIRD ? `<span class="op-bird" aria-hidden="true">${NAME_BIRD.svg}</span>` : '')
     // (the bird in it in miniature, as the opening name has it — "Keep bird in miniature in nav wordmark", 2026-10-16: a
     // box as wide as that name on its middle, the bird over its CRITIC; style.css THE BIRD BETWEEN NEW AND CRITIC)
     + ''
