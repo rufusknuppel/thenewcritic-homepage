@@ -367,7 +367,12 @@ function opBand(currentKey = '') {
     .join('<span class="rail-top__sep">, </span>');
   const soc = contentSocials().replace('class="content-socials"', 'class="rail-socials"').replace(/content-socials__/g, 'rail-socials__');
   return `<div class="op-track"><div class="op-band">`
-    + `<div class="rail-top"><div class="rail-top__nav">${nav}</div></div>`
+    // (THE BAND REARRANGED — "Remove sections. Move tagline to the left. Move nav to the right. Add back the date in
+    // neue", 2026-12-02: the tagline in the left slot, the one that slides out past the name; the nav in the right one,
+    // the five's, which slides out to the bird; the date, in the metas' Neue, on the middle in the tagline's old slot,
+    // the reader's own day set on load, tri-fit.js)
+    // (the front page only; the Archive and About keep the nav in the left slot, currentKey set there)
+    + (currentKey ? `<div class="rail-top"><div class="rail-top__nav">${nav}</div></div>` : `<div class="rail-top"><div class="rail-top__nav rail-top__nav--tag"><a class="rail-top__a" href="${escapeHtml((ab && ab.href) || 'about.html')}">The Young American’s Magazine</a></div></div>`)
     // (today's date at the band's left — "add a Tuesday, November 2, 2026 date Garamond to the left side of the top band",
     // 2026-11-03: the build's day here, the reader's own set on load, latest-rail.js; style.css THE DATE IN THE BAND)
     // (the date gone since, the sections in its place, in the metas' Neue, each to its first post on the front page —
@@ -376,9 +381,8 @@ function opBand(currentKey = '') {
     // editors' picks called Classics)
     // (the date back for a minute, between the nav and the five — "Bring back date, centered between the nav and the
     // sections" — and gone again, "Remove date", 2026-12-01)
-    + `<nav class="op-secs" aria-label="Sections">${[['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']]
-      .map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep">, </span>')}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
-    + (TLM_WORDS ? `<a class="rail-tlm" href="#top" aria-label="${escapeHtml(SITE_TAGLINE)}" style="--rl-lwt: ${tlmLineW().toFixed(4)}"><span class="rail-tlm__g">The Young American’s Magazine</span></a>` : '')
+    + `<nav class="op-secs" aria-label="${currentKey ? 'Sections' : 'Site'}">${currentKey ? [['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']].map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep">, </span>') : nav.replace(/rail-top__a/g, 'op-secs__a').replace(/rail-top__sep/g, 'op-secs__sep')}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
+    + `<a class="rail-tlm rail-tlm--date" href="#top" tabindex="-1"><span class="rail-tlm__g">${new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric', timeZone: 'America/New_York' }).replace(/\//g, '.')}</span></a>`
     // (THE NEW CRITIC in THE LAST MAGAZINE's place since, as tall, coming in as it goes over the last fifth of the
     // opening name's climb out of the window — "Over the last 20% of the new critic disappearing, have the last magazine
     // fade out in the nav band and be replaced by THE NEW CRITIC, same height", 2026-10-15; style.css THE NAME INTO THE

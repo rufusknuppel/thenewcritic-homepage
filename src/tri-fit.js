@@ -154,6 +154,9 @@
     if (Math.abs(nk - k) > 1e-4) list.style.setProperty('--tri-k', nk.toFixed(5));
   };
   span();
+  // (the band's date the reader's own day, as the metas write it, 12.2.26 — "Add back the date in neue", 2026-12-02)
+  var dg = document.querySelector('main.has-mega .op-band > a.rail-tlm--date > .rail-tlm__g');
+  if (dg) dg.textContent = new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric' }).replace(/\//g, '.');
   var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); }); } }, { passive: true });
