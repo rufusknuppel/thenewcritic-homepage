@@ -362,8 +362,8 @@ function opBand(currentKey = '') {
   // style.css THE NAV WITHOUT STORE)
   const nav = [`<a class="rail-top__a" href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`]
     .concat(ar ? [`<a class="rail-top__a" href="${escapeHtml(ar.href)}"${cur('archive')}>Archive</a>`] : [])
-    // (the tagline in About's place, still the way to the About page — "Replace about with the tagline", 2026-12-02)
-    .concat(ab ? [`<a class="rail-top__a" href="${escapeHtml(ab.href)}"${cur('about')}>The Young American’s Magazine</a>`] : [])
+    // (the tagline in About's place for a moment — "Replace about with the tagline" — and About back since, "add back about, keep tagline in italics", 2026-12-02)
+    .concat(ab ? [`<a class="rail-top__a" href="${escapeHtml(ab.href)}"${cur('about')}>About</a>`] : [])
     .join('<span class="rail-top__sep">, </span>');
   const soc = contentSocials().replace('class="content-socials"', 'class="rail-socials"').replace(/content-socials__/g, 'rail-socials__');
   return `<div class="op-track"><div class="op-band">`
