@@ -31,6 +31,7 @@
       if (b.__key === key) return;
       b.__key = key;
       [].forEach.call(b.querySelectorAll('p:not(.tri-more)'), function (p) { p.remove(); });
+      b.style.removeProperty('line-height');
       var pad = parseFloat(getComputedStyle(b).paddingTop) + parseFloat(getComputedStyle(b).paddingBottom);
       var fits = function () {
         var ps = b.querySelectorAll('p');
@@ -45,9 +46,26 @@
         // (the paragraph that won't fit runs on to the column's foot, cut at a word — or goes, if under a dozen words fit)
         var words = p.textContent.split(/\s+/), lo = 1, hi = words.length;
         while (lo < hi) { var mid = (lo + hi + 1) >> 1; p.textContent = words.slice(0, mid).join(' ') + '…'; if (fits()) lo = mid; else hi = mid - 1; }
-        if (i > 0 && lo < 12) { p.remove(); break; }
+        // (the column filled to the picture's foot since — "I want body text to go from the top to the bottom of the
+        // image": the cut paragraph keeps what fits, however little)
         p.textContent = words.slice(0, lo).join(' ').replace(/[,;:.—–-]+$/, '') + '…';
+        if (!fits()) p.remove(); // (not even a word of it fits: the column ends on the paragraph before)
         break;
+      }
+      // (the fraction of a line left at the foot shared out as leading, so the last baseline sits on the picture's foot:
+      // n lines open by d each move the foot (n - 1)·d, the first and last lines' trimmed halves taking the rest)
+      var ps = b.querySelectorAll('p'), LH = parseFloat(getComputedStyle(b).lineHeight);
+      if (ps.length && LH) {
+        var n = 0;
+        [].forEach.call(ps, function (q) { n += Math.ceil(q.getBoundingClientRect().height / LH - 1e-3); });
+        var lh = LH;
+        for (var k = 0; k < 2 && n > 1; k++) {
+          var tall = ps[ps.length - 1].getBoundingClientRect().bottom - ps[0].getBoundingClientRect().top;
+          lh += (H - pad - tall) / (n - 1);
+          b.style.lineHeight = lh + 'px';
+        }
+        // (a text too short to reach the foot keeps its own leading, from the picture's top, rather than opening wide)
+        if (lh > LH + 1.5) b.style.removeProperty('line-height');
       }
     });
   };

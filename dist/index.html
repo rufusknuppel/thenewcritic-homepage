@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=bd653c04">
+<link rel="stylesheet" href="style.css?v=8610caf7">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13527,6 +13527,7 @@ window.ncOpenH = function () {
       if (b.__key === key) return;
       b.__key = key;
       [].forEach.call(b.querySelectorAll('p:not(.tri-more)'), function (p) { p.remove(); });
+      b.style.removeProperty('line-height');
       var pad = parseFloat(getComputedStyle(b).paddingTop) + parseFloat(getComputedStyle(b).paddingBottom);
       var fits = function () {
         var ps = b.querySelectorAll('p');
@@ -13540,9 +13541,21 @@ window.ncOpenH = function () {
         if (fits()) continue;
         var words = p.textContent.split(/\s+/), lo = 1, hi = words.length;
         while (lo < hi) { var mid = (lo + hi + 1) >> 1; p.textContent = words.slice(0, mid).join(' ') + '…'; if (fits()) lo = mid; else hi = mid - 1; }
-        if (i > 0 && lo < 12) { p.remove(); break; }
         p.textContent = words.slice(0, lo).join(' ').replace(/[,;:.—–-]+$/, '') + '…';
+        if (!fits()) p.remove(); // (not even a word of it fits: the column ends on the paragraph before)
         break;
+      }
+      var ps = b.querySelectorAll('p'), LH = parseFloat(getComputedStyle(b).lineHeight);
+      if (ps.length && LH) {
+        var n = 0;
+        [].forEach.call(ps, function (q) { n += Math.ceil(q.getBoundingClientRect().height / LH - 1e-3); });
+        var lh = LH;
+        for (var k = 0; k < 2 && n > 1; k++) {
+          var tall = ps[ps.length - 1].getBoundingClientRect().bottom - ps[0].getBoundingClientRect().top;
+          lh += (H - pad - tall) / (n - 1);
+          b.style.lineHeight = lh + 'px';
+        }
+        if (lh > LH + 1.5) b.style.removeProperty('line-height');
       }
     });
   };
