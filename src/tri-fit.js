@@ -75,7 +75,24 @@
     if (band.style.getPropertyValue('--nav-in') !== navIn + 'px') band.style.setProperty('--nav-in', navIn + 'px');
     if (band.style.getPropertyValue('--secs-in') !== secsIn + 'px') band.style.setProperty('--secs-in', secsIn + 'px');
   };
-  var run = function () { trim(); seat(); tlm(); };
+  // (the nav's start on the left edge of the stem of the opening name's T — "I'd like the nav to be lined up with the
+  // left edge of the stem of the t": the stem found once in the drawing's own units, by a run across the T under its
+  // bar, then put on the page each time, --nav-x; style.css THE NAV ON THE T)
+  var stem = function () {
+    var band = document.querySelector('main.has-mega .op-band');
+    var sv = [].filter.call(document.querySelectorAll('main.has-mega a.content-name svg'), function (v) { return v.getBoundingClientRect().height; })[0];
+    var t = sv && [].filter.call(sv.querySelectorAll('path'), function (q) { return getComputedStyle(q).display !== 'none'; })[0];
+    if (!band || !t || !t.isPointInFill || !t.getScreenCTM()) return;
+    if (t.__stem == null) {
+      var bb = t.getBBox(), y = bb.y + bb.height * 0.7, x;
+      for (x = bb.x; x < bb.x + bb.width; x += 0.05) if (t.isPointInFill(new DOMPoint(x, y))) break;
+      t.__stem = [x, y];
+    }
+    var at = new DOMPoint(t.__stem[0], t.__stem[1]).matrixTransform(t.getScreenCTM()).x - band.getBoundingClientRect().left;
+    var v = (Math.round(at * 2) / 2) + 'px';
+    if (band.style.getPropertyValue('--nav-x') !== v) band.style.setProperty('--nav-x', v);
+  };
+  var run = function () { trim(); seat(); tlm(); stem(); };
   run();
   addEventListener('load', run);
   addEventListener('newcritic:fitdone', run);
