@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=010ccb7e">
+<link rel="stylesheet" href="style.css?v=6d015bc6">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13664,7 +13664,19 @@ window.ncOpenH = function () {
     var tight = sl - nr < tw + 54;
     if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);
   };
-  var run = function () { trim(); seat(); tlm(); stem(); mid(); };
+  var span = function () {
+    var t = list.querySelector('.tri');
+    if (!t || innerWidth < 1024) { list.style.removeProperty('--tri-k'); return; }
+    var h = t.querySelector('.tri-head'), pc = t.querySelector('.tri-pic');
+    if (!h || !pc) return;
+    var k = parseFloat(list.style.getPropertyValue('--tri-k')) || 1;
+    var w0 = (h.getBoundingClientRect().width + pc.getBoundingClientRect().width) / k, room = t.clientWidth - 54;
+    if (!(w0 > 0) || !(room > 0)) return;
+    var nk = Math.max(1, room / w0);
+    if (Math.abs(nk - k) > 1e-4) list.style.setProperty('--tri-k', nk.toFixed(5));
+  };
+  span();
+  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); }); } }, { passive: true });
   list.addEventListener('click', function (e) {

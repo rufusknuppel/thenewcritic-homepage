@@ -129,7 +129,21 @@
     var tight = sl - nr < tw + 54;
     if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);
   };
-  var run = function () { trim(); seat(); tlm(); stem(); mid(); };
+  // (the posts from 27 to 27 — "Expand the title columns and images to stretch from 27px from the left and right of the
+  // site": the first post's title column and picture, unscaled, against the room between the 27s, --tri-k)
+  var span = function () {
+    var t = list.querySelector('.tri');
+    if (!t || innerWidth < 1024) { list.style.removeProperty('--tri-k'); return; }
+    var h = t.querySelector('.tri-head'), pc = t.querySelector('.tri-pic');
+    if (!h || !pc) return;
+    var k = parseFloat(list.style.getPropertyValue('--tri-k')) || 1;
+    var w0 = (h.getBoundingClientRect().width + pc.getBoundingClientRect().width) / k, room = t.clientWidth - 54;
+    if (!(w0 > 0) || !(room > 0)) return;
+    var nk = Math.max(1, room / w0);
+    if (Math.abs(nk - k) > 1e-4) list.style.setProperty('--tri-k', nk.toFixed(5));
+  };
+  span();
+  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); }); } }, { passive: true });
   // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column
