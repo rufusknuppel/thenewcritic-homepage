@@ -51,22 +51,27 @@
       }
     });
   };
-  // (THE NAME ON THE MIDDLE OF ITS ROOM — "Center tagline on open between section titles and nav", "Have the wordmark in
-  // top band be centered like the tagline", and the two ends switched since, "switch nav and sections": the nav at the
-  // left, the five at the right, each 54 in at the opening and 27 once the band pins; the name, and the tagline while it
-  // stood, on the middle between the nav's end and the five's start; --tlm-x, --tnc-x, style.css)
+  // (THE ENDS SHIFT IN FOR THE NAME AND THE BIRD — "Keep shift", "But shift in, Have the wordmark appear on the left
+  // and bird on the right", 2026-12-01: the nav at 27 from the left and the five at 27 from the right at the opening;
+  // as the band pins the name comes in at the left, 27 in, and the bird at the right, 27 in, and the two slide in to
+  // stand 27 off them — --nav-in, the name's ink end, and --secs-in, the bird's ink width and 27; style.css)
   var tlm = function () {
-    var band = document.querySelector('main.has-mega .op-band'), sx = band && band.querySelector(':scope > nav.op-secs');
-    var nv = band && band.querySelector('.rail-top__nav'), as = nv ? nv.querySelectorAll('.rail-top__a') : [];
-    if (!sx || !as.length) return;
-    var W = document.documentElement.clientWidth;
-    var rg = document.createRange();
-    rg.setStartBefore(as[0]); rg.setEndAfter(as[as.length - 1]);
-    var navW = rg.getBoundingClientRect().width, on = getComputedStyle(sx).display !== 'none';
-    var mid = function (m) { return Math.round(on ? (m + navW + (W - m - sx.offsetWidth)) / 2 : W / 2); };
-    var x = mid(54), y = mid(27);
-    if (band.style.getPropertyValue('--tlm-x') !== x + 'px') band.style.setProperty('--tlm-x', x + 'px');
-    if (band.style.getPropertyValue('--tnc-x') !== y + 'px') band.style.setProperty('--tnc-x', y + 'px');
+    var band = document.querySelector('main.has-mega .op-band');
+    var nm = band && band.querySelector(':scope > a.op-tnc'), bd = band && band.querySelector(':scope > .op-bird');
+    if (!nm || !bd) return;
+    var ink = function (el) {
+      var l = 1e9, r = -1e9;
+      [].forEach.call(el.querySelectorAll('path'), function (p) {
+        var q = p.getBoundingClientRect();
+        if (q.width && getComputedStyle(p.closest('svg')).display !== 'none') { l = Math.min(l, q.left); r = Math.max(r, q.right); }
+      });
+      return r > l ? { l: l, r: r } : null;
+    };
+    var bl = band.getBoundingClientRect().left, n = ink(nm), b = ink(bd);
+    if (!n || !b) return;
+    var navIn = Math.round(n.r - bl), secsIn = Math.round(b.r - b.l + 27);
+    if (band.style.getPropertyValue('--nav-in') !== navIn + 'px') band.style.setProperty('--nav-in', navIn + 'px');
+    if (band.style.getPropertyValue('--secs-in') !== secsIn + 'px') band.style.setProperty('--secs-in', secsIn + 'px');
   };
   var run = function () { trim(); seat(); tlm(); };
   run();

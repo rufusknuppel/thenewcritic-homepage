@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=8020a788">
+<link rel="stylesheet" href="style.css?v=36590109">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13547,17 +13547,22 @@ window.ncOpenH = function () {
     });
   };
   var tlm = function () {
-    var band = document.querySelector('main.has-mega .op-band'), sx = band && band.querySelector(':scope > nav.op-secs');
-    var nv = band && band.querySelector('.rail-top__nav'), as = nv ? nv.querySelectorAll('.rail-top__a') : [];
-    if (!sx || !as.length) return;
-    var W = document.documentElement.clientWidth;
-    var rg = document.createRange();
-    rg.setStartBefore(as[0]); rg.setEndAfter(as[as.length - 1]);
-    var navW = rg.getBoundingClientRect().width, on = getComputedStyle(sx).display !== 'none';
-    var mid = function (m) { return Math.round(on ? (m + navW + (W - m - sx.offsetWidth)) / 2 : W / 2); };
-    var x = mid(54), y = mid(27);
-    if (band.style.getPropertyValue('--tlm-x') !== x + 'px') band.style.setProperty('--tlm-x', x + 'px');
-    if (band.style.getPropertyValue('--tnc-x') !== y + 'px') band.style.setProperty('--tnc-x', y + 'px');
+    var band = document.querySelector('main.has-mega .op-band');
+    var nm = band && band.querySelector(':scope > a.op-tnc'), bd = band && band.querySelector(':scope > .op-bird');
+    if (!nm || !bd) return;
+    var ink = function (el) {
+      var l = 1e9, r = -1e9;
+      [].forEach.call(el.querySelectorAll('path'), function (p) {
+        var q = p.getBoundingClientRect();
+        if (q.width && getComputedStyle(p.closest('svg')).display !== 'none') { l = Math.min(l, q.left); r = Math.max(r, q.right); }
+      });
+      return r > l ? { l: l, r: r } : null;
+    };
+    var bl = band.getBoundingClientRect().left, n = ink(nm), b = ink(bd);
+    if (!n || !b) return;
+    var navIn = Math.round(n.r - bl), secsIn = Math.round(b.r - b.l + 27);
+    if (band.style.getPropertyValue('--nav-in') !== navIn + 'px') band.style.setProperty('--nav-in', navIn + 'px');
+    if (band.style.getPropertyValue('--secs-in') !== secsIn + 'px') band.style.setProperty('--secs-in', secsIn + 'px');
   };
   var run = function () { trim(); seat(); tlm(); };
   run();

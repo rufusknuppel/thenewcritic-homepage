@@ -369,6 +369,8 @@ function opBand(currentKey = '') {
     // "Remove the date. Replace with Latest, Essays, Postscript, Contra, Editors' Picks in Neue", 2026-12-01; build.js
     // triHtml's ids, style.css THE SECTIONS IN THE BAND; "Latest, Essays, Postscript, Contra, Classics" since, the
     // editors' picks called Classics)
+    // (the date back for a minute, between the nav and the five — "Bring back date, centered between the nav and the
+    // sections" — and gone again, "Remove date", 2026-12-01)
     + `<nav class="op-secs" aria-label="Sections">${[['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']]
       .map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep">, </span>')}</nav>`
     + (TLM_WORDS ? `<a class="rail-tlm" href="#top" aria-label="${escapeHtml(SITE_TAGLINE)}" style="--rl-lwt: ${tlmLineW().toFixed(4)}"><span class="rail-tlm__g">The Young American Magazine</span></a>` : '')
