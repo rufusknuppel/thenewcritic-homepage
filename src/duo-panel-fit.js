@@ -8188,6 +8188,10 @@
               // (26 since, the band's rule gone and the posts 27 taller up into its room — "Remove the line under the top band, but
               // expand sidebar and content 27px up to fill", 2026-12-01)
               topGapW = 26;
+              // (2 since, the top post as far under The Young American Magazine's ink as that stands under the name's — "Start the
+              // top post equal distance under the top band as between the top band and the young american magazine", 2026-12-01:
+              // 26 to 27 at 1024, 1440 and 1920, the tagline's descenders 24 over the band's foot)
+              topGapW = 2;
               if (ohS && document.querySelector('.latest-rail__hold > a.rail-tnc')) cnH = ohS + topGapW;
               else if (fr0 && fr0.offsetHeight && document.querySelector('.latest-rail__hold > a.rail-tnc')) cnH = (window.ncOpenH ? window.ncOpenH() : 0) + Math.max(0, (document.documentElement.clientHeight - (window.ncOpenH && window.ncOpenH() ? document.querySelector('main .op-band').offsetHeight : 0) - fr0.getBoundingClientRect().height) / 2);
               if (fr0 && fr0.offsetHeight) rowDelta = (cnH - (window.pageYOffset || 0)) - fr0.getBoundingClientRect().top;
