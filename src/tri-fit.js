@@ -118,6 +118,7 @@
     if (!a) return;
     var t = a.closest('.tri'), open = !t.classList.contains('tri--open');
     t.classList.toggle('tri--open', open);
+    t.classList.toggle('tri--shut', !open); // (the arrow's hop back, only once it has been opened)
     a.setAttribute('aria-expanded', open ? 'true' : 'false');
     a.setAttribute('aria-label', open ? 'Back to the title' : 'Read the opening');
   });
