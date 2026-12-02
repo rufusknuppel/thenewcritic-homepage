@@ -16,7 +16,10 @@
     // (its place in the track by its own margin, not offsetTop: a stuck band's offsetTop carries the stick, and the list
     // was thrown thousands down once the reader had scrolled; the band is the track's one child)
     var bs = getComputedStyle(band), ts = getComputedStyle(track);
-    var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight - at);
+    // (with the band over the name since — "Move nav and sections above the top wordmark. Have posts pull over wordmark",
+    // 2026-12-01 — the list's top 27 under the name, which stands held under the band, style.css THE BAND OVER THE NAME)
+    var cn = document.querySelector('main.has-mega a.content-name'), under = cn && getComputedStyle(cn).position === 'fixed' ? cn.offsetHeight + 27 : 0;
+    var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight + under - at);
     if (mt !== cur) list.style.marginTop = mt + 'px';
   };
   var trim = function () {
@@ -76,6 +79,15 @@
     if (band.style.getPropertyValue('--secs-in') !== secsIn + 'px') band.style.setProperty('--secs-in', secsIn + 'px');
   };
   var run = function () { trim(); seat(); tlm(); };
+  // (the held name out of sight once the posts have gone up past it, so nothing after them shows it)
+  var cnHide = function () {
+    var cn = document.querySelector('main.has-mega a.content-name');
+    if (!cn || getComputedStyle(cn).position !== 'fixed') { if (cn) cn.classList.remove('tri-gone'); return; }
+    var gone = list.getBoundingClientRect().bottom < cn.getBoundingClientRect().bottom;
+    if (gone !== cn.classList.contains('tri-gone')) cn.classList.toggle('tri-gone', gone);
+  };
+  var cnT = false;
+  addEventListener('scroll', function () { if (!cnT) { cnT = true; requestAnimationFrame(function () { cnT = false; cnHide(); }); } }, { passive: true });
   run();
   addEventListener('load', run);
   addEventListener('newcritic:fitdone', run);

@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=ea1e5a82">
+<link rel="stylesheet" href="style.css?v=6125a2f0">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13512,7 +13512,8 @@ window.ncOpenH = function () {
     var cur = parseFloat(list.style.marginTop) || 0;
     var at = list.getBoundingClientRect().top - track.getBoundingClientRect().top - cur;
     var bs = getComputedStyle(band), ts = getComputedStyle(track);
-    var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight - at);
+    var cn = document.querySelector('main.has-mega a.content-name'), under = cn && getComputedStyle(cn).position === 'fixed' ? cn.offsetHeight + 27 : 0;
+    var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight + under - at);
     if (mt !== cur) list.style.marginTop = mt + 'px';
   };
   var trim = function () {
@@ -13565,6 +13566,14 @@ window.ncOpenH = function () {
     if (band.style.getPropertyValue('--secs-in') !== secsIn + 'px') band.style.setProperty('--secs-in', secsIn + 'px');
   };
   var run = function () { trim(); seat(); tlm(); };
+  var cnHide = function () {
+    var cn = document.querySelector('main.has-mega a.content-name');
+    if (!cn || getComputedStyle(cn).position !== 'fixed') { if (cn) cn.classList.remove('tri-gone'); return; }
+    var gone = list.getBoundingClientRect().bottom < cn.getBoundingClientRect().bottom;
+    if (gone !== cn.classList.contains('tri-gone')) cn.classList.toggle('tri-gone', gone);
+  };
+  var cnT = false;
+  addEventListener('scroll', function () { if (!cnT) { cnT = true; requestAnimationFrame(function () { cnT = false; cnHide(); }); } }, { passive: true });
   run();
   addEventListener('load', run);
   addEventListener('newcritic:fitdone', run);
