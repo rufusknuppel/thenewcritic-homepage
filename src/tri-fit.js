@@ -18,7 +18,10 @@
     var bs = getComputedStyle(band), ts = getComputedStyle(track);
     // (with the band over the name since — "Move nav and sections above the top wordmark. Have posts pull over wordmark",
     // 2026-12-01 — the list's top 27 under the name, which stands held under the band, style.css THE BAND OVER THE NAME)
-    var cn = document.querySelector('main.has-mega a.content-name'), under = cn && getComputedStyle(cn).position === 'fixed' ? cn.offsetHeight + 27 : 0;
+    // (the name's ink right under the band since — "Have the wordmark start right underneath top band": its box rides
+    // 27 up, its own top room, so the list goes from where the box stands, not the band's foot)
+    var cn = document.querySelector('main.has-mega a.content-name'), cs = cn && getComputedStyle(cn);
+    var under = cs && cs.position === 'fixed' ? cn.offsetHeight + 27 + (parseFloat(cs.top) - band.offsetHeight) : 0;
     var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight + under - at);
     if (mt !== cur) list.style.marginTop = mt + 'px';
   };

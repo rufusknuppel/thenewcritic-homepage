@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=6125a2f0">
+<link rel="stylesheet" href="style.css?v=4945ea2e">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13512,7 +13512,8 @@ window.ncOpenH = function () {
     var cur = parseFloat(list.style.marginTop) || 0;
     var at = list.getBoundingClientRect().top - track.getBoundingClientRect().top - cur;
     var bs = getComputedStyle(band), ts = getComputedStyle(track);
-    var cn = document.querySelector('main.has-mega a.content-name'), under = cn && getComputedStyle(cn).position === 'fixed' ? cn.offsetHeight + 27 : 0;
+    var cn = document.querySelector('main.has-mega a.content-name'), cs = cn && getComputedStyle(cn);
+    var under = cs && cs.position === 'fixed' ? cn.offsetHeight + 27 + (parseFloat(cs.top) - band.offsetHeight) : 0;
     var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight + under - at);
     if (mt !== cur) list.style.marginTop = mt + 'px';
   };
