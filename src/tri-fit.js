@@ -135,10 +135,6 @@
     var tw = tg.firstElementChild ? tg.firstElementChild.getBoundingClientRect().width : 0;
     var tight = sl - nr < tw + 54;
     if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);
-    // (the bird in the tagline's place once the band has come up to the top, the tagline back above it — "Have the bird
-    // replace the young american's magazine", "But on scroll"; style.css THE BIRD FOR THE TAGLINE)
-    var up = band.getBoundingClientRect().top <= 0.5;
-    if (up !== tg.classList.contains('tlm-bird')) tg.classList.toggle('tlm-bird', up);
   };
   // (the posts from 27 to 27 — "Expand the title columns and images to stretch from 27px from the left and right of the
   // site": the first post's title column and picture, unscaled, against the room between the 27s, --tri-k)
