@@ -35182,9 +35182,10 @@ html:not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not(#nc-fl):not
 
 /* (THE NEUE ON THE BAND'S MIDDLE — "Neue doesn't look centered in top band", "vertically": the capitals' ink, 10 rows of
    the 12.7, on the band's middle, 29.5 over and under at 69 — the five were 2.5 low, the nav 4.5, their line boxes set
-   for the Garamond) */
-html:not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx) body main .op-band > nav.op-secs{ top: calc(50% - 2.5px) !important; }
-@media (min-width: 1024px){ html:not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx) body main .op-band .rail-top__nav :is(.rail-top__a, .rail-top__sep){ position: relative !important; top: -4.5px !important; } } /* (the computer's band only: a phone's nav is a line of its own under the name) */
+   for the Garamond; set again once the two ends had switched, the nav's lift gone and the five half a pixel under the
+   middle, "Neue doesn't look vertically centered in top band") */
+html:not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx) body main .op-band > nav.op-secs{ top: calc(50% + 0.5px) !important; }
+@media (min-width: 1024px){ html:not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx) body main .op-band .rail-top__nav :is(.rail-top__a, .rail-top__sep){ position: relative !important; top: 0 !important; } } /* (the computer's band only: a phone's nav is a line of its own under the name) */
 
 /* NO TAGLINE IN THE BAND (2026-12-01 — "Remove the young american magazine"): The Young American Magazine out of the
    band on every page (hidden, not removed: the band's scripts still seat off it); the band's middle empty at the
@@ -35215,5 +35216,14 @@ html:not(#nc-ty):not(#nc-ty):not(#nc-ty):not(#nc-ty):not(#nc-ty):not(#nc-ty):not
     left: auto !important; right: 54px !important; translate: 0 -50%;
     animation: nc-secs-r linear both !important; animation-timeline: scroll(root) !important;
     animation-range: 0 calc(0.9 * var(--op-s, 1px)) !important;
+  }
+}
+
+/* (THE PHONE'S NAV AS WIDE AS ITS NAME LEAVES IT — the phone's band sizes its name off a nav 11.4 of --ph-f wide, the
+   Garamond's; the Neue's line runs 16.46 of its size, so on a phone its size is the room's over that, and the name keeps
+   its word space before it: "Neue doesn't look vertically centered in top band", seen on the phone after) */
+@media (max-width: 1023.98px){
+  html:not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx):not(#nc-sx) body main .op-band .rail-top__nav :is(.rail-top__a, .rail-top__sep){
+    font-size: calc(var(--ph-f, 16.9px) * 11.4 / 16.46) !important; letter-spacing: 0.0638em !important;
   }
 }
