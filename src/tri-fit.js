@@ -21,7 +21,27 @@
     // (the name's ink right under the band since — "Have the wordmark start right underneath top band": its box rides
     // 27 up, its own top room, so the list goes from where the box stands, not the band's foot)
     var cn = document.querySelector('main.has-mega a.content-name'), cs = cn && getComputedStyle(cn);
-    var under = cs && cs.position === 'fixed' ? cn.offsetHeight + 27 + (parseFloat(cs.top) - band.offsetHeight) : 0;
+    // (the round letters stand a little over the flat ones' tops — "Cs are getting cut off": the name down by that much,
+    // --cn-over, so the C's crowns clear the band's foot)
+    var held = function (c) { return c && c.animationName.indexOf('nc-cn-ride') >= 0; };
+    var overN = 0;
+    if (held(cs)) {
+      // (the window's top in main, for the name's riding box — style.css THE BAND OVER THE NAME)
+      var main = cn.offsetParent, cy = main ? -Math.round(main.getBoundingClientRect().top + scrollY) + 'px' : '';
+      if (cy && cn.style.getPropertyValue('--cn-y') !== cy) cn.style.setProperty('--cn-y', cy);
+      var top = 1e9, inkTop = 1e9;
+      [].forEach.call(cn.querySelectorAll('svg'), function (sv) {
+        var r = sv.getBoundingClientRect();
+        if (!r.height) return;
+        top = Math.min(top, r.top);
+        [].forEach.call(sv.querySelectorAll('path'), function (pa) { if (getComputedStyle(pa).display !== 'none') inkTop = Math.min(inkTop, pa.getBoundingClientRect().top); });
+      });
+      var over = top < 1e9 && inkTop < 1e9 ? Math.max(0, Math.ceil(top - inkTop)) + 'px' : '';
+      if (over && cn.style.getPropertyValue('--cn-over') !== over) cn.style.setProperty('--cn-over', over);
+      overN = parseFloat(over) || 0;
+    }
+    // (the box's top 27 over the band's foot, less the C's rise: the list 27 under its foot)
+    var under = held(cs) ? cn.offsetHeight + overN : 0;
     var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight + under - at);
     if (mt !== cur) list.style.marginTop = mt + 'px';
   };
@@ -85,7 +105,7 @@
   // (the held name out of sight once the posts have gone up past it, so nothing after them shows it)
   var cnHide = function () {
     var cn = document.querySelector('main.has-mega a.content-name');
-    if (!cn || getComputedStyle(cn).position !== 'fixed') { if (cn) cn.classList.remove('tri-gone'); return; }
+    if (!cn || getComputedStyle(cn).animationName.indexOf('nc-cn-ride') < 0) { if (cn) cn.classList.remove('tri-gone'); return; }
     var gone = list.getBoundingClientRect().bottom < cn.getBoundingClientRect().bottom;
     if (gone !== cn.classList.contains('tri-gone')) cn.classList.toggle('tri-gone', gone);
   };
