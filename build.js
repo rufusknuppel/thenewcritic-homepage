@@ -373,7 +373,7 @@ function opBand(currentKey = '') {
     // sections" — and gone again, "Remove date", 2026-12-01)
     + `<nav class="op-secs" aria-label="Sections">${[['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']]
       .map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep">, </span>')}</nav>`
-    + (TLM_WORDS ? `<a class="rail-tlm" href="#top" aria-label="${escapeHtml(SITE_TAGLINE)}" style="--rl-lwt: ${tlmLineW().toFixed(4)}"><span class="rail-tlm__g">The Young American Magazine</span></a>` : '')
+    + (TLM_WORDS ? `<a class="rail-tlm" href="#top" aria-label="${escapeHtml(SITE_TAGLINE)}" style="--rl-lwt: ${tlmLineW().toFixed(4)}"><span class="rail-tlm__g">The Young American’s Magazine</span></a>` : '')
     // (THE NEW CRITIC in THE LAST MAGAZINE's place since, as tall, coming in as it goes over the last fifth of the
     // opening name's climb out of the window — "Over the last 20% of the new critic disappearing, have the last magazine
     // fade out in the nav band and be replaced by THE NEW CRITIC, same height", 2026-10-15; style.css THE NAME INTO THE

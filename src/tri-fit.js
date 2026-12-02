@@ -115,7 +115,23 @@
     var v = (Math.round(at * 2) / 2) + 'px';
     if (band.style.getPropertyValue('--nav-x') !== v) band.style.setProperty('--nav-x', v);
   };
-  var run = function () { trim(); seat(); tlm(); stem(); };
+  // (the tagline on the middle of the room between the nav's end and the five's start, kept there as the nav slides,
+  // and out where it won't stand 27 clear of both — "Add The Young American's Magazine in dek font between the nav and
+  // section titles"; style.css THE TAGLINE BETWEEN THE NAV AND THE FIVE)
+  var mid = function () {
+    var band = document.querySelector('main.has-mega .op-band');
+    var tg = band && band.querySelector(':scope > a.rail-tlm'), nv = band && band.querySelector('.rail-top__nav'), sc = band && band.querySelector(':scope > nav.op-secs');
+    if (!tg || !nv || !sc || innerWidth < 1024) return;
+    var nr = nv.getBoundingClientRect().right, sl = sc.getBoundingClientRect().left;
+    var x = Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px';
+    if (band.style.getPropertyValue('--tlm-x') !== x) band.style.setProperty('--tlm-x', x);
+    var tw = tg.firstElementChild ? tg.firstElementChild.getBoundingClientRect().width : 0;
+    var tight = sl - nr < tw + 54;
+    if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);
+  };
+  var run = function () { trim(); seat(); tlm(); stem(); mid(); };
+  var midT = false;
+  addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); }); } }, { passive: true });
   // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column
   // under the image. Have an arrow on the image that causes it to slide"; style.css THE TEXT TUCKED UNDER THE PICTURE)
   list.addEventListener('click', function (e) {
