@@ -413,7 +413,7 @@ function siteFooter() {
     // (the copyright at the right since, where Est. stood, and the middle The Young American's Magazine — "Replace EST
     // with the copyright, replace copyright with The Young American's Magazine", 2026-12-01)
     // (the name back, under the line and mirrored top to bottom — "Add the wordmark back to the footer under the colophon but mirror it vertically", 2026-11-06)
-    + `<a class="nc-foot__name nc-foot__name--under" href="#top" aria-label="${escapeHtml(SITE_NAME)}">${bandBlockWords()}</a>`
+    + `<a class="nc-foot__name nc-foot__name--under" href="#top" aria-label="${escapeHtml(SITE_NAME)}" style="--nf-lwb: ${bandBlockLineW().toFixed(4)}">${bandBlockWords()}</a>`
     + `</footer><script>(function(){var f=document.querySelector('.nc-foot');if(!f)return;[].slice.call(document.querySelectorAll('body > .nc-vr')).reverse().forEach(function(v){document.body.insertBefore(v,document.body.firstChild);});var seat=function(){`
     + `var w=document.querySelector('a.content-name .content-name__block > .tnc-words'),b=document.querySelector('main .op-band');`
     + `if(w){var fs=parseFloat(getComputedStyle(w).fontSize);if(fs>0)f.style.setProperty('--nf-fs',fs+'px');}`
