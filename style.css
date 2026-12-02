@@ -35002,7 +35002,7 @@ html body .tnc-words > .tnc-words__grp > .tnc-words__row > svg.tnc-bird:not(#nc-
        the posts' one height, up to what the two columns and the 27s leave; a narrower picture centres the row, the
        rest to the outer edges — "Make side columns narrower, and images variable widths, and add padding to outer
        edges when necessary") */
-    --tri-s: calc(clamp(240px, 20vw, 400px) + 27px); /* (27 wider each since — "Expand columns by 27px each") */
+    --tri-s: calc(clamp(240px, 20vw, 400px) + 54px); /* (27 wider each since — "Expand columns by 27px each" — and 27 more, "Expand both columns by 27px") */
     --tri-room: calc(100vw - 54px - 2 * var(--tri-s));
     /* (the picture and the text column as wide as the rows' were, read off them at 1024, 1440 and 1920 — 483 / 789 /
        1069 and 304 / 366 / 508 — and drawn straight between — "Columns should keep width from old state of site"; the
