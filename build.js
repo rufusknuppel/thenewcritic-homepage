@@ -284,7 +284,8 @@ function tlmWords() {
 // since — NAME_SPACE, THE BIRD BETWEEN NEW AND CRITIC)
 // THE BIRD IN THE NAME (2026-12-01 — "Move the bird into the top wordmark", "Make it the same height", "As the letters", "Also
 // add it proportionally beside the top band too"): the column's swallow (assets/bird-column.svg, whose ink touches its box
-// on every side) drawn as a word of the name between NEW and CRITIC, as tall as the capitals, a word space either side; in
+// on every side) drawn as a word of the name after CRITIC ("I want it on the other side of Critic"), as tall as the
+// capitals, a word space before it; in
 // the opening's name and the band's small one alike, and counted in the line's width so each fits as before.
 const NAME_BIRD = (() => {
   const f = path.join(__dirname, 'assets', 'bird-column.svg');
@@ -299,8 +300,8 @@ const bandBlockLineW = (sp = 1.5) => ['the', 'new', 'critic'].reduce((t, x) => t
 function bandBlockWords(sp = 1.5) {
   const w = (x) => spacedWord(x, LETTER_K).svg;
   return `<span class="tnc-words" style="--tw-space: ${(sp * WM_SPACE).toFixed(4)}">`
-    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}${NAME_BIRD ? NAME_BIRD.svg : ''}</span></span>`
-    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}</span></span></span>`;
+    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}</span></span>`
+    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}${NAME_BIRD ? NAME_BIRD.svg : ''}</span></span></span>`;
 }
 function stampWords() {
   // (the hand-drawn letters as their drawing spaces them, NEW's gaps every word's; the words half as far apart again
