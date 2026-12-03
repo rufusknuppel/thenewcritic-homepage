@@ -396,8 +396,9 @@ function opBand(currentKey = '') {
     // opening name's climb out of the window — "Over the last 20% of the new critic disappearing, have the last magazine
     // fade out in the nav band and be replaced by THE NEW CRITIC, same height", 2026-10-15; style.css THE NAME INTO THE
     // BAND)
-    // (the bird after CRITIC here too, the bird at the band's right gone — "Then move Critic over in the top band too", 2026-12-02)
-    + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${birdAfterCritic(bandBlockWords())}</a>`
+    // (the bird after CRITIC here too, the bird at the band's right gone — "Then move Critic over in the top band too", 2026-12-02;
+    // the bird back between NEW and CRITIC since — "Move bird between NEW and Critic", 2026-12-02)
+    + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${bandBlockWords()}</a>`
     // (the name's bird at the band's top right once the band pins, the name at its left without it — "When band hits, move the
     // bird to the top right of the band, leaving just The New Critic in the top left", 2026-12-01; style.css THE BIRD AT THE
     // BAND'S RIGHT)
@@ -565,6 +566,8 @@ function contentNameBlock() {
   const tlmK = TLM_WORDS ? spacedWord('critic', LETTER_K).ar / tlmLineW() : 0;
   const words = !TLM_WORDS ? bandBlockWords() : bandBlockWords().replace(/(<span class="tnc-words__grp)("><span class="tnc-words__row">)((?:(?!<span class="tnc-words__grp)[\s\S])*)$/,
     (m, a1, a2, rest) => `${a1} tnc-words__grp--critic${a2}${rest.replace(/<\/span><\/span>$/, `</span><span class="content-name__tlm" aria-label="${escapeHtml(SITE_TAGLINE)}">${tlmWords()}</span></span>`)}`);
+  // (the bird back between NEW and CRITIC since — "Move bird between NEW and Critic", 2026-12-02; the lines below
+  // unused, kept for the record)
   // (THE BIRD AFTER CRITIC — "Move critic to the other side of bird in the top band", 2026-12-02: the opening name
   // reads THE NEW CRITIC and then the bird, half a word space after CRITIC, NEW to CRITIC a whole one; its line half a
   // space longer for it, so it refits its room. The band's and the foot's names keep the bird between NEW and CRITIC)
@@ -573,7 +576,7 @@ function contentNameBlock() {
     .replace(/(tnc-words__grp--critic"><span class="tnc-words__row">[\s\S]*?<\/svg>)/, (m) => m + after);
   const lw = bandBlockLineW() + (NAME_BIRD ? 0.5 * NAME_SP * WM_SPACE : 0);
   return cn.replace('<a class="content-name content-name--stamp"', '<a class="content-name content-name--stamp content-name--block"')
-    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${lw.toFixed(4)}; --cn-lwb0: ${lw.toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words2}</span></a>`);
+    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${bandBlockLineW().toFixed(4)}; --cn-lwb0: ${bandBlockLineW().toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words}</span></a>`);
 }
 function contentName() {
   const TNC_MARK = TNC_BOX;
