@@ -4049,7 +4049,8 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // between sections")
   // (THE LATEST opening on the three newest essays, then the newest of every kind after them — "I'd like the top three
   // posts to be the latest essays", 2026-12-02)
-  const topEssays = essays.filter(dated).sort((a, b) => b.date - a.date).slice(0, 3);
+  // (five since — "Add 2 more essays to the latest essays")
+  const topEssays = essays.filter(dated).sort((a, b) => b.date - a.date).slice(0, 5);
   const latestPosts = [...topEssays, ...[...essays, ...postscripts, ...contras].filter(dated).filter((p) => !topEssays.includes(p)).sort((a, b) => b.date - a.date)].slice(0, SEC_N);
   // EDITORS' PICKS under CONTRA (2026-10-04, at the user's word: "Under
   // contra section, add an Editor's Picks section. Use selections from the
@@ -4499,7 +4500,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   const TRI_GROUPS = [
     { key: 'latest', band: 'The Latest Essays', rows: topEssays.map((p) => [p]) },
     { key: 'postscript', band: 'Postscript', rows: chunk(byDate(postscripts).slice(0, 4), 2) },
-    { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 3), 3) },
+    { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 6), 3) }, // (two rows since — "Add a second row of contras")
     { key: 'picks', band: 'Editors’ Picks', rows: pickRows.flat().filter((p) => !topEssays.includes(p)).map((p) => [p]) },
   ].filter((g) => g.rows.length);
   let triI = 0;
