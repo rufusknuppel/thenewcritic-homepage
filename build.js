@@ -4477,6 +4477,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     const cap = kindOf(p) === 'essay' ? TRI_CHARS * 2 : TRI_CHARS;
     let n = 0; const keep = paras.filter((t) => { if (n >= cap) return false; n += t.length; return true; });
     const href = escapeHtml(p.link);
+    // (the kicker out of the head since — "Remove kickers", 2026-12-02)
     // (the head as title, author, date · section, kicker, dek — "Move section beside date separated by a dot. Move kicker
     // below date and section", 2026-12-02)
     // (the picture's shape by its kind, as the rows had it: a review square, a postscript 4:5, an essay its own; its
@@ -4484,7 +4485,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // 489-wide file stretched over 732)
     const k = kindOf(p);
     return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}${(i % 2 === 1) !== swap ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
-    <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on || sec ? `<p class="tri-when">${on ? `<span>${escapeHtml(on)}</span>` : ''}${sec ? `<span class="tri-when__dot" aria-hidden="true"> · </span><a class="tri-when__sec" href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(/^essays$/i.test(sec) ? 'Essay' : sec)}</a>` : ''}</p>` : ''}${p.kicker ? `<p class="tri-kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
+    <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on || sec ? `<p class="tri-when">${on ? `<span>${escapeHtml(on)}</span>` : ''}${sec ? `<span class="tri-when__dot" aria-hidden="true"> · </span><a class="tri-when__sec" href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(/^essays$/i.test(sec) ? 'Essay' : sec)}</a>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
     <div class="tri-mover"><a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 66vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}${kindOf(p) === 'postscript' && p.head ? ` data-face="${(+p.head[0]).toFixed(3)} ${(+p.head[1]).toFixed(3)}"` : ''}>` : ''}</a><button class="tri-arrow" type="button" aria-expanded="false" aria-controls="tri-body-${i}" aria-label="Read the opening"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
