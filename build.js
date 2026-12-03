@@ -4467,6 +4467,20 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   const triFirst = new Map(SECTIONS.map((sec) => [sec.posts[0], sec.key]));
   // (no charcoal posts — "Remove all charcoal", 2026-12-02: every post cream, title, text and circle; the turns kept
   // behind this switch)
+  // (the titles in sentence case — "make titles neue haas, sentence case", 2026-12-02: the first word's capital kept,
+  // the rest lowered, but names keep theirs — a word with a capital inside it (SlutCon, McNally), and the names listed
+  // here; add a name to TRI_NAMES when a new title carries one)
+  const TRI_NAMES = ['Claude', 'Jasmine Sun’s', 'The New Statesman', 'Coxon Day', 'Freya India', 'Covid', 'Curtis Yarvin Jr.', 'Sontag', 'America', 'American', 'New York', 'Silicon Valley', 'Stanford', 'AI', 'God'];
+  const triSentence = (t) => {
+    const keep = [];
+    for (const n of TRI_NAMES) { let k = t.indexOf(n); while (k >= 0) { const e = k + n.length; if ((k === 0 || !/[\p{L}]/u.test(t[k - 1])) && (e === t.length || !/[\p{L}]/u.test(t[e]))) for (let m = k; m < e; m++) keep[m] = true; k = t.indexOf(n, k + 1); } }
+    let first = true;
+    return t.replace(/[\p{L}\u00AD'\u2019.]+/gu, (w, at) => {
+      const was = first; first = false;
+      if (was || keep[at] || /\p{Ll}\p{Lu}/u.test(w.replace(/\u00AD/g, ''))) return w;
+      return w.toLowerCase();
+    });
+  };
   const TRI_DARK = false;
   const triArt = (p, i, firstKey, odd = i % 2 === 0, swap = false, cream = false) => {
     const d = /_(\d+)x(\d+)\.[a-z]+$/i.exec(decodeURIComponent(p.image || ''));
@@ -4491,7 +4505,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // 489-wide file stretched over 732)
     const k = kindOf(p);
     return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
-    <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on || sec ? `<p class="tri-when">${on ? `<span>${escapeHtml(on)}</span>` : ''}${sec ? `<span class="tri-when__dot" aria-hidden="true"> · </span><a class="tri-when__sec" href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(/^essays$/i.test(sec) ? 'Essay' : sec)}</a>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
+    <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(triSentence(p.title || ''))}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on || sec ? `<p class="tri-when">${on ? `<span>${escapeHtml(on)}</span>` : ''}${sec ? `<span class="tri-when__dot" aria-hidden="true"> · </span><a class="tri-when__sec" href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(/^essays$/i.test(sec) ? 'Essay' : sec)}</a>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
     <div class="tri-mover"><a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 66vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}${kindOf(p) === 'postscript' && p.head ? ` data-face="${(+p.head[0]).toFixed(3)} ${(+p.head[1]).toFixed(3)}"` : ''}>` : ''}</a><button class="tri-arrow" type="button" aria-expanded="false" aria-controls="tri-body-${i}" aria-label="Read the opening"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.25 3.5 5.75 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
