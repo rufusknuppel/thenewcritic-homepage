@@ -300,8 +300,10 @@ const NAME_BIRD = (() => {
 // spacing between the words and bird in the wordmark by 20%", 2026-12-02; the line's width counted at the same, so each
 // copy of the name refits its room)
 const NAME_SP = 1.2;
+// (the bird 5% taller than the capitals, centred on them, its width counted at the same — "Make bird 5% bigger", 2026-12-02)
+const BIRD_K = 1.05;
 const bandBlockLineW = (sp = NAME_SP) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
-  + (NAME_BIRD ? NAME_BIRD.ar : 0); // (half a word space either side of it, the one space between NEW and CRITIC split)
+  + (NAME_BIRD ? BIRD_K * NAME_BIRD.ar : 0); // (half a word space either side of it, the one space between NEW and CRITIC split)
 function bandBlockWords(sp = NAME_SP) {
   const w = (x) => spacedWord(x, LETTER_K).svg;
   return `<span class="tnc-words" style="--tw-space: ${(sp * WM_SPACE).toFixed(4)}">`
@@ -4471,7 +4473,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // (the picture's shape by its kind, as the rows had it: a review square, a postscript 4:5, an essay its own)
     const k = kindOf(p);
     return `<article${triFirst.has(p) ? ` id="tri-${triFirst.get(p)}"` : ''} class="tri tri--${k}${i % 2 ? '' : ' tri--odd'}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
-    <div class="tri-head">${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}<a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${dek ? `<p class="tri-dek">${dek}</p>` : ''}${p.kicker ? `<p class="tri-kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${sec ? `<p class="tri-sec${p.kicker ? '' : ' tri-sec--alone'}"><a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a></p>` : ''}</div>
+    <div class="tri-head">${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}<a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${sec ? `<p class="tri-sec${p.kicker ? '' : ' tri-sec--alone'}"><a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}${p.kicker ? `<p class="tri-kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
     <div class="tri-mover"><a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 34vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}>` : ''}</a><button class="tri-arrow" type="button" aria-expanded="false" aria-controls="tri-body-${i}" aria-label="Read the opening"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
