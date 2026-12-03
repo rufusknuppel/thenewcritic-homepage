@@ -4502,7 +4502,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // (the fourth and fifth essays between the postscripts' rows, and a third row of postscripts — "Add those last two
   // essays between the postscripts and add a third", 2026-12-02: three postscript rows, an essay between each two, the
   // postscript rows still mirrored by turns; an essay there carries its own section's name to the band)
-  const psRows = chunk(byDate(postscripts).slice(0, 6), 2).map((r, j) => ({ posts: r, odd: () => j % 2 === 1, swap: j === 0 })); // (the first row's charcoal and cream the other way about — "Switch black/white in this row", 2026-12-02) // (both of a row the same way round, the rows by turns — "Postscripts on same row should be both left/right, left/right")
+  const psRows = chunk(byDate(postscripts).slice(0, 6), 2).map((r, j) => ({ posts: r, odd: () => j % 2 === 1, swap: j !== 1 })); // (and the third's — "Also this row") // (the first row's charcoal and cream the other way about — "Switch black/white in this row", 2026-12-02) // (both of a row the same way round, the rows by turns — "Postscripts on same row should be both left/right, left/right")
   const midEssays = topEssays.slice(3, 6).map((p) => ({ posts: [p], band: 'Essays' })); // (the third after the last postscript row, before the contras)
   const psMix = psRows.flatMap((r, j) => (midEssays[j] ? [r, midEssays[j]] : [r]));
   // (Curtis Yarvin Jr. and Beyond Pain side by side, a row of two where the first of them stood — "display beyond pain
