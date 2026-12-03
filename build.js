@@ -4049,8 +4049,8 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // between sections")
   // (THE LATEST opening on the three newest essays, then the newest of every kind after them — "I'd like the top three
   // posts to be the latest essays", 2026-12-02)
-  // (five since — "Add 2 more essays to the latest essays")
-  const topEssays = essays.filter(dated).sort((a, b) => b.date - a.date).slice(0, 5);
+  // (five since — "Add 2 more essays to the latest essays" — and six, "Add another essay between contra rows")
+  const topEssays = essays.filter(dated).sort((a, b) => b.date - a.date).slice(0, 6);
   const latestPosts = [...topEssays, ...[...essays, ...postscripts, ...contras].filter(dated).filter((p) => !topEssays.includes(p)).sort((a, b) => b.date - a.date)].slice(0, SEC_N);
   // EDITORS' PICKS under CONTRA (2026-10-04, at the user's word: "Under
   // contra section, add an Editor's Picks section. Use selections from the
@@ -4501,13 +4501,25 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // essays between the postscripts and add a third", 2026-12-02: three postscript rows, an essay between each two, the
   // postscript rows still mirrored by turns; an essay there carries its own section's name to the band)
   const psRows = chunk(byDate(postscripts).slice(0, 6), 2).map((r, j) => ({ posts: r, odd: (m) => (m % 2 === 0) === (j % 2 === 1) }));
-  const midEssays = topEssays.slice(3, 5).map((p) => ({ posts: [p], band: 'The Latest Essays' }));
+  const midEssays = topEssays.slice(3, 5).map((p) => ({ posts: [p], band: 'Essays' }));
   const psMix = psRows.flatMap((r, j) => (midEssays[j] ? [r, midEssays[j]] : [r]));
+  // (Curtis Yarvin Jr. and Beyond Pain side by side, a row of two where the first of them stood — "display beyond pain
+  // and curtis yarvin jr on the same row in the editors picks section", 2026-12-02; mirrored as the postscripts' first row)
+  const pickPairs = (list) => {
+    const t = (p) => String(p.title || '').toLowerCase();
+    const a = list.find((p) => /curtis yarvin jr/.test(t(p))), b = list.find((p) => /beyond pain/.test(t(p)));
+    if (!a || !b) return list.map((p) => ({ posts: [p] }));
+    const first = list.indexOf(a) < list.indexOf(b) ? a : b;
+    return list.filter((p) => p !== a && p !== b || p === first).map((p) => (p === first ? { posts: [a, b], odd: (m) => m % 2 === 1 } : { posts: [p] }));
+  };
   const TRI_GROUPS = [
-    { key: 'latest', band: 'The Latest Essays', rows: topEssays.slice(0, 3).map((p) => ({ posts: [p] })) },
+    // (the band reads The Latest over the first post only, Essays over the other essays — "Only show the latest over the
+    // first post", 2026-12-02)
+    { key: 'latest', band: 'Essays', rows: topEssays.slice(0, 3).map((p, j) => ({ posts: [p], band: j === 0 ? 'The Latest' : 'Essays' })) },
     { key: 'postscript', band: 'Postscript', rows: psMix },
-    { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 6), 3).map((r) => ({ posts: r })) }, // (two rows since — "Add a second row of contras")
-    { key: 'picks', band: 'Editors’ Picks', rows: pickRows.flat().filter((p) => !topEssays.includes(p)).map((p) => ({ posts: [p] })) },
+    // (the sixth essay between the contras' two rows — "Add another essay between contra rows", 2026-12-02)
+    { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 6), 3).map((r) => ({ posts: r })).flatMap((r, j) => (j === 0 && topEssays[5] ? [r, { posts: [topEssays[5]], band: 'Essays' }] : [r])) }, // (two rows since — "Add a second row of contras")
+    { key: 'picks', band: 'Editors’ Picks', rows: pickPairs(pickRows.flat().filter((p) => !topEssays.includes(p))) },
   ].filter((g) => g.rows.length);
   let triI = 0;
   const triHtml = `<div class="tri-list">${TRI_GROUPS.map((g) => g.rows.map((r, j) => {
