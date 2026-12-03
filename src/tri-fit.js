@@ -31,6 +31,14 @@
       if (!b.__src) b.__src = [].map.call(b.querySelectorAll('p:not(.tri-more)'), function (p) { return p.innerHTML; });
       var room = b.parentElement.querySelector('.tri-pic'); // (the box, not the img: a zoom's scale would count)
       var H = room ? room.getBoundingClientRect().height : 0;
+      // (an upright contra's text as tall as its title column, the picture sliding only that far — "On contras, only
+      // shift the image down to the bottom of the title box", 2026-12-02; --head-h, style.css)
+      var up = b.closest('.tri-row--3 > .tri');
+      if (up) {
+        var hh = Math.round(up.querySelector('.tri-head').getBoundingClientRect().height);
+        if (up.style.getPropertyValue('--head-h') !== hh + 'px') up.style.setProperty('--head-h', hh + 'px');
+        H = Math.min(H, hh);
+      }
       if (!H) return;
       var key = H + 'x' + b.clientWidth + (document.fonts ? document.fonts.status : '');
       if (b.__key === key) return;
