@@ -4479,13 +4479,15 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     let n = 0; const keep = paras.filter((t) => { if (n >= cap) return false; n += t.length; return true; });
     const href = escapeHtml(p.link);
     // (the kicker out of the head since — "Remove kickers", 2026-12-02)
+    // (every postscript's and contra's title column charcoal — "Make all postscripts black title column", "same with
+    // contras", 2026-12-02; the essays by turns still)
     // (the head as title, author, date · section, kicker, dek — "Move section beside date separated by a dot. Move kicker
     // below date and section", 2026-12-02)
     // (the picture's shape by its kind, as the rows had it: a review square, a postscript 4:5, an essay its own; its
     // sizes hint two thirds of the window since the pictures grew to it — "fix the image on freakshow", 2026-12-02, a
     // 489-wide file stretched over 732)
     const k = kindOf(p);
-    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}${(i % 2 === 1) !== swap ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}${k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on || sec ? `<p class="tri-when">${on ? `<span>${escapeHtml(on)}</span>` : ''}${sec ? `<span class="tri-when__dot" aria-hidden="true"> · </span><a class="tri-when__sec" href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(/^essays$/i.test(sec) ? 'Essay' : sec)}</a>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
@@ -4784,7 +4786,7 @@ ${renderMarginalia()}
 ${siteFooter()}
 <!-- THE PARTY BANNER, AT THE PAGE'S END since "Move top banner to the bottom of site" (2026-12-02 — "Add a 54px teal banner to the top of the site that says in Neue: Register for our
      party on January 9th in New York!"): style.css THE PARTY BANNER -->
-<p class="party-banner"><a class="party-banner__a party-banner__a--free" href="https://www.thenewcritic.com/subscribe">Sign up for our newsletter</a><a class="party-banner__a party-banner__a--party" href="https://lu.ma" target="_blank" rel="noopener">Register for our party in New York on January 9!</a><a class="party-banner__a party-banner__a--paid" href="https://www.thenewcritic.com/subscribe">Subscribe for $30 / year — 40% off until January 1</a></p>
+<p class="party-banner"><a class="party-banner__a party-banner__a--free" href="https://www.thenewcritic.com/subscribe"><span class="pb-hi">Sign up</span> for The New Critic <span class="pb-hi">newsletter</span></a><a class="party-banner__a party-banner__a--party" href="https://lu.ma" target="_blank" rel="noopener">Register for our <span class="pb-hi">party</span> in <span class="pb-hi">New York</span> on <span class="pb-hi">January 9</span>!</a><a class="party-banner__a party-banner__a--paid" href="https://www.thenewcritic.com/subscribe">Subscribe for $30 / year — <span class="pb-hi">40% off</span> until January 1</a></p>
 <!-- (the two subscription links to the Substack's subscribe page; the 40% offer's own link still to come) -->
 <!-- (the event's own Luma page still to come — the site's for now) -->
 ${cornerBird()}
