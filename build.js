@@ -4047,7 +4047,10 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // (no post twice: each section's six are the newest of its kind not
   // already in THE LATEST or among the editors' picks — "Have no repeats
   // between sections")
-  const latestPosts = [...essays, ...postscripts, ...contras].filter(dated).sort((a, b) => b.date - a.date).slice(0, SEC_N);
+  // (THE LATEST opening on the three newest essays, then the newest of every kind after them — "I'd like the top three
+  // posts to be the latest essays", 2026-12-02)
+  const topEssays = essays.filter(dated).sort((a, b) => b.date - a.date).slice(0, 3);
+  const latestPosts = [...topEssays, ...[...essays, ...postscripts, ...contras].filter(dated).filter((p) => !topEssays.includes(p)).sort((a, b) => b.date - a.date)].slice(0, SEC_N);
   // EDITORS' PICKS under CONTRA (2026-10-04, at the user's word: "Under
   // contra section, add an Editor's Picks section. Use selections from the
   // Archive Editor's picks"): the archive's own four (LEDGER_FEATURE_SLUGS)
