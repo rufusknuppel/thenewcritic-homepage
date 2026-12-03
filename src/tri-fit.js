@@ -135,6 +135,14 @@
     var tw = tg.firstElementChild ? tg.firstElementChild.getBoundingClientRect().width : 0;
     var tight = sl - nr < tw + 54;
     if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);
+    // (the five, in the date's place once the band pins, on the middle of the room between the band's name and the nav —
+    // "When the top band hits, replace the date with LATEST, ESSAYS, POSTSCRIPT, CONTRA, CLASSICS"; style.css THE FIVE
+    // FOR THE DATE)
+    var tn = band.querySelector(':scope > a.op-tnc');
+    if (tn) {
+      var mx = Math.round((tn.getBoundingClientRect().right + sl) / 2 - band.getBoundingClientRect().left) + 'px';
+      if (band.style.getPropertyValue('--mid-x') !== mx) band.style.setProperty('--mid-x', mx);
+    }
   };
   // (the posts from 27 to 27 — "Expand the title columns and images to stretch from 27px from the left and right of the
   // site": the first post's title column and picture, unscaled, against the room between the 27s, --tri-k)
