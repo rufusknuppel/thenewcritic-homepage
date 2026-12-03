@@ -300,8 +300,8 @@ const NAME_BIRD = (() => {
 // spacing between the words and bird in the wordmark by 20%", 2026-12-02; the line's width counted at the same, so each
 // copy of the name refits its room)
 const NAME_SP = 1.2;
-// (the bird 5% taller than the capitals, centred on them, its width counted at the same — "Make bird 5% bigger", 2026-12-02)
-const BIRD_K = 1.05;
+// (the bird 5% taller than the capitals, then another 5% (1.05²), centred on them, its width counted at the same — "Make bird 5% bigger", "Another 5%", 2026-12-02)
+const BIRD_K = 1.1025;
 const bandBlockLineW = (sp = NAME_SP) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
   + (NAME_BIRD ? BIRD_K * NAME_BIRD.ar : 0); // (half a word space either side of it, the one space between NEW and CRITIC split)
 function bandBlockWords(sp = NAME_SP) {
