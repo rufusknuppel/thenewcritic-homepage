@@ -157,9 +157,23 @@
   // (the band's date the reader's own day, as the metas write it, 12.2.26 — "Add back the date in neue", 2026-12-02)
   var dg = document.querySelector('main.has-mega .op-band > a.rail-tlm--date > .rail-tlm__g');
   if (dg) dg.textContent = new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric' }).replace(/\//g, '.');
-  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); };
+  // (the band's middle the date at the opening and, once the band's name has come in, the name of the section under
+  // its foot — "Over each section, i'd like the date to change to The Latest Essays. Postscript. Contra. Or Editors'
+  // Picks", 2026-12-02; each row's data-band, build.js)
+  var dateText = dg ? dg.textContent : '';
+  var tncEl = document.querySelector('main.has-mega .op-band > a.op-tnc');
+  var label = function () {
+    if (!dg) return;
+    var t = dateText;
+    if (innerWidth >= 1024 && tncEl && +getComputedStyle(tncEl).opacity > 0.5) {
+      var foot = tncEl.parentElement.getBoundingClientRect().bottom + 1, rows = list.querySelectorAll(':scope > [data-band]');
+      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= foot) t = rows[i].getAttribute('data-band'); else break; }
+    }
+    if (dg.textContent !== t) { dg.textContent = t; mid(); }
+  };
+  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); };
   var midT = false;
-  addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); }); } }, { passive: true });
+  addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column
   // under the image. Have an arrow on the image that causes it to slide"; style.css THE TEXT TUCKED UNDER THE PICTURE)
   list.addEventListener('click', function (e) {

@@ -390,7 +390,7 @@ function opBand(currentKey = '') {
     // editors' picks called Classics)
     // (the date back for a minute, between the nav and the five — "Bring back date, centered between the nav and the
     // sections" — and gone again, "Remove date", 2026-12-01)
-    + `<nav class="op-secs" aria-label="${currentKey ? 'Sections' : 'Site'}">${currentKey ? [['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']].map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k}">${w}</a>`).join('<span class="op-secs__sep">, </span>') : nav.replace(/rail-top__a/g, 'op-secs__a').replace(/rail-top__sep/g, 'op-secs__sep')}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
+    + `<nav class="op-secs" aria-label="${currentKey ? 'Sections' : 'Site'}">${currentKey ? [['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']].map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k === 'essays' ? 'latest' : k}">${w}</a>`).join('<span class="op-secs__sep">, </span>') : nav.replace(/rail-top__a/g, 'op-secs__a').replace(/rail-top__sep/g, 'op-secs__sep')}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
     + `<a class="rail-tlm rail-tlm--date" href="#top" tabindex="-1"><span class="rail-tlm__g">${new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric', timeZone: 'America/New_York' }).replace(/\//g, '.')}</span></a>`
     // (THE NEW CRITIC in THE LAST MAGAZINE's place since, as tall, coming in as it goes over the last fifth of the
     // opening name's climb out of the window — "Over the last 20% of the new critic disappearing, have the last magazine
@@ -4463,7 +4463,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     return v.length ? ` style="${v.join('; ')}"` : '';
   };
   const triFirst = new Map(SECTIONS.map((sec) => [sec.posts[0], sec.key]));
-  const triHtml = `<div class="tri-list">${SECTIONS.flatMap((sec) => sec.posts).map((p, i) => {
+  const triArt = (p, i, firstKey) => {
     const d = /_(\d+)x(\d+)\.[a-z]+$/i.exec(decodeURIComponent(p.image || ''));
     const ar = d && +d[1] > 0 && +d[2] > 0 ? Math.min(1.6, Math.max(0.6, +d[1] / +d[2])) : 1;
     const sec = SECTION_BY_LINK.get(p.link) || '';
@@ -4478,14 +4478,38 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     const href = escapeHtml(p.link);
     // (the picture's shape by its kind, as the rows had it: a review square, a postscript 4:5, an essay its own)
     const k = kindOf(p);
-    return `<article${triFirst.has(p) ? ` id="tri-${triFirst.get(p)}"` : ''} class="tri tri--${k}${i % 2 ? '' : ' tri--odd'}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${i % 2 ? '' : ' tri--odd'}${i % 2 ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head">${sec ? `<p class="tri-sec${p.kicker ? '' : ' tri-sec--alone'}"><a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a></p>` : ''}<a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}${p.kicker ? `<p class="tri-kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
     <div class="tri-mover"><a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 34vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}>` : ''}</a><button class="tri-arrow" type="button" aria-expanded="false" aria-controls="tri-body-${i}" aria-label="Read the opening"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
     </div>
   </article>`;
-  }).join('\n')}</div>`;
+  };
+  // THE FOUR SECTIONS (2026-12-02 — "I'd like the top three posts to be the latest essays", "Then Below that I'd like two
+  // postscripts on the same row, in two rows. Then below that I'd like a row of three contras. Then below that I'd like
+  // the posts from the archive. Over each section, i'd like the date to change to The Latest Essays. Postscript. Contra.
+  // Or Editors' Picks"): from 1024 up the list is the three newest essays one to a row, the four newest postscripts two
+  // to a row, the three newest contras in one row, then the archive's picks one to a row; a row of more than one a
+  // .tri-row; each row carries its section's name for the band (data-band, tri-fit.js); the posts alternate side and
+  // title column, cream and charcoal (.tri--dark — "I'd like the posts to alternate too whether the title column has
+  // the cream or the charcoal")
+  const byDate = (list) => list.filter(dated).sort((a, b) => b.date - a.date);
+  const chunk = (list, n) => list.reduce((r, p, j) => (j % n ? r[r.length - 1].push(p) : r.push([p]), r), []);
+  const TRI_GROUPS = [
+    { key: 'latest', band: 'The Latest Essays', rows: topEssays.map((p) => [p]) },
+    { key: 'postscript', band: 'Postscript', rows: chunk(byDate(postscripts).slice(0, 4), 2) },
+    { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 3), 3) },
+    { key: 'picks', band: 'Editors’ Picks', rows: pickRows.flat().filter((p) => !topEssays.includes(p)).map((p) => [p]) },
+  ].filter((g) => g.rows.length);
+  let triI = 0;
+  const triHtml = `<div class="tri-list">${TRI_GROUPS.map((g) => g.rows.map((row, j) => {
+    const arts = row.map((p, m) => triArt(p, triI++, j === 0 && m === 0 ? g.key : ''));
+    const band = ` data-band="${escapeHtml(g.band)}"`;
+    return row.length > 1
+      ? `<div class="tri-row tri-row--${row.length}"${band}>${arts.join('\n')}</div>`
+      : arts[0].replace('<article', `<article${band}`);
+  }).join('\n')).join('\n')}</div>`;
   const railPosts = SECTIONS.flatMap((sec) => sec.posts);
   console.log(`ROWS ${rowsMade} (${SECTIONS.map((sec) => `${sec.key} ${sec.posts.length}`).join(', ')}; columns ${railPosts.length})`);
   void SUBSCRIBE_ABOVE; void SUBSCRIBE_BELOW;
