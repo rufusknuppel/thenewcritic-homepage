@@ -4465,7 +4465,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     return v.length ? ` style="${v.join('; ')}"` : '';
   };
   const triFirst = new Map(SECTIONS.map((sec) => [sec.posts[0], sec.key]));
-  const triArt = (p, i, firstKey, odd = i % 2 === 0, swap = false) => {
+  const triArt = (p, i, firstKey, odd = i % 2 === 0, swap = false, cream = false) => {
     const d = /_(\d+)x(\d+)\.[a-z]+$/i.exec(decodeURIComponent(p.image || ''));
     const ar = d && +d[1] > 0 && +d[2] > 0 ? Math.min(1.6, Math.max(0.6, +d[1] / +d[2])) : 1;
     const sec = SECTION_BY_LINK.get(p.link) || '';
@@ -4487,7 +4487,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // sizes hint two thirds of the window since the pictures grew to it — "fix the image on freakshow", 2026-12-02, a
     // 489-wide file stretched over 732)
     const k = kindOf(p);
-    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}${k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}${!cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on || sec ? `<p class="tri-when">${on ? `<span>${escapeHtml(on)}</span>` : ''}${sec ? `<span class="tri-when__dot" aria-hidden="true"> · </span><a class="tri-when__sec" href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(/^essays$/i.test(sec) ? 'Essay' : sec)}</a>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
@@ -4530,16 +4530,20 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     { key: 'picks', band: 'Editors’ Picks', rows: pickPairs(pickRows.flat().filter((p) => !topEssays.includes(p))) },
   ].filter((g) => g.rows.length);
   let triI = 0;
-  const triHtml = `<div class="tri-list">${TRI_GROUPS.map((g) => g.rows.map((r, j) => {
+  // (an essay next to a row of postscripts or contras, above or below it, its title column cream — "Make essays on either
+  // side of contra/postscript rows cream title columns", 2026-12-02)
+  const triFlat = TRI_GROUPS.flatMap((g) => g.rows.map((r, j) => ({ g, r, j })));
+  const triHtml = `<div class="tri-list">${triFlat.map(({ g, r, j }, n) => {
     // (the postscripts' rows mirrored by turns, the pictures meeting where the titles met — "I want postscripts to be
     // staggered/flipped", 2026-12-02)
     const row = r.posts;
-    const arts = row.map((p, m) => triArt(p, triI++, j === 0 && m === 0 ? g.key : '', r.odd ? r.odd(m) : undefined, !!r.swap));
+    const nextToRow = row.length === 1 && [triFlat[n - 1], triFlat[n + 1]].some((x) => x && x.r.posts.length > 1);
+    const arts = row.map((p, m) => triArt(p, triI++, j === 0 && m === 0 ? g.key : '', r.odd ? r.odd(m) : undefined, !!r.swap, nextToRow && kindOf(p) === 'essay'));
     const band = ` data-band="${escapeHtml(r.band || g.band)}"`;
     return row.length > 1
       ? `<div class="tri-row tri-row--${row.length}"${band}>${arts.join('\n')}</div>`
       : arts[0].replace('<article', `<article${band}`);
-  }).join('\n')).join('\n')}</div>`;
+  }).join('\n')}</div>`;
   const railPosts = SECTIONS.flatMap((sec) => sec.posts);
   console.log(`ROWS ${rowsMade} (${SECTIONS.map((sec) => `${sec.key} ${sec.posts.length}`).join(', ')}; columns ${railPosts.length})`);
   void SUBSCRIBE_ABOVE; void SUBSCRIBE_BELOW;
