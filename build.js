@@ -4502,7 +4502,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // (the fourth and fifth essays between the postscripts' rows, and a third row of postscripts — "Add those last two
   // essays between the postscripts and add a third", 2026-12-02: three postscript rows, an essay between each two, the
   // postscript rows still mirrored by turns; an essay there carries its own section's name to the band)
-  const psRows = chunk(byDate(postscripts).slice(0, 6), 2).map((r, j) => ({ posts: r, odd: (m) => (m % 2 === 0) === (j % 2 === 1) }));
+  const psRows = chunk(byDate(postscripts).slice(0, 6), 2).map((r, j) => ({ posts: r, odd: () => j % 2 === 1 })); // (both of a row the same way round, the rows by turns — "Postscripts on same row should be both left/right, left/right")
   const midEssays = topEssays.slice(3, 5).map((p) => ({ posts: [p], band: 'Essays' }));
   const psMix = psRows.flatMap((r, j) => (midEssays[j] ? [r, midEssays[j]] : [r]));
   // (Curtis Yarvin Jr. and Beyond Pain side by side, a row of two where the first of them stood — "display beyond pain
@@ -4512,7 +4512,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     const a = list.find((p) => /curtis yarvin jr/.test(t(p))), b = list.find((p) => /beyond pain/.test(t(p)));
     if (!a || !b) return list.map((p) => ({ posts: [p] }));
     const first = list.indexOf(a) < list.indexOf(b) ? a : b;
-    return list.filter((p) => p !== a && p !== b || p === first).map((p) => (p === first ? { posts: [a, b], odd: (m) => m % 2 === 1 } : { posts: [p] }));
+    return list.filter((p) => p !== a && p !== b || p === first).map((p) => (p === first ? { posts: [a, b], odd: () => false } : { posts: [p] }));
   };
   const TRI_GROUPS = [
     // (the band reads The Latest over the first post only, Essays over the other essays — "Only show the latest over the
