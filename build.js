@@ -4465,6 +4465,9 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     return v.length ? ` style="${v.join('; ')}"` : '';
   };
   const triFirst = new Map(SECTIONS.map((sec) => [sec.posts[0], sec.key]));
+  // (no charcoal posts — "Remove all charcoal", 2026-12-02: every post cream, title, text and circle; the turns kept
+  // behind this switch)
+  const TRI_DARK = false;
   const triArt = (p, i, firstKey, odd = i % 2 === 0, swap = false, cream = false) => {
     const d = /_(\d+)x(\d+)\.[a-z]+$/i.exec(decodeURIComponent(p.image || ''));
     const ar = d && +d[1] > 0 && +d[2] > 0 ? Math.min(1.6, Math.max(0.6, +d[1] / +d[2])) : 1;
@@ -4487,7 +4490,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // sizes hint two thirds of the window since the pictures grew to it — "fix the image on freakshow", 2026-12-02, a
     // 489-wide file stretched over 732)
     const k = kindOf(p);
-    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}${!cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on || sec ? `<p class="tri-when">${on ? `<span>${escapeHtml(on)}</span>` : ''}${sec ? `<span class="tri-when__dot" aria-hidden="true"> · </span><a class="tri-when__sec" href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(/^essays$/i.test(sec) ? 'Essay' : sec)}</a>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
