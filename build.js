@@ -4049,8 +4049,8 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // between sections")
   // (THE LATEST opening on the three newest essays, then the newest of every kind after them — "I'd like the top three
   // posts to be the latest essays", 2026-12-02)
-  // (five since — "Add 2 more essays to the latest essays" — and six, "Add another essay between contra rows")
-  const topEssays = essays.filter(dated).sort((a, b) => b.date - a.date).slice(0, 6);
+  // (five since — "Add 2 more essays to the latest essays" — and six, "Add another essay between contra rows" — and seven, "Add an essay between postscript row and contra row")
+  const topEssays = essays.filter(dated).sort((a, b) => b.date - a.date).slice(0, 7);
   const latestPosts = [...topEssays, ...[...essays, ...postscripts, ...contras].filter(dated).filter((p) => !topEssays.includes(p)).sort((a, b) => b.date - a.date)].slice(0, SEC_N);
   // EDITORS' PICKS under CONTRA (2026-10-04, at the user's word: "Under
   // contra section, add an Editor's Picks section. Use selections from the
@@ -4503,7 +4503,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // essays between the postscripts and add a third", 2026-12-02: three postscript rows, an essay between each two, the
   // postscript rows still mirrored by turns; an essay there carries its own section's name to the band)
   const psRows = chunk(byDate(postscripts).slice(0, 6), 2).map((r, j) => ({ posts: r, odd: () => j % 2 === 1 })); // (both of a row the same way round, the rows by turns — "Postscripts on same row should be both left/right, left/right")
-  const midEssays = topEssays.slice(3, 5).map((p) => ({ posts: [p], band: 'Essays' }));
+  const midEssays = topEssays.slice(3, 6).map((p) => ({ posts: [p], band: 'Essays' })); // (the third after the last postscript row, before the contras)
   const psMix = psRows.flatMap((r, j) => (midEssays[j] ? [r, midEssays[j]] : [r]));
   // (Curtis Yarvin Jr. and Beyond Pain side by side, a row of two where the first of them stood — "display beyond pain
   // and curtis yarvin jr on the same row in the editors picks section", 2026-12-02; mirrored as the postscripts' first row)
@@ -4520,7 +4520,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     { key: 'latest', band: 'Essays', rows: topEssays.slice(0, 3).map((p, j) => ({ posts: [p], band: j === 0 ? 'The Latest' : 'Essays' })) },
     { key: 'postscript', band: 'Postscript', rows: psMix },
     // (the sixth essay between the contras' two rows — "Add another essay between contra rows", 2026-12-02)
-    { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 6), 3).map((r) => ({ posts: r })).flatMap((r, j) => (j === 0 && topEssays[5] ? [r, { posts: [topEssays[5]], band: 'Essays' }] : [r])) }, // (two rows since — "Add a second row of contras")
+    { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 6), 3).map((r) => ({ posts: r })).flatMap((r, j) => (j === 0 && topEssays[6] ? [r, { posts: [topEssays[6]], band: 'Essays' }] : [r])) }, // (two rows since — "Add a second row of contras")
     { key: 'picks', band: 'Editors’ Picks', rows: pickPairs(pickRows.flat().filter((p) => !topEssays.includes(p))) },
   ].filter((g) => g.rows.length);
   let triI = 0;
