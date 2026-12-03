@@ -4481,7 +4481,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // sizes hint two thirds of the window since the pictures grew to it — "fix the image on freakshow", 2026-12-02, a
     // 489-wide file stretched over 732)
     const k = kindOf(p);
-    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}${i % 2 ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head">${sec ? `<p class="tri-sec${p.kicker ? '' : ' tri-sec--alone'}"><a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(/^essays$/i.test(sec) ? 'Essay' : sec)}</a></p>` : ''}<a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}${p.kicker ? `<p class="tri-kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
