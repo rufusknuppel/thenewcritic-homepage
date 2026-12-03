@@ -4464,7 +4464,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     return v.length ? ` style="${v.join('; ')}"` : '';
   };
   const triFirst = new Map(SECTIONS.map((sec) => [sec.posts[0], sec.key]));
-  const triArt = (p, i, firstKey, flip = false) => {
+  const triArt = (p, i, firstKey, odd = i % 2 === 0) => {
     const d = /_(\d+)x(\d+)\.[a-z]+$/i.exec(decodeURIComponent(p.image || ''));
     const ar = d && +d[1] > 0 && +d[2] > 0 ? Math.min(1.6, Math.max(0.6, +d[1] / +d[2])) : 1;
     const sec = SECTION_BY_LINK.get(p.link) || '';
@@ -4479,7 +4479,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     const href = escapeHtml(p.link);
     // (the picture's shape by its kind, as the rows had it: a review square, a postscript 4:5, an essay its own)
     const k = kindOf(p);
-    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${(i % 2 === 0) !== flip ? ' tri--odd' : ''}${i % 2 ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${odd ? ' tri--odd' : ''}${i % 2 ? ' tri--dark' : ''}" style="--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head">${sec ? `<p class="tri-sec${p.kicker ? '' : ' tri-sec--alone'}"><a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a></p>` : ''}<a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}${p.kicker ? `<p class="tri-kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
@@ -4497,18 +4497,25 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // the cream or the charcoal")
   const byDate = (list) => list.filter(dated).sort((a, b) => b.date - a.date);
   const chunk = (list, n) => list.reduce((r, p, j) => (j % n ? r[r.length - 1].push(p) : r.push([p]), r), []);
+  // (the fourth and fifth essays between the postscripts' rows, and a third row of postscripts — "Add those last two
+  // essays between the postscripts and add a third", 2026-12-02: three postscript rows, an essay between each two, the
+  // postscript rows still mirrored by turns; an essay there carries its own section's name to the band)
+  const psRows = chunk(byDate(postscripts).slice(0, 6), 2).map((r, j) => ({ posts: r, odd: (m) => (m % 2 === 0) === (j % 2 === 1) }));
+  const midEssays = topEssays.slice(3, 5).map((p) => ({ posts: [p], band: 'The Latest Essays' }));
+  const psMix = psRows.flatMap((r, j) => (midEssays[j] ? [r, midEssays[j]] : [r]));
   const TRI_GROUPS = [
-    { key: 'latest', band: 'The Latest Essays', rows: topEssays.map((p) => [p]) },
-    { key: 'postscript', band: 'Postscript', rows: chunk(byDate(postscripts).slice(0, 4), 2) },
-    { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 6), 3) }, // (two rows since — "Add a second row of contras")
-    { key: 'picks', band: 'Editors’ Picks', rows: pickRows.flat().filter((p) => !topEssays.includes(p)).map((p) => [p]) },
+    { key: 'latest', band: 'The Latest Essays', rows: topEssays.slice(0, 3).map((p) => ({ posts: [p] })) },
+    { key: 'postscript', band: 'Postscript', rows: psMix },
+    { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 6), 3).map((r) => ({ posts: r })) }, // (two rows since — "Add a second row of contras")
+    { key: 'picks', band: 'Editors’ Picks', rows: pickRows.flat().filter((p) => !topEssays.includes(p)).map((p) => ({ posts: [p] })) },
   ].filter((g) => g.rows.length);
   let triI = 0;
-  const triHtml = `<div class="tri-list">${TRI_GROUPS.map((g) => g.rows.map((row, j) => {
-    // (the postscripts' second row mirrored on the first, the pictures meeting where the titles met — "I want postscripts to be
+  const triHtml = `<div class="tri-list">${TRI_GROUPS.map((g) => g.rows.map((r, j) => {
+    // (the postscripts' rows mirrored by turns, the pictures meeting where the titles met — "I want postscripts to be
     // staggered/flipped", 2026-12-02)
-    const arts = row.map((p, m) => triArt(p, triI++, j === 0 && m === 0 ? g.key : '', g.key === 'postscript' && j % 2 === 1));
-    const band = ` data-band="${escapeHtml(g.band)}"`;
+    const row = r.posts;
+    const arts = row.map((p, m) => triArt(p, triI++, j === 0 && m === 0 ? g.key : '', r.odd ? r.odd(m) : undefined));
+    const band = ` data-band="${escapeHtml(r.band || g.band)}"`;
     return row.length > 1
       ? `<div class="tri-row tri-row--${row.length}"${band}>${arts.join('\n')}</div>`
       : arts[0].replace('<article', `<article${band}`);
