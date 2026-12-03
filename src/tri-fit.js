@@ -179,7 +179,21 @@
     }
     if (dg.textContent !== t) { dg.textContent = t; mid(); }
   };
-  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); };
+  // (a postscript's face on the middle of its picture, as near as the picture's edges let it — "Keep faces centered on
+  // postscripts", 2026-12-02: object-position as a share of the overhang, from the file's own size and the face's place
+  // in it, data-face, build.js)
+  var faces = function () {
+    [].forEach.call(list.querySelectorAll('img[data-face]'), function (im) {
+      if (!im.naturalWidth) { if (!im.__fw) { im.__fw = 1; im.addEventListener('load', faces); } return; }
+      var f = im.getAttribute('data-face').split(' ').map(Number), r = im.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var k = Math.max(r.width / im.naturalWidth, r.height / im.naturalHeight), W = im.naturalWidth * k, H = im.naturalHeight * k;
+      var at = function (n, box, fr) { return n - box > 0.5 ? Math.min(1, Math.max(0, (n * fr - box / 2) / (n - box))) : 0.5; };
+      var v = (at(W, r.width, f[0]) * 100).toFixed(1) + '% ' + (at(H, r.height, f[1]) * 100).toFixed(1) + '%';
+      if (im.style.objectPosition !== v) im.style.setProperty('object-position', v, 'important');
+    });
+  };
+  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column
