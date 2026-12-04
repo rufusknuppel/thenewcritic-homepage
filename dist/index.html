@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=a166368d">
+<link rel="stylesheet" href="style.css?v=7be87675">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13677,11 +13677,10 @@ window.ncOpenH = function () {
     }
     if (cur === bandKey) return;
     var was = bandKey; bandKey = cur;
-    if (cur === null) { dg.textContent = dateText; dg.classList.remove('rail-tlm__g--secs'); dg.style.removeProperty('font-size'); dg.style.removeProperty('translate'); mid(); return; }
+    if (cur === null) { dg.textContent = dateText; dg.classList.remove('rail-tlm__g--secs'); ['font-size', 'translate', 'width'].forEach(function (q) { dg.style.removeProperty(q); }); mid(); return; }
     if (was === null) {
       dg.textContent = '';
       bandNames.forEach(function (n, k) {
-        if (k) { var d = document.createElement('span'); d.className = 'rail-tlm__dot'; d.textContent = ' \u00b7 '; dg.appendChild(d); }
         var e = document.createElement('span'); e.className = 'rail-tlm__sec'; e.textContent = n; dg.appendChild(e);
       });
       dg.classList.add('rail-tlm__g--secs');
@@ -13694,16 +13693,17 @@ window.ncOpenH = function () {
     if (!dg || !dg.classList.contains('rail-tlm__g--secs')) return;
     var sc = document.querySelector('main.has-mega .op-band > nav.op-secs');
     if (!tncEl || !sc) return;
-    dg.style.removeProperty('font-size'); dg.style.removeProperty('translate');
-    var r = dg.getBoundingClientRect(), L = tncEl.getBoundingClientRect().right + 27, R = sc.getBoundingClientRect().left - 27;
-    if (r.left >= L && r.right <= R) return;
-    for (var n = 0; n < 2 && r.width > R - L; n++) {
+    ['font-size', 'translate', 'width'].forEach(function (q) { dg.style.removeProperty(q); });
+    var L = tncEl.getBoundingClientRect().right, R = sc.getBoundingClientRect().left, room = R - L;
+    var secs = dg.querySelectorAll('.rail-tlm__sec'), gap = 18 * (secs.length + 1);
+    var words = function () { var w = 0; [].forEach.call(secs, function (e) { w += e.getBoundingClientRect().width; }); return w; };
+    for (var n = 0, w = words(); n < 2 && w + gap > room; n++, w = words()) {
       var fs = parseFloat(getComputedStyle(dg).fontSize);
-      dg.style.setProperty('font-size', (fs * (R - L) / r.width).toFixed(2) + 'px', 'important');
-      r = dg.getBoundingClientRect();
+      dg.style.setProperty('font-size', (fs * (room - gap) / w).toFixed(2) + 'px', 'important');
     }
-    var r2 = r;
-    dg.style.setProperty('translate', Math.round((L + R) / 2 - (r2.left + r2.right) / 2) + 'px 0', 'important');
+    dg.style.setProperty('width', Math.floor(room) + 'px', 'important');
+    var r = dg.getBoundingClientRect();
+    dg.style.setProperty('translate', (Math.round((L - r.left) * 2) / 2) + 'px 0', 'important');
   };
   var faces = function () {
     [].forEach.call(list.querySelectorAll('img[data-face]'), function (im) {
