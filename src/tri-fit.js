@@ -189,7 +189,8 @@
     if (was === null) {
       dg.textContent = '';
       bandNames.forEach(function (n, k) {
-        var e = document.createElement('span'); e.className = 'rail-tlm__sec'; e.textContent = n; dg.appendChild(e);
+        if (k) { var d = document.createElement('span'); d.className = 'rail-tlm__dot'; d.textContent = '\u00a0\u00b7\u00a0'; dg.appendChild(d); }
+        var e = document.createElement('span'); e.className = 'rail-tlm__sec'; e.textContent = n; e.setAttribute('role', 'link'); e.tabIndex = 0; dg.appendChild(e);
       });
       dg.classList.add('rail-tlm__g--secs');
       mid();
@@ -197,6 +198,20 @@
     [].forEach.call(dg.querySelectorAll('.rail-tlm__sec'), function (e) { e.classList.toggle('is-on', e.textContent === cur); });
     if (was === null) fitSecs();
   };
+  // (a name takes the reader to its section's first row, set just under the band — "Should take you to different
+  // rows", 2026-12-03; the line itself is the band's link to the top, so a name's click stops that)
+  var goSec = function (e) {
+    var el = e.target.closest && e.target.closest('.rail-tlm__sec');
+    if (!el || !dg || !dg.contains(el)) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    var rows = list.querySelectorAll(':scope > [data-band]'), to = null;
+    for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-band') === el.textContent) { to = rows[i]; break; }
+    if (!to) return;
+    var foot = tncEl ? tncEl.parentElement.getBoundingClientRect().bottom : 69;
+    scrollTo({ top: Math.round(to.getBoundingClientRect().top + scrollY - foot), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  if (dg) { dg.addEventListener('click', goSec, true); dg.addEventListener('keydown', goSec, true); }
   // (the names spread evenly over the room between the wordmark and the nav, the same space before the first, between
   // each and after the last, no dots — "Have them spread out evenly between nav and wordmark, no dots", 2026-12-03;
   // set smaller where the names wouldn't keep 18 apart)
@@ -206,15 +221,15 @@
     if (!tncEl || !sc) return;
     ['font-size', 'translate', 'width', 'column-gap'].forEach(function (q) { dg.style.removeProperty(q); });
     var L = tncEl.getBoundingClientRect().right, R = sc.getBoundingClientRect().left, room = R - L;
-    var secs = dg.querySelectorAll('.rail-tlm__sec'), gap = 18 * (secs.length + 1);
+    var secs = dg.querySelectorAll('.rail-tlm__sec, .rail-tlm__dot'), gap = 54;
     var words = function () { var w = 0; [].forEach.call(secs, function (e) { w += e.getBoundingClientRect().width; }); return w; };
     for (var n = 0, w = words(); n < 2 && w + gap > room; n++, w = words()) {
       var fs = parseFloat(getComputedStyle(dg).fontSize);
       dg.style.setProperty('font-size', (fs * (room - gap) / w).toFixed(2) + 'px', 'important');
     }
-    // (half the even space — "decrease distance between them by half", 2026-12-03: the names closer, on the room's middle)
+    // (the names a dot apart again, as a post's date and section are, on the room's middle — "Space again with dots like
+    // the date/section", 2026-12-03)
     dg.style.setProperty('width', Math.floor(room) + 'px', 'important');
-    dg.style.setProperty('column-gap', Math.max(9, (room - words()) / (secs.length + 1) / 2).toFixed(2) + 'px', 'important');
     var r = dg.getBoundingClientRect();
     dg.style.setProperty('translate', (Math.round((L - r.left) * 2) / 2) + 'px 0', 'important');
   };

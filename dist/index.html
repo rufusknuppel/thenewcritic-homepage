@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=8a73466d">
+<link rel="stylesheet" href="style.css?v=7dec3292">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13681,7 +13681,8 @@ window.ncOpenH = function () {
     if (was === null) {
       dg.textContent = '';
       bandNames.forEach(function (n, k) {
-        var e = document.createElement('span'); e.className = 'rail-tlm__sec'; e.textContent = n; dg.appendChild(e);
+        if (k) { var d = document.createElement('span'); d.className = 'rail-tlm__dot'; d.textContent = '\u00a0\u00b7\u00a0'; dg.appendChild(d); }
+        var e = document.createElement('span'); e.className = 'rail-tlm__sec'; e.textContent = n; e.setAttribute('role', 'link'); e.tabIndex = 0; dg.appendChild(e);
       });
       dg.classList.add('rail-tlm__g--secs');
       mid();
@@ -13689,20 +13690,31 @@ window.ncOpenH = function () {
     [].forEach.call(dg.querySelectorAll('.rail-tlm__sec'), function (e) { e.classList.toggle('is-on', e.textContent === cur); });
     if (was === null) fitSecs();
   };
+  var goSec = function (e) {
+    var el = e.target.closest && e.target.closest('.rail-tlm__sec');
+    if (!el || !dg || !dg.contains(el)) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    var rows = list.querySelectorAll(':scope > [data-band]'), to = null;
+    for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-band') === el.textContent) { to = rows[i]; break; }
+    if (!to) return;
+    var foot = tncEl ? tncEl.parentElement.getBoundingClientRect().bottom : 69;
+    scrollTo({ top: Math.round(to.getBoundingClientRect().top + scrollY - foot), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  if (dg) { dg.addEventListener('click', goSec, true); dg.addEventListener('keydown', goSec, true); }
   var fitSecs = function () {
     if (!dg || !dg.classList.contains('rail-tlm__g--secs')) return;
     var sc = document.querySelector('main.has-mega .op-band > nav.op-secs');
     if (!tncEl || !sc) return;
     ['font-size', 'translate', 'width', 'column-gap'].forEach(function (q) { dg.style.removeProperty(q); });
     var L = tncEl.getBoundingClientRect().right, R = sc.getBoundingClientRect().left, room = R - L;
-    var secs = dg.querySelectorAll('.rail-tlm__sec'), gap = 18 * (secs.length + 1);
+    var secs = dg.querySelectorAll('.rail-tlm__sec, .rail-tlm__dot'), gap = 54;
     var words = function () { var w = 0; [].forEach.call(secs, function (e) { w += e.getBoundingClientRect().width; }); return w; };
     for (var n = 0, w = words(); n < 2 && w + gap > room; n++, w = words()) {
       var fs = parseFloat(getComputedStyle(dg).fontSize);
       dg.style.setProperty('font-size', (fs * (room - gap) / w).toFixed(2) + 'px', 'important');
     }
     dg.style.setProperty('width', Math.floor(room) + 'px', 'important');
-    dg.style.setProperty('column-gap', Math.max(9, (room - words()) / (secs.length + 1) / 2).toFixed(2) + 'px', 'important');
     var r = dg.getBoundingClientRect();
     dg.style.setProperty('translate', (Math.round((L - r.left) * 2) / 2) + 'px 0', 'important');
   };
