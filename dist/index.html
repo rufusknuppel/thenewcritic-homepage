@@ -13672,8 +13672,8 @@ window.ncOpenH = function () {
     var cur = null;
     if (innerWidth >= 1024 && tncEl && +getComputedStyle(tncEl).opacity > 0.5) {
       cur = bandNames[0] || '';
-      var foot = tncEl.parentElement.getBoundingClientRect().bottom + 1, rows = list.querySelectorAll(':scope > [data-band]');
-      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= foot) cur = rows[i].getAttribute('data-band'); else break; }
+      var rm = secRoom(), line = (rm[0] + rm[1]) / 2, rows = list.querySelectorAll(':scope > [data-band]');
+      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= line) cur = rows[i].getAttribute('data-band'); else break; }
     }
     if (cur === bandKey) return;
     var was = bandKey; bandKey = cur;
@@ -13690,6 +13690,11 @@ window.ncOpenH = function () {
     [].forEach.call(dg.querySelectorAll('.rail-tlm__sec'), function (e) { e.classList.toggle('is-on', e.textContent === cur); });
     if (was === null) fitSecs();
   };
+  var secRoom = function () {
+    var foot = tncEl ? tncEl.parentElement.getBoundingClientRect().bottom : 69;
+    var pb = document.querySelector('body > p.party-banner'), pr = pb && pb.getBoundingClientRect();
+    return [foot, pr && pr.height && pr.top > foot ? pr.top : innerHeight];
+  };
   var goSec = function (e) {
     var el = e.target.closest && e.target.closest('.rail-tlm__sec');
     if (!el || !dg || !dg.contains(el)) return;
@@ -13698,8 +13703,10 @@ window.ncOpenH = function () {
     var rows = list.querySelectorAll(':scope > [data-band]'), to = null;
     for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-band') === el.textContent) { to = rows[i]; break; }
     if (!to) return;
-    var foot = tncEl ? tncEl.parentElement.getBoundingClientRect().bottom : 69;
-    scrollTo({ top: Math.round(to.getBoundingClientRect().top + scrollY - foot), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    var room = secRoom(), r = to.getBoundingClientRect();
+    var at = r.height <= room[1] - room[0] ? (room[0] + room[1]) / 2 - r.height / 2 : room[0];
+    var opS = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--op-s')) || 0;
+    scrollTo({ top: Math.max(Math.ceil(opS) + 1, Math.round(r.top + scrollY - at)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   if (dg) { dg.addEventListener('click', goSec, true); dg.addEventListener('keydown', goSec, true); }
   var fitSecs = function () {

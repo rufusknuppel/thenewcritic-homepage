@@ -180,8 +180,10 @@
     var cur = null;
     if (innerWidth >= 1024 && tncEl && +getComputedStyle(tncEl).opacity > 0.5) {
       cur = bandNames[0] || '';
-      var foot = tncEl.parentElement.getBoundingClientRect().bottom + 1, rows = list.querySelectorAll(':scope > [data-band]');
-      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= foot) cur = rows[i].getAttribute('data-band'); else break; }
+      // (the section whose row holds the middle of the room between the bands, so a row set there by its name reads as
+      // its own — "When sections are pressed at top…", 2026-12-03; it was the row under the top band's foot)
+      var rm = secRoom(), line = (rm[0] + rm[1]) / 2, rows = list.querySelectorAll(':scope > [data-band]');
+      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= line) cur = rows[i].getAttribute('data-band'); else break; }
     }
     if (cur === bandKey) return;
     var was = bandKey; bandKey = cur;
@@ -200,6 +202,11 @@
   };
   // (a name takes the reader to its section's first row, set just under the band — "Should take you to different
   // rows", 2026-12-03; the line itself is the band's link to the top, so a name's click stops that)
+  var secRoom = function () {
+    var foot = tncEl ? tncEl.parentElement.getBoundingClientRect().bottom : 69;
+    var pb = document.querySelector('body > p.party-banner'), pr = pb && pb.getBoundingClientRect();
+    return [foot, pr && pr.height && pr.top > foot ? pr.top : innerHeight];
+  };
   var goSec = function (e) {
     var el = e.target.closest && e.target.closest('.rail-tlm__sec');
     if (!el || !dg || !dg.contains(el)) return;
@@ -208,8 +215,14 @@
     var rows = list.querySelectorAll(':scope > [data-band]'), to = null;
     for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-band') === el.textContent) { to = rows[i]; break; }
     if (!to) return;
-    var foot = tncEl ? tncEl.parentElement.getBoundingClientRect().bottom : 69;
-    scrollTo({ top: Math.round(to.getBoundingClientRect().top + scrollY - foot), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // (the row on the middle of the room between the top band and the bottom one — "When sections are pressed at top,
+    // should jump to show the row, vertically centered between top band and bottom band", 2026-12-03; a row taller than
+    // the room set at its top)
+    var room = secRoom(), r = to.getBoundingClientRect();
+    var at = r.height <= room[1] - room[0] ? (room[0] + room[1]) / 2 - r.height / 2 : room[0];
+    // (never above where the band pins, --op-s, or the names would give way to the date: the first row stops there)
+    var opS = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--op-s')) || 0;
+    scrollTo({ top: Math.max(Math.ceil(opS) + 1, Math.round(r.top + scrollY - at)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   if (dg) { dg.addEventListener('click', goSec, true); dg.addEventListener('keydown', goSec, true); }
   // (the names spread evenly over the room between the wordmark and the nav, the same space before the first, between
