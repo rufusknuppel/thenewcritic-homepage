@@ -170,81 +170,14 @@
   // Picks", 2026-12-02; each row's data-band, build.js)
   var dateText = dg ? dg.textContent : '';
   var tncEl = document.querySelector('main.has-mega .op-band > a.op-tnc');
-  // (all the sections' names in a line, the one under the band's foot teal — "Display the Latest postscript, etc. all
-  // together, and highlight the current with teal", 2026-12-03; the names in the rows' order, each once)
-  var bandNames = [];
-  [].forEach.call(list.querySelectorAll(':scope > [data-band]'), function (r) { var n = r.getAttribute('data-band'); if (bandNames.indexOf(n) < 0) bandNames.push(n); });
-  var bandKey = null;
   var label = function () {
     if (!dg) return;
-    var cur = null;
+    var t = dateText;
     if (innerWidth >= 1024 && tncEl && +getComputedStyle(tncEl).opacity > 0.5) {
-      cur = bandNames[0] || '';
-      // (the section whose row holds the middle of the room between the bands, so a row set there by its name reads as
-      // its own — "When sections are pressed at top…", 2026-12-03; it was the row under the top band's foot)
-      var rm = secRoom(), line = (rm[0] + rm[1]) / 2, rows = list.querySelectorAll(':scope > [data-band]');
-      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= line) cur = rows[i].getAttribute('data-band'); else break; }
+      var foot = tncEl.parentElement.getBoundingClientRect().bottom + 1, rows = list.querySelectorAll(':scope > [data-band]');
+      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= foot) t = rows[i].getAttribute('data-band'); else break; }
     }
-    if (cur === bandKey) return;
-    var was = bandKey; bandKey = cur;
-    if (cur === null) { dg.textContent = dateText; dg.classList.remove('rail-tlm__g--secs'); ['font-size', 'translate', 'width', 'column-gap'].forEach(function (q) { dg.style.removeProperty(q); }); mid(); return; }
-    if (was === null) {
-      dg.textContent = '';
-      bandNames.forEach(function (n, k) {
-        if (k) { var d = document.createElement('span'); d.className = 'rail-tlm__dot'; d.textContent = '\u00a0\u00b7\u00a0'; dg.appendChild(d); }
-        var e = document.createElement('span'); e.className = 'rail-tlm__sec'; e.textContent = n; e.setAttribute('role', 'link'); e.tabIndex = 0; dg.appendChild(e);
-      });
-      dg.classList.add('rail-tlm__g--secs');
-      mid();
-    }
-    [].forEach.call(dg.querySelectorAll('.rail-tlm__sec'), function (e) { e.classList.toggle('is-on', e.textContent === cur); });
-    if (was === null) fitSecs();
-  };
-  // (a name takes the reader to its section's first row, set just under the band — "Should take you to different
-  // rows", 2026-12-03; the line itself is the band's link to the top, so a name's click stops that)
-  var secRoom = function () {
-    var foot = tncEl ? tncEl.parentElement.getBoundingClientRect().bottom : 69;
-    var pb = document.querySelector('body > p.party-banner'), pr = pb && pb.getBoundingClientRect();
-    return [foot, pr && pr.height && pr.top > foot ? pr.top : innerHeight];
-  };
-  var goSec = function (e) {
-    var el = e.target.closest && e.target.closest('.rail-tlm__sec');
-    if (!el || !dg || !dg.contains(el)) return;
-    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-    e.preventDefault(); e.stopPropagation();
-    var rows = list.querySelectorAll(':scope > [data-band]'), to = null;
-    for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-band') === el.textContent) { to = rows[i]; break; }
-    if (!to) return;
-    // (the row on the middle of the room between the top band and the bottom one — "When sections are pressed at top,
-    // should jump to show the row, vertically centered between top band and bottom band", 2026-12-03; a row taller than
-    // the room set at its top)
-    var room = secRoom(), r = to.getBoundingClientRect();
-    var at = r.height <= room[1] - room[0] ? (room[0] + room[1]) / 2 - r.height / 2 : room[0];
-    // (never above where the band pins, --op-s, or the names would give way to the date: the first row stops there)
-    var opS = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--op-s')) || 0;
-    scrollTo({ top: Math.max(Math.ceil(opS) + 1, Math.round(r.top + scrollY - at)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  };
-  if (dg) { dg.addEventListener('click', goSec, true); dg.addEventListener('keydown', goSec, true); }
-  // (the names spread evenly over the room between the wordmark and the nav, the same space before the first, between
-  // each and after the last, no dots — "Have them spread out evenly between nav and wordmark, no dots", 2026-12-03;
-  // set smaller where the names wouldn't keep 18 apart)
-  var fitSecs = function () {
-    if (!dg || !dg.classList.contains('rail-tlm__g--secs')) return;
-    var sc = document.querySelector('main.has-mega .op-band > nav.op-secs');
-    if (!tncEl || !sc) return;
-    ['font-size', 'translate', 'width', 'column-gap'].forEach(function (q) { dg.style.removeProperty(q); });
-    var L = tncEl.getBoundingClientRect().right, R = sc.getBoundingClientRect().left, room = R - L;
-    var secs = dg.querySelectorAll('.rail-tlm__sec, .rail-tlm__dot'), gap = 54;
-    var words = function () { var w = 0; [].forEach.call(secs, function (e) { w += e.getBoundingClientRect().width; }); return w; };
-    for (var n = 0, w = words(); n < 2 && w + gap > room; n++, w = words()) {
-      var fs = parseFloat(getComputedStyle(dg).fontSize);
-      dg.style.setProperty('font-size', (fs * (room - gap) / w).toFixed(2) + 'px', 'important');
-    }
-    // (the names a dot apart again, as a post's date and section are, on the room's middle — "Space again with dots like
-    // the date/section", 2026-12-03)
-    dg.style.setProperty('width', Math.floor(room) + 'px', 'important');
-    var r = dg.getBoundingClientRect();
-    dg.style.setProperty('translate', (Math.round((L - r.left) * 2) / 2) + 'px 0', 'important');
+    if (dg.textContent !== t) { dg.textContent = t; mid(); }
   };
   // (a postscript's face on the middle of its picture, as near as the picture's edges let it — "Keep faces centered on
   // postscripts", 2026-12-02: object-position as a share of the overhang, from the file's own size and the face's place
@@ -260,7 +193,7 @@
       if (im.style.objectPosition !== v) im.style.setProperty('object-position', v, 'important');
     });
   };
-  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); fitSecs(); faces(); };
+  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column
