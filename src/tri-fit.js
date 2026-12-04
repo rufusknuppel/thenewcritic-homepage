@@ -185,7 +185,7 @@
     }
     if (cur === bandKey) return;
     var was = bandKey; bandKey = cur;
-    if (cur === null) { dg.textContent = dateText; dg.classList.remove('rail-tlm__g--secs'); ['font-size', 'translate', 'width'].forEach(function (q) { dg.style.removeProperty(q); }); mid(); return; }
+    if (cur === null) { dg.textContent = dateText; dg.classList.remove('rail-tlm__g--secs'); ['font-size', 'translate', 'width', 'column-gap'].forEach(function (q) { dg.style.removeProperty(q); }); mid(); return; }
     if (was === null) {
       dg.textContent = '';
       bandNames.forEach(function (n, k) {
@@ -204,7 +204,7 @@
     if (!dg || !dg.classList.contains('rail-tlm__g--secs')) return;
     var sc = document.querySelector('main.has-mega .op-band > nav.op-secs');
     if (!tncEl || !sc) return;
-    ['font-size', 'translate', 'width'].forEach(function (q) { dg.style.removeProperty(q); });
+    ['font-size', 'translate', 'width', 'column-gap'].forEach(function (q) { dg.style.removeProperty(q); });
     var L = tncEl.getBoundingClientRect().right, R = sc.getBoundingClientRect().left, room = R - L;
     var secs = dg.querySelectorAll('.rail-tlm__sec'), gap = 18 * (secs.length + 1);
     var words = function () { var w = 0; [].forEach.call(secs, function (e) { w += e.getBoundingClientRect().width; }); return w; };
@@ -212,7 +212,9 @@
       var fs = parseFloat(getComputedStyle(dg).fontSize);
       dg.style.setProperty('font-size', (fs * (room - gap) / w).toFixed(2) + 'px', 'important');
     }
+    // (half the even space — "decrease distance between them by half", 2026-12-03: the names closer, on the room's middle)
     dg.style.setProperty('width', Math.floor(room) + 'px', 'important');
+    dg.style.setProperty('column-gap', Math.max(9, (room - words()) / (secs.length + 1) / 2).toFixed(2) + 'px', 'important');
     var r = dg.getBoundingClientRect();
     dg.style.setProperty('translate', (Math.round((L - r.left) * 2) / 2) + 'px 0', 'important');
   };
