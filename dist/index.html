@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=1303d17d">
+<link rel="stylesheet" href="style.css?v=a166368d">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13664,14 +13664,46 @@ window.ncOpenH = function () {
   if (dg) dg.textContent = new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric' }).replace(/\//g, '.');
   var dateText = dg ? dg.textContent : '';
   var tncEl = document.querySelector('main.has-mega .op-band > a.op-tnc');
+  var bandNames = [];
+  [].forEach.call(list.querySelectorAll(':scope > [data-band]'), function (r) { var n = r.getAttribute('data-band'); if (bandNames.indexOf(n) < 0) bandNames.push(n); });
+  var bandKey = null;
   var label = function () {
     if (!dg) return;
-    var t = dateText;
+    var cur = null;
     if (innerWidth >= 1024 && tncEl && +getComputedStyle(tncEl).opacity > 0.5) {
+      cur = bandNames[0] || '';
       var foot = tncEl.parentElement.getBoundingClientRect().bottom + 1, rows = list.querySelectorAll(':scope > [data-band]');
-      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= foot) t = rows[i].getAttribute('data-band'); else break; }
+      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= foot) cur = rows[i].getAttribute('data-band'); else break; }
     }
-    if (dg.textContent !== t) { dg.textContent = t; mid(); }
+    if (cur === bandKey) return;
+    var was = bandKey; bandKey = cur;
+    if (cur === null) { dg.textContent = dateText; dg.classList.remove('rail-tlm__g--secs'); dg.style.removeProperty('font-size'); dg.style.removeProperty('translate'); mid(); return; }
+    if (was === null) {
+      dg.textContent = '';
+      bandNames.forEach(function (n, k) {
+        if (k) { var d = document.createElement('span'); d.className = 'rail-tlm__dot'; d.textContent = ' \u00b7 '; dg.appendChild(d); }
+        var e = document.createElement('span'); e.className = 'rail-tlm__sec'; e.textContent = n; dg.appendChild(e);
+      });
+      dg.classList.add('rail-tlm__g--secs');
+      mid();
+    }
+    [].forEach.call(dg.querySelectorAll('.rail-tlm__sec'), function (e) { e.classList.toggle('is-on', e.textContent === cur); });
+    if (was === null) fitSecs();
+  };
+  var fitSecs = function () {
+    if (!dg || !dg.classList.contains('rail-tlm__g--secs')) return;
+    var sc = document.querySelector('main.has-mega .op-band > nav.op-secs');
+    if (!tncEl || !sc) return;
+    dg.style.removeProperty('font-size'); dg.style.removeProperty('translate');
+    var r = dg.getBoundingClientRect(), L = tncEl.getBoundingClientRect().right + 27, R = sc.getBoundingClientRect().left - 27;
+    if (r.left >= L && r.right <= R) return;
+    for (var n = 0; n < 2 && r.width > R - L; n++) {
+      var fs = parseFloat(getComputedStyle(dg).fontSize);
+      dg.style.setProperty('font-size', (fs * (R - L) / r.width).toFixed(2) + 'px', 'important');
+      r = dg.getBoundingClientRect();
+    }
+    var r2 = r;
+    dg.style.setProperty('translate', Math.round((L + R) / 2 - (r2.left + r2.right) / 2) + 'px 0', 'important');
   };
   var faces = function () {
     [].forEach.call(list.querySelectorAll('img[data-face]'), function (im) {
@@ -13684,7 +13716,7 @@ window.ncOpenH = function () {
       if (im.style.objectPosition !== v) im.style.setProperty('object-position', v, 'important');
     });
   };
-  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
+  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); fitSecs(); faces(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   list.addEventListener('click', function (e) {

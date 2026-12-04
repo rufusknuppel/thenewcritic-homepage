@@ -170,14 +170,50 @@
   // Picks", 2026-12-02; each row's data-band, build.js)
   var dateText = dg ? dg.textContent : '';
   var tncEl = document.querySelector('main.has-mega .op-band > a.op-tnc');
+  // (all the sections' names in a line, the one under the band's foot teal — "Display the Latest postscript, etc. all
+  // together, and highlight the current with teal", 2026-12-03; the names in the rows' order, each once)
+  var bandNames = [];
+  [].forEach.call(list.querySelectorAll(':scope > [data-band]'), function (r) { var n = r.getAttribute('data-band'); if (bandNames.indexOf(n) < 0) bandNames.push(n); });
+  var bandKey = null;
   var label = function () {
     if (!dg) return;
-    var t = dateText;
+    var cur = null;
     if (innerWidth >= 1024 && tncEl && +getComputedStyle(tncEl).opacity > 0.5) {
+      cur = bandNames[0] || '';
       var foot = tncEl.parentElement.getBoundingClientRect().bottom + 1, rows = list.querySelectorAll(':scope > [data-band]');
-      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= foot) t = rows[i].getAttribute('data-band'); else break; }
+      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= foot) cur = rows[i].getAttribute('data-band'); else break; }
     }
-    if (dg.textContent !== t) { dg.textContent = t; mid(); }
+    if (cur === bandKey) return;
+    var was = bandKey; bandKey = cur;
+    if (cur === null) { dg.textContent = dateText; dg.classList.remove('rail-tlm__g--secs'); dg.style.removeProperty('font-size'); dg.style.removeProperty('translate'); mid(); return; }
+    if (was === null) {
+      dg.textContent = '';
+      bandNames.forEach(function (n, k) {
+        if (k) { var d = document.createElement('span'); d.className = 'rail-tlm__dot'; d.textContent = ' \u00b7 '; dg.appendChild(d); }
+        var e = document.createElement('span'); e.className = 'rail-tlm__sec'; e.textContent = n; dg.appendChild(e);
+      });
+      dg.classList.add('rail-tlm__g--secs');
+      mid();
+    }
+    [].forEach.call(dg.querySelectorAll('.rail-tlm__sec'), function (e) { e.classList.toggle('is-on', e.textContent === cur); });
+    if (was === null) fitSecs();
+  };
+  // (the names' line kept 27 clear of the wordmark and the nav: where it won't fit on the band's middle, set smaller
+  // and on the middle of the room between them, 1024 to about 1180)
+  var fitSecs = function () {
+    if (!dg || !dg.classList.contains('rail-tlm__g--secs')) return;
+    var sc = document.querySelector('main.has-mega .op-band > nav.op-secs');
+    if (!tncEl || !sc) return;
+    dg.style.removeProperty('font-size'); dg.style.removeProperty('translate');
+    var r = dg.getBoundingClientRect(), L = tncEl.getBoundingClientRect().right + 27, R = sc.getBoundingClientRect().left - 27;
+    if (r.left >= L && r.right <= R) return;
+    for (var n = 0; n < 2 && r.width > R - L; n++) {
+      var fs = parseFloat(getComputedStyle(dg).fontSize);
+      dg.style.setProperty('font-size', (fs * (R - L) / r.width).toFixed(2) + 'px', 'important');
+      r = dg.getBoundingClientRect();
+    }
+    var r2 = r;
+    dg.style.setProperty('translate', Math.round((L + R) / 2 - (r2.left + r2.right) / 2) + 'px 0', 'important');
   };
   // (a postscript's face on the middle of its picture, as near as the picture's edges let it — "Keep faces centered on
   // postscripts", 2026-12-02: object-position as a share of the overhang, from the file's own size and the face's place
@@ -193,7 +229,7 @@
       if (im.style.objectPosition !== v) im.style.setProperty('object-position', v, 'important');
     });
   };
-  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
+  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); fitSecs(); faces(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column
