@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=1303d17d">
+<link rel="stylesheet" href="style.css?v=076cfb82">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13664,13 +13664,25 @@ window.ncOpenH = function () {
   if (dg) dg.textContent = new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric' }).replace(/\//g, '.');
   var dateText = dg ? dg.textContent : '';
   var tncEl = document.querySelector('main.has-mega .op-band > a.op-tnc');
+  var lastBand = null;
   var label = function () {
     if (!dg) return;
     var t = dateText;
     if (innerWidth >= 1024 && tncEl && +getComputedStyle(tncEl).opacity > 0.5) {
-      var foot = tncEl.parentElement.getBoundingClientRect().bottom + 1, rows = list.querySelectorAll(':scope > [data-band]');
-      for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top <= foot) t = rows[i].getAttribute('data-band'); else break; }
-    }
+      var foot = tncEl.parentElement.getBoundingClientRect().bottom, pb = document.querySelector('body > p.party-banner'), pr = pb && pb.getBoundingClientRect();
+      var end = pr && pr.height && pr.top > foot ? pr.top : innerHeight, room = end - foot, rows = list.querySelectorAll(':scope > [data-band]');
+      var most = null, mostH = 0, held = null;
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i].getBoundingClientRect();
+        if (r.top >= end) break;
+        var seen = Math.min(r.bottom, end) - Math.max(r.top, foot);
+        if (seen > mostH) { mostH = seen; most = rows[i]; }
+        if (seen > room / 2) held = rows[i];
+      }
+      if (held) lastBand = held.getAttribute('data-band');
+      else if (lastBand === null && most) lastBand = most.getAttribute('data-band');
+      t = lastBand !== null ? lastBand : (rows[0] ? rows[0].getAttribute('data-band') : dateText);
+    } else lastBand = null;
     if (dg.textContent !== t) { dg.textContent = t; mid(); }
   };
   var faces = function () {
