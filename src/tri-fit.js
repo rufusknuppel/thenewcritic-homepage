@@ -24,6 +24,7 @@
     var mt = Math.round(parseFloat(ts.paddingTop) + parseFloat(ts.borderTopWidth) + parseFloat(bs.marginTop) + band.offsetHeight - at);
     if (mt !== cur) list.style.marginTop = mt + 'px';
   };
+  var fontGen = 0;
   var trim = function () {
     if (innerWidth < 1024) return;
     [].forEach.call(list.querySelectorAll('.tri-body'), function (b) {
@@ -40,7 +41,7 @@
         H = Math.min(H, hh);
       }
       if (!H) return;
-      var key = H + 'x' + b.clientWidth + (document.fonts ? document.fonts.status : '');
+      var key = H + 'x' + b.clientWidth + (document.fonts ? document.fonts.status : '') + fontGen;
       if (b.__key === key) return;
       b.__key = key;
       [].forEach.call(b.querySelectorAll('p:not(.tri-more)'), function (p) { p.remove(); });
@@ -72,20 +73,14 @@
         if (!fits()) p.remove(); // (not even a word of it fits: the column ends on the paragraph before)
         break;
       }
-      // (the fraction of a line left at the foot shared out as leading, so the last baseline sits on the picture's foot:
-      // n lines open by d each move the foot (n - 1)·d, the first and last lines' trimmed halves taking the rest)
-      var ps = b.querySelectorAll('p'), LH = parseFloat(getComputedStyle(b).lineHeight);
-      if (ps.length && LH && !cols) {
-        var n = 0;
-        [].forEach.call(ps, function (q) { n += Math.ceil(q.getBoundingClientRect().height / LH - 1e-3); });
-        var lh = LH;
-        for (var k = 0; k < 2 && n > 1; k++) {
-          var tall = ps[ps.length - 1].getBoundingClientRect().bottom - ps[0].getBoundingClientRect().top;
-          lh += (H - pad - tall) / (n - 1);
-          b.style.lineHeight = lh + 'px';
-        }
-        // (a text too short to reach the foot keeps its own leading, from the picture's top, rather than opening wide)
-        if (lh > LH + 1.5) b.style.removeProperty('line-height');
+      // (the lines keep their one leading; what room is left over at the foot — under a line's worth, or more where the
+      // text is short — goes half over the text and half under it — "I don't want spacing between lines in body text
+      // to vary. I want slack to be distributed above and below if neede", 2026-12-07; it was shared out as leading)
+      var ps = b.querySelectorAll('p');
+      if (ps.length && !cols) {
+        var tall = ps[ps.length - 1].getBoundingClientRect().bottom - ps[0].getBoundingClientRect().top;
+        var slack = Math.max(0, H - pad - tall);
+        ps[0].style.setProperty('margin-top', (slack / 2).toFixed(2) + 'px', 'important');
       }
     });
   };
@@ -260,6 +255,8 @@
     [600, 1500, 3000, 5000].forEach(function (ms) { setTimeout(go, ms); });
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  // (a face that comes in late — an italic first met in a preview — reflows the text: the previews are fitted again)
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { fontGen++; run(); });
   var t = 0;
   addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 150); });
 })();
