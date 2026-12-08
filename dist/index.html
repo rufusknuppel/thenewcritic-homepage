@@ -13658,26 +13658,9 @@ window.ncOpenH = function () {
   var dg = document.querySelector('main.has-mega .op-band > a.rail-tlm--date > .rail-tlm__g');
   if (dg) dg.textContent = new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric' }).replace(/\//g, '.');
   var dateText = dg ? dg.textContent : '';
-  var tncEl = document.querySelector('main.has-mega .op-band > a.op-tnc');
-  var lastBand = null;
   var label = function () {
     if (!dg) return;
     var t = dateText;
-    if (innerWidth >= 1024 && tncEl && +getComputedStyle(tncEl).opacity > 0.5) {
-      var foot = tncEl.parentElement.getBoundingClientRect().bottom, pb = document.querySelector('body > p.party-banner'), pr = pb && pb.getBoundingClientRect();
-      var end = pr && pr.height && pr.top > foot ? pr.top : innerHeight, room = end - foot, rows = list.querySelectorAll(':scope > [data-band]');
-      var most = null, mostH = 0, held = null;
-      for (var i = 0; i < rows.length; i++) {
-        var r = rows[i].getBoundingClientRect();
-        if (r.top >= end) break;
-        var seen = Math.min(r.bottom, end) - Math.max(r.top, foot);
-        if (seen > mostH) { mostH = seen; most = rows[i]; }
-        if (seen > room / 2) held = rows[i];
-      }
-      if (held) lastBand = held.getAttribute('data-band');
-      else if (lastBand === null && most) lastBand = most.getAttribute('data-band');
-      t = lastBand !== null ? lastBand : (rows[0] ? rows[0].getAttribute('data-band') : dateText);
-    } else lastBand = null;
     if (dg.textContent !== t) { dg.textContent = t; mid(); }
   };
   var faces = function () {

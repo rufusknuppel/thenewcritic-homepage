@@ -164,29 +164,11 @@
   // its foot — "Over each section, i'd like the date to change to The Latest Essays. Postscript. Contra. Or Editors'
   // Picks", 2026-12-02; each row's data-band, build.js)
   var dateText = dg ? dg.textContent : '';
-  var tncEl = document.querySelector('main.has-mega .op-band > a.op-tnc');
-  var lastBand = null;
   var label = function () {
     if (!dg) return;
     var t = dateText;
-    if (innerWidth >= 1024 && tncEl && +getComputedStyle(tncEl).opacity > 0.5) {
-      // (the section of the row that fills more than half the room between the band's foot and the banner's top; it
-      // changes when a row comes to hold that majority, and stays as it was while none does — "Change the section on
-      // scroll when a row moves into a majority of the viewport", 2026-12-04; it was the row under the band's foot)
-      var foot = tncEl.parentElement.getBoundingClientRect().bottom, pb = document.querySelector('body > p.party-banner'), pr = pb && pb.getBoundingClientRect();
-      var end = pr && pr.height && pr.top > foot ? pr.top : innerHeight, room = end - foot, rows = list.querySelectorAll(':scope > [data-band]');
-      var most = null, mostH = 0, held = null;
-      for (var i = 0; i < rows.length; i++) {
-        var r = rows[i].getBoundingClientRect();
-        if (r.top >= end) break;
-        var seen = Math.min(r.bottom, end) - Math.max(r.top, foot);
-        if (seen > mostH) { mostH = seen; most = rows[i]; }
-        if (seen > room / 2) held = rows[i];
-      }
-      if (held) lastBand = held.getAttribute('data-band');
-      else if (lastBand === null && most) lastBand = most.getAttribute('data-band');
-      t = lastBand !== null ? lastBand : (rows[0] ? rows[0].getAttribute('data-band') : dateText);
-    } else lastBand = null;
+    // (the date alone, at every scroll — "Have the date stay in the middle, not the rotating sections", 2026-12-08;
+    // the section's name came in over each row before)
     if (dg.textContent !== t) { dg.textContent = t; mid(); }
   };
   // (a postscript's face on the middle of its picture, as near as the picture's edges let it — "Keep faces centered on
