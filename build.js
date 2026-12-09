@@ -303,12 +303,12 @@ const NAME_SP = 1.2;
 // (the bird 5% taller than the capitals, then another 5% (1.05²), centred on them, its width counted at the same — "Make bird 5% bigger", "Another 5%", 2026-12-02)
 const BIRD_K = 1.1025;
 const bandBlockLineW = (sp = NAME_SP) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
-  + (NAME_BIRD ? BIRD_K * NAME_BIRD.ar : 0); // (half a word space either side of it, the one space between NEW and CRITIC split)
+  + (NAME_BIRD ? BIRD_K * NAME_BIRD.ar + 0.5 * sp * WM_SPACE : 0); // (a whole space NEW to CRITIC and half a one on to the bird, after CRITIC since "Move the bird to the right of Critic", 2026-12-09; it stood between NEW and CRITIC, half a space either side)
 function bandBlockWords(sp = NAME_SP) {
   const w = (x) => spacedWord(x, LETTER_K).svg;
   return `<span class="tnc-words" style="--tw-space: ${(sp * WM_SPACE).toFixed(4)}">`
-    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}${NAME_BIRD ? NAME_BIRD.svg : ''}</span></span>`
-    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}</span></span></span>`;
+    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}</span></span>`
+    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}${NAME_BIRD ? NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--after"') : ''}</span></span></span>`;
 }
 // (the name with its bird after CRITIC, half a word space on, in place of between NEW and CRITIC — "Move critic to
 // the other side of bird in the top band", "Then move Critic over in the top band too", 2026-12-02)
