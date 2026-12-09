@@ -303,7 +303,7 @@ const NAME_SP = 1.2;
 // (the bird 5% taller than the capitals, then another 5% (1.05²), centred on them, its width counted at the same — "Make bird 5% bigger", "Another 5%", 2026-12-02)
 const BIRD_K = 1.1025;
 const bandBlockLineW = (sp = NAME_SP) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
-  + (NAME_BIRD ? BIRD_K * NAME_BIRD.ar + 0.5 * sp * WM_SPACE : 0); // (a whole space NEW to CRITIC and half a one on to the bird, after CRITIC since "Move the bird to the right of Critic", 2026-12-09; it stood between NEW and CRITIC, half a space either side)
+  + (NAME_BIRD ? BIRD_K * NAME_BIRD.ar + sp * WM_SPACE : 0); // (a whole space NEW to CRITIC and a whole one on to the bird — "Make the sapce between C and bird same as between words", 2026-12-09; half a one at first — after CRITIC since "Move the bird to the right of Critic", 2026-12-09; it stood between NEW and CRITIC, half a space either side)
 function bandBlockWords(sp = NAME_SP) {
   const w = (x) => spacedWord(x, LETTER_K).svg;
   return `<span class="tnc-words" style="--tw-space: ${(sp * WM_SPACE).toFixed(4)}">`
