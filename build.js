@@ -4535,7 +4535,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 6), 3).map((r) => ({ posts: r })).flatMap((r, j) => (j === 0 && topEssays[6] ? [r, { posts: [topEssays[6]], band: 'Essays' }] : [r])) }, // (two rows since — "Add a second row of contras")
     { key: 'picks', band: 'Editors’ Picks', rows: pickPairs(pickRows.flat().filter((p) => !topEssays.includes(p))) },
   ].filter((g) => g.rows.length);
-  let triI = 0;
+  let triI = 0, triSolo = 0;
   // (an essay next to a row of postscripts or contras, above or below it, its title column cream — "Make essays on either
   // side of contra/postscript rows cream title columns", 2026-12-02)
   const triFlat = TRI_GROUPS.flatMap((g) => g.rows.map((r, j) => ({ g, r, j })));
@@ -4544,7 +4544,10 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // staggered/flipped", 2026-12-02)
     const row = r.posts;
     const nextToRow = row.length === 1 && [triFlat[n - 1], triFlat[n + 1]].some((x) => x && x.r.posts.length > 1);
-    const arts = row.map((p, m) => triArt(p, triI++, j === 0 && m === 0 ? g.key : '', r.odd ? r.odd(m) : undefined, !!r.swap, nextToRow && kindOf(p) === 'essay'));
+    // (a post alone in its row turns by its own count, picture left then right down the page, whatever rows of two
+    // and three stand between — "Why is safe at slutcon not flipped", 2026-12-09: the side came from every post's
+    // running number, the rows' posts counted in, so Coxon Day, Safe at SlutCon and p(doom) all stood the same way)
+    const arts = row.map((p, m) => triArt(p, triI++, j === 0 && m === 0 ? g.key : '', r.odd ? r.odd(m) : (row.length === 1 ? triSolo++ % 2 === 0 : undefined), !!r.swap, nextToRow && kindOf(p) === 'essay'));
     const band = ` data-band="${escapeHtml(r.band || g.band)}"`;
     return row.length > 1
       ? `<div class="tri-row tri-row--${row.length}"${band}>${arts.join('\n')}</div>`
