@@ -185,6 +185,18 @@
       if (im.style.objectPosition !== v) im.style.setProperty('object-position', v, 'important');
     });
   };
+  // (the band's name and its medallion under the hand together, as the opening name and its medallion are — "Should
+  // hover with the wordmark like the top", 2026-12-13: the two are apart in the band, so a hand on either marks the
+  // band, .is-name-hot, and style.css turns both)
+  (function () {
+    var band = document.querySelector('main.has-mega .op-band');
+    if (!band) return;
+    var n = 0, set = function () { band.classList.toggle('is-name-hot', n > 0); };
+    [].forEach.call(band.querySelectorAll(':scope > a.op-tnc, :scope > a.op-bird'), function (el) {
+      el.addEventListener('mouseenter', function () { n++; set(); });
+      el.addEventListener('mouseleave', function () { n = Math.max(0, n - 1); set(); });
+    });
+  })();
   var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });

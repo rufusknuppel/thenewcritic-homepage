@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=d82b605a">
+<link rel="stylesheet" href="style.css?v=0120aabf">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13674,6 +13674,15 @@ window.ncOpenH = function () {
       if (im.style.objectPosition !== v) im.style.setProperty('object-position', v, 'important');
     });
   };
+  (function () {
+    var band = document.querySelector('main.has-mega .op-band');
+    if (!band) return;
+    var n = 0, set = function () { band.classList.toggle('is-name-hot', n > 0); };
+    [].forEach.call(band.querySelectorAll(':scope > a.op-tnc, :scope > a.op-bird'), function (el) {
+      el.addEventListener('mouseenter', function () { n++; set(); });
+      el.addEventListener('mouseleave', function () { n = Math.max(0, n - 1); set(); });
+    });
+  })();
   var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
