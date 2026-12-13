@@ -82,10 +82,13 @@
   // body's line by BEAT of its reach and out again, as a wing seen from above does on its stroke; the body keeps its
   // place. The birds beat together.)
   // (one wing only since, the upper, the other held still — "I'd like only one wing flap", 2026-12-13)
-  var FLAP = 1100, BEAT = 0.02; // (0.14 at first — "Make wing flap much subltler"; then 0.04 — "Make wing flap more subtle")
+  // (three beats to a crossing, no more — "Have only 3 wingflaps not many", 2026-12-13: each bird beats its wing
+  // BEATS times while its place is within SPAN of the globe's middle, by where it is and not by the clock, and holds
+  // the wing still coming in and going out; it beat every 1.1 s all the way round)
+  var BEATS = 3, SPAN = 1.05, BEAT = 0.02; // (0.14 at first — "Make wing flap much subltler"; then 0.04 — "Make wing flap more subtle")
   var draw = function (g, th, now) {
     if (!g.pre) return;
-    var R2 = g.R * g.R, w = now == null ? 1 : 1 - BEAT * (0.5 - 0.5 * Math.cos(now / FLAP * 2 * PI));
+    var R2 = g.R * g.R;
     for (var k = 0; k < g.out.length; k++) {
       var mid = norm(th - k * g.sp); mid -= CLOSE * Math.sin(2 * mid);
       var d = '', seen = false;
@@ -97,6 +100,7 @@
       var c = Math.cos(mid), sn = Math.sin(mid);
       if (k < g.n && c > 0.02) {
         var sc = SMALL + (1 - SMALL) * c * c;
+        var w = Math.abs(mid) < SPAN ? 1 - BEAT * (0.5 - 0.5 * Math.cos((mid + SPAN) / (2 * SPAN) * BEATS * 2 * PI)) : 1;
         seen = true;
         for (var s = 0; s < g.pre.length; s++) {
           var a = g.pre[s];

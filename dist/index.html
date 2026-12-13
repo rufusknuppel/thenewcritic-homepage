@@ -13780,16 +13780,17 @@ window.ncOpenH = function () {
   var CLOSE = 0.175;
   var BOW = 0.5;
   var norm = function (x) { x = (x + PI) % (2 * PI); if (x < 0) x += 2 * PI; return x - PI; };
-  var FLAP = 1100, BEAT = 0.02; // (0.14 at first — "Make wing flap much subltler"; then 0.04 — "Make wing flap more subtle")
+  var BEATS = 3, SPAN = 1.05, BEAT = 0.02; // (0.14 at first — "Make wing flap much subltler"; then 0.04 — "Make wing flap more subtle")
   var draw = function (g, th, now) {
     if (!g.pre) return;
-    var R2 = g.R * g.R, w = now == null ? 1 : 1 - BEAT * (0.5 - 0.5 * Math.cos(now / FLAP * 2 * PI));
+    var R2 = g.R * g.R;
     for (var k = 0; k < g.out.length; k++) {
       var mid = norm(th - k * g.sp); mid -= CLOSE * Math.sin(2 * mid);
       var d = '', seen = false;
       var c = Math.cos(mid), sn = Math.sin(mid);
       if (k < g.n && c > 0.02) {
         var sc = SMALL + (1 - SMALL) * c * c;
+        var w = Math.abs(mid) < SPAN ? 1 - BEAT * (0.5 - 0.5 * Math.cos((mid + SPAN) / (2 * SPAN) * BEATS * 2 * PI)) : 1;
         seen = true;
         for (var s = 0; s < g.pre.length; s++) {
           var a = g.pre[s];
