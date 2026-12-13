@@ -142,8 +142,10 @@
     if (band.style.getPropertyValue('--tlm-xp') !== xp) band.style.setProperty('--tlm-xp', xp);
     // (the medallion in the date's place as big as the band's name's ring — "Replace the date with the medallion in
     // the top band", 2026-12-13)
-    var rb = band.querySelector(':scope > a.op-tnc svg.tnc-bird--after');
-    if (rb && tg.classList.contains('rail-tlm--bird')) { var bs = (Math.round(rb.getBoundingClientRect().height * 2) / 2) + 'px'; if (rb.getBoundingClientRect().height && band.style.getPropertyValue('--tlm-bird') !== bs) band.style.setProperty('--tlm-bird', bs); }
+    // (the ring 1.1025 of the name's capital, as it stood in the name — the name's own ring gone since, "Sorry I mean top")
+    var rb = band.querySelector(':scope > a.op-tnc svg');
+    var rh = rb ? rb.getBoundingClientRect().height * 1.1025 : 0;
+    if (rh && tg.classList.contains('rail-tlm--bird')) { var bs = (Math.round(rh * 2) / 2) + 'px'; if (band.style.getPropertyValue('--tlm-bird') !== bs) band.style.setProperty('--tlm-bird', bs); }
     var tw = tg.firstElementChild ? tg.firstElementChild.getBoundingClientRect().width : 0;
     var tight = sl - nr < tw + 54;
     if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);

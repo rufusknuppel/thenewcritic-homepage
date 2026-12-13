@@ -304,9 +304,11 @@ const NAME_SP = 1.2;
 const BIRD_K = 1.1025;
 // (the bird's room a circle as wide as the bird stood tall, BIRD_K of a capital, since "make the bird a teal bird in a
 // charcoal circle", 2026-12-12; it was the bird's own width, BIRD_K * NAME_BIRD.ar)
-const bandBlockLineW = (sp = NAME_SP) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
-  + (NAME_BIRD ? BIRD_K + sp * WM_SPACE / 6 : 0); // (half a space from NEW to the ring, two thirds on to CRITIC — "half on one side and 2/3 on others", 2026-12-13; before: (the bird's ring as wide as the bird stood tall and a whole space — "Put the bird in a .5px charcoal circle", 2026-12-13; before: (the bird's own width and a whole space, the disc gone — "Remove the medallion. Have bird to the right of Critic", 2026-12-13; before: (two thirds of a space from the medallion to the C — "Actually I want C gap to be 2/3", 2026-12-13; three quarters before — "only reduce the gap between the C and medallion by 25% not 50", 2026-12-13; (half a space either side of the medallion, between NEW and CRITIC — "Halve the gaps between the w and medallion and C and medallion", 2026-12-13; before that: (a whole space NEW to CRITIC and a whole one on to the bird — "Make the sapce between C and bird same as between words", 2026-12-09; half a one at first — after CRITIC since "Move the bird to the right of Critic", 2026-12-09; it stood between NEW and CRITIC, half a space either side))
-function bandBlockWords(sp = NAME_SP) {
+// (bird false: the name without its ringed bird, as the opening's and the band's read since — "Remove medallion from the
+// top band too", "Sorry I mean top", 2026-12-13; the foot's keeps it)
+const bandBlockLineW = (sp = NAME_SP, bird = true) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
+  + (NAME_BIRD && bird ? BIRD_K + sp * WM_SPACE / 6 : 0); // (half a space from NEW to the ring, two thirds on to CRITIC — "half on one side and 2/3 on others", 2026-12-13; before: (the bird's ring as wide as the bird stood tall and a whole space — "Put the bird in a .5px charcoal circle", 2026-12-13; before: (the bird's own width and a whole space, the disc gone — "Remove the medallion. Have bird to the right of Critic", 2026-12-13; before: (two thirds of a space from the medallion to the C — "Actually I want C gap to be 2/3", 2026-12-13; three quarters before — "only reduce the gap between the C and medallion by 25% not 50", 2026-12-13; (half a space either side of the medallion, between NEW and CRITIC — "Halve the gaps between the w and medallion and C and medallion", 2026-12-13; before that: (a whole space NEW to CRITIC and a whole one on to the bird — "Make the sapce between C and bird same as between words", 2026-12-09; half a one at first — after CRITIC since "Move the bird to the right of Critic", 2026-12-09; it stood between NEW and CRITIC, half a space either side))
+function bandBlockWords(sp = NAME_SP, bird = true) {
   const w = (x) => spacedWord(x, LETTER_K).svg;
   return `<span class="tnc-words" style="--tw-space: ${(sp * WM_SPACE).toFixed(4)}">`
     // (the medallion between NEW and CRITIC, a word space either side — "move medallion between the new and critic",
@@ -316,7 +318,7 @@ function bandBlockWords(sp = NAME_SP) {
     // Critic", 2026-12-13)
     // (and between NEW and CRITIC, a whole word space either side — "Move bird between new and critic with proper
     // spacing", 2026-12-13)
-    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}${NAME_BIRD ? NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--after"') : ''}</span></span>`
+    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}${NAME_BIRD && bird ? NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--after"') : ''}</span></span>`
     + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}</span></span></span>`;
 }
 // (the name with its bird after CRITIC, half a word space on, in place of between NEW and CRITIC — "Move critic to
@@ -409,7 +411,7 @@ function opBand(currentKey = '') {
     // BAND)
     // (the bird after CRITIC here too, the bird at the band's right gone — "Then move Critic over in the top band too", 2026-12-02;
     // the bird back between NEW and CRITIC since — "Move bird between NEW and Critic", 2026-12-02)
-    + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${bandBlockWords()}</a>`
+    + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${bandBlockWords(NAME_SP, false)}</a>`
     // (the name's bird at the band's top right once the band pins, the name at its left without it — "When band hits, move the
     // bird to the top right of the band, leaving just The New Critic in the top left", 2026-12-01; style.css THE BIRD AT THE
     // BAND'S RIGHT)
@@ -444,7 +446,9 @@ function siteFooter() {
     + `<a class="nc-foot__name nc-foot__name--under" href="#top" aria-label="${escapeHtml(SITE_NAME)}" style="--nf-lwb: ${bandBlockLineW().toFixed(4)}">${bandBlockWords()}</a>`
     + `</footer><script>(function(){var f=document.querySelector('.nc-foot');if(!f)return;[].slice.call(document.querySelectorAll('body > .nc-vr')).reverse().forEach(function(v){document.body.insertBefore(v,document.body.firstChild);});var seat=function(){`
     + `var w=document.querySelector('a.content-name .content-name__block > .tnc-words'),b=document.querySelector('main .op-band');`
-    + `if(w){var fs=parseFloat(getComputedStyle(w).fontSize);if(fs>0)f.style.setProperty('--nf-fs',fs+'px');}`
+    + `if(w){var fs=parseFloat(getComputedStyle(w).fontSize);if(fs>0)f.style.setProperty('--nf-fs',(fs*${(bandBlockLineW(NAME_SP, false) / bandBlockLineW()).toFixed(5)})+'px');}`
+    // (the foot's name keeps its bird, so its letters are the opening's times the two lines' widths, to fill the same
+    // line — the opening's bird gone, "Sorry I mean top", 2026-12-13)
     + `if(b){var q=getComputedStyle(b),r=b.getBoundingClientRect();if(r.height){f.style.setProperty('--nf-h',r.height+'px');var H=innerHeight-r.height-54,op=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--op-s'))||0,s0=H>0?Math.max(0,(H-op)/H):1;[].forEach.call(document.querySelectorAll('body > .nc-vr'),function(v){v.style.setProperty('--nv-t',(r.height+27)+'px');v.style.setProperty('--nv-s',s0.toFixed(5));});}var l=q.getPropertyValue('--opb-navl'),e=q.getPropertyValue('--opb-soc-r');if(l)f.style.setProperty('--nf-l',l);if(e)f.style.setProperty('--nf-r',e);}`
     + `};seat();addEventListener('resize',function(){setTimeout(seat,250);});addEventListener('load',function(){setTimeout(seat,500);setTimeout(seat,1700);});document.addEventListener('newcritic:fit',function(){setTimeout(seat,0);});addEventListener('newcritic:fitdone',seat);var mb=document.querySelector('main .op-band');if(mb&&window.MutationObserver)new MutationObserver(seat).observe(mb,{attributes:true,attributeFilter:['style']});})();</script>`;
 }
@@ -576,7 +580,7 @@ function contentNameBlock() {
   // (THE LAST MAGAZINE under CRITIC since, as wide as CRITIC, a fifth of a capital under it — "Move the last magazine
   // below Critic", 2026-10-14: --cn-tlmk its capital in the name's; style.css THE LAST MAGAZINE UNDER CRITIC)
   const tlmK = TLM_WORDS ? spacedWord('critic', LETTER_K).ar / tlmLineW() : 0;
-  const words = !TLM_WORDS ? bandBlockWords() : bandBlockWords().replace(/(<span class="tnc-words__grp)("><span class="tnc-words__row">)((?:(?!<span class="tnc-words__grp)[\s\S])*)$/,
+  const words = !TLM_WORDS ? bandBlockWords(NAME_SP, false) : bandBlockWords(NAME_SP, false).replace(/(<span class="tnc-words__grp)("><span class="tnc-words__row">)((?:(?!<span class="tnc-words__grp)[\s\S])*)$/,
     (m, a1, a2, rest) => `${a1} tnc-words__grp--critic${a2}${rest.replace(/<\/span><\/span>$/, `</span><span class="content-name__tlm" aria-label="${escapeHtml(SITE_TAGLINE)}">${tlmWords()}</span></span>`)}`);
   // (the bird back between NEW and CRITIC since — "Move bird between NEW and Critic", 2026-12-02; the lines below
   // unused, kept for the record)
@@ -588,7 +592,7 @@ function contentNameBlock() {
     .replace(/(tnc-words__grp--critic"><span class="tnc-words__row">[\s\S]*?<\/svg>)/, (m) => m + after);
   const lw = bandBlockLineW() + (NAME_BIRD ? 0.5 * NAME_SP * WM_SPACE : 0);
   return cn.replace('<a class="content-name content-name--stamp"', '<a class="content-name content-name--stamp content-name--block"')
-    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${bandBlockLineW().toFixed(4)}; --cn-lwb0: ${bandBlockLineW().toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words}</span></a>`);
+    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${bandBlockLineW(NAME_SP, false).toFixed(4)}; --cn-lwb0: ${bandBlockLineW(NAME_SP, false).toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words}</span></a>`);
 }
 function contentName() {
   const TNC_MARK = TNC_BOX;
