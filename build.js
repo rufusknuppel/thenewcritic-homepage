@@ -404,7 +404,7 @@ function opBand(currentKey = '') {
     // (the name's bird at the band's top right once the band pins, the name at its left without it — "When band hits, move the
     // bird to the top right of the band, leaving just The New Critic in the top left", 2026-12-01; style.css THE BIRD AT THE
     // BAND'S RIGHT)
-    + (NAME_BIRD ? `<span class="op-bird" aria-hidden="true">${NAME_BIRD.svg}</span>` : '')
+    + (NAME_BIRD ? `<a class="op-bird" href="#top" aria-hidden="true" tabindex="-1">${NAME_BIRD.svg}</a>` : '')
     // (the bird in it in miniature, as the opening name has it — "Keep bird in miniature in nav wordmark", 2026-10-16: a
     // box as wide as that name on its middle, the bird over its CRITIC; style.css THE BIRD BETWEEN NEW AND CRITIC)
     + ''
