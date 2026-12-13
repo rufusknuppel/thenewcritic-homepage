@@ -4823,6 +4823,9 @@ ${renderLatestRailScript()}
 <script>
 ${slimJs(fs.readFileSync(path.join(__dirname, 'src/tri-fit.js'), 'utf8'))}
 </script>
+<script>
+${slimJs(fs.readFileSync(path.join(__dirname, 'src/bird-globe.js'), 'utf8'))}
+</script>
 ${renderEditModeScript()}
 ${renderCoverCueScript()}
 ${renderCardRevealScript()}
