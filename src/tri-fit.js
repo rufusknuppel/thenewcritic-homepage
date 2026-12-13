@@ -135,6 +135,11 @@
     var nr = nv.getBoundingClientRect().right, sl = sc.getBoundingClientRect().left;
     var x = Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px';
     if (band.style.getPropertyValue('--tlm-x') !== x) band.style.setProperty('--tlm-x', x);
+    // (and where it rests in the pinned band: the middle of the room between the band's name and the nav at its 27 —
+    // "date should move to sit between nav and wordmark in resting band"; style.css nc-tlm-pin)
+    var bw = band.getBoundingClientRect().width, ni = parseFloat(band.style.getPropertyValue('--nav-in'));
+    var xp = ni ? Math.round((ni + bw - 27 - sc.getBoundingClientRect().width) / 2) + 'px' : x;
+    if (band.style.getPropertyValue('--tlm-xp') !== xp) band.style.setProperty('--tlm-xp', xp);
     var tw = tg.firstElementChild ? tg.firstElementChild.getBoundingClientRect().width : 0;
     var tight = sl - nr < tw + 54;
     if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);

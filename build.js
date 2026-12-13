@@ -305,7 +305,7 @@ const BIRD_K = 1.1025;
 // (the bird's room a circle as wide as the bird stood tall, BIRD_K of a capital, since "make the bird a teal bird in a
 // charcoal circle", 2026-12-12; it was the bird's own width, BIRD_K * NAME_BIRD.ar)
 const bandBlockLineW = (sp = NAME_SP) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
-  + (NAME_BIRD ? BIRD_K + sp * WM_SPACE : 0); // (a whole space NEW to CRITIC and a whole one on to the bird — "Make the sapce between C and bird same as between words", 2026-12-09; half a one at first — after CRITIC since "Move the bird to the right of Critic", 2026-12-09; it stood between NEW and CRITIC, half a space either side)
+  + (NAME_BIRD ? BIRD_K : 0); // (half a space either side of the medallion, between NEW and CRITIC — "Halve the gaps between the w and medallion and C and medallion", 2026-12-13; before that: (a whole space NEW to CRITIC and a whole one on to the bird — "Make the sapce between C and bird same as between words", 2026-12-09; half a one at first — after CRITIC since "Move the bird to the right of Critic", 2026-12-09; it stood between NEW and CRITIC, half a space either side))
 function bandBlockWords(sp = NAME_SP) {
   const w = (x) => spacedWord(x, LETTER_K).svg;
   return `<span class="tnc-words" style="--tw-space: ${(sp * WM_SPACE).toFixed(4)}">`
