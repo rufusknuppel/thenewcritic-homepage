@@ -138,7 +138,10 @@
     // (and where it rests in the pinned band: the middle of the room between the band's name and the nav at its 27 —
     // "date should move to sit between nav and wordmark in resting band"; style.css nc-tlm-pin)
     var bw = band.getBoundingClientRect().width, ni = parseFloat(band.style.getPropertyValue('--nav-in'));
-    var xp = ni ? Math.round((ni + bw - 27 - sc.getBoundingClientRect().width) / 2) + 'px' : x;
+    // (the tagline beside the name since, so the room starts 27 after the tagline — "Have the young amercian magazine
+    // slide over and sit to the right of the wordmark", 2026-12-13)
+    var tgl = band.querySelector('.rail-top__nav--tag'), tgw = tgl ? tgl.getBoundingClientRect().width : 0;
+    var xp = ni ? Math.round((ni + (tgw ? 27 + tgw : 0) + bw - 27 - sc.getBoundingClientRect().width) / 2) + 'px' : x;
     if (band.style.getPropertyValue('--tlm-xp') !== xp) band.style.setProperty('--tlm-xp', xp);
     // (the medallion at the nav's right (in the date's place at first) as big as the band's name's ring — "Replace the date with the medallion in
     // the top band", 2026-12-13)

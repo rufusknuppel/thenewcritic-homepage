@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=6aae4ce6">
+<link rel="stylesheet" href="style.css?v=16824a70">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13638,7 +13638,8 @@ window.ncOpenH = function () {
     var x = Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px';
     if (band.style.getPropertyValue('--tlm-x') !== x) band.style.setProperty('--tlm-x', x);
     var bw = band.getBoundingClientRect().width, ni = parseFloat(band.style.getPropertyValue('--nav-in'));
-    var xp = ni ? Math.round((ni + bw - 27 - sc.getBoundingClientRect().width) / 2) + 'px' : x;
+    var tgl = band.querySelector('.rail-top__nav--tag'), tgw = tgl ? tgl.getBoundingClientRect().width : 0;
+    var xp = ni ? Math.round((ni + (tgw ? 27 + tgw : 0) + bw - 27 - sc.getBoundingClientRect().width) / 2) + 'px' : x;
     if (band.style.getPropertyValue('--tlm-xp') !== xp) band.style.setProperty('--tlm-xp', xp);
     var rb = band.querySelector(':scope > a.op-tnc svg');
     var rh = rb ? rb.getBoundingClientRect().height * 1.1025 : 0;
