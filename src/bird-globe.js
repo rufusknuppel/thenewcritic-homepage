@@ -3,9 +3,8 @@
 // straight on, and turns so that the bird flies forward along the line its body draws, beak first. The bird
 // is painted on the globe's near face as it is drawn at rest; others, the same, follow it round in a ring. As the
 // globe turns each flies round it: out over the limb ahead, thinning as it goes, behind, and in from the limb behind.
-// Every point of the drawing is carried round its own circle of the globe and seen flat on (p' = r·sin of its angle),
-// so at the turn's start the bird is exactly the drawing. A point that has gone behind is held just past the limb,
-// under the disc's clip. Still for a reader who asks for less motion, and while the disc is off the window.
+// Each bird is the drawing itself, laid flat on the globe where it stands and seen from in front, so at the turn's
+// start the bird is exactly the drawing. Still for a reader who asks for less motion, and while the disc is off the window.
 (function () {
   var TURN = 18000;   // (ms for one turn of the globe)
   var STEP = 0.7;     // (the drawing sampled every 0.7 of its own units)
@@ -71,28 +70,39 @@
   // again as it leaves — "Have the birds start smaller and grow slightly as they rotate into position to limit
   // distortion", 2026-12-13: a smaller bird spans less of the globe, so less of it is bent round the limb at once)
   var SMALL = 0.75;
-  // (a point gone behind is held OVER past the limb, outside the disc's clip, not on it — "There's a hairline around the
-  // globe as the bird disappears", 2026-12-13: held on the limb itself, the folded part of a bird lay as a sliver just
-  // inside the edge, a line of charcoal showing between it and the paper)
-  var OVER = 6;
+  // (the birds nearer one another where one comes in as another goes — "I'd like less distance between the birds as the
+  // appear/disappear", 2026-12-13: each bird's place round the globe is drawn in toward the middle by CLOSE·sin of
+  // twice its angle, so the one leaving over the limb ahead and the one arriving behind stand some 15 degrees closer
+  // than their third of a turn; a bird on the middle keeps its place, and its neighbours are pushed further behind the
+  // limbs, out of sight)
+  var CLOSE = 0.175;
+  var BOW = 0.5;
   var norm = function (x) { x = (x + PI) % (2 * PI); if (x < 0) x += 2 * PI; return x - PI; };
   // (the wings beat a little — "Have the wings flap slightly", 2026-12-13: every FLAP ms each wing draws in toward the
   // body's line by BEAT of its reach and out again, as a wing seen from above does on its stroke; the body keeps its
   // place. The birds beat together.)
-  var FLAP = 1100, BEAT = 0.04; // (0.14 at first — "Make wing flap much subltler")
+  // (one wing only since, the upper, the other held still — "I'd like only one wing flap", 2026-12-13)
+  var FLAP = 1100, BEAT = 0.02; // (0.14 at first — "Make wing flap much subltler"; then 0.04 — "Make wing flap more subtle")
   var draw = function (g, th, now) {
     if (!g.pre) return;
     var R2 = g.R * g.R, w = now == null ? 1 : 1 - BEAT * (0.5 - 0.5 * Math.cos(now / FLAP * 2 * PI));
     for (var k = 0; k < g.out.length; k++) {
-      var mid = norm(th - k * g.sp), side = mid >= 0 ? 1 : -1, d = '', seen = false;
-      if (k < g.n && Math.abs(mid) < H + 1.3) {
-        var c = Math.abs(mid) < H ? Math.cos(mid) : 0, sc = SMALL + (1 - SMALL) * c * c;
+      var mid = norm(th - k * g.sp); mid -= CLOSE * Math.sin(2 * mid);
+      var d = '', seen = false;
+      // (THE BIRD KEPT ITS SHAPE — "Limit distortion of bird shape more", 2026-12-13: a bird is carried as a flat
+      // drawing laid on the globe where its middle stands, not bent round the globe point by point. It shortens along
+      // its flight as it nears a limb, as anything on a turning globe does, and nothing else of it changes; BOW of the
+      // globe's curve is kept, so its wing tips trail a little and stay inside the disc at the limb. It shows while
+      // its place is on the near face.)
+      var c = Math.cos(mid), sn = Math.sin(mid);
+      if (k < g.n && c > 0.02) {
+        var sc = SMALL + (1 - SMALL) * c * c;
+        seen = true;
         for (var s = 0; s < g.pre.length; s++) {
           var a = g.pre[s];
           for (var i = 0; i < a.length; i += 2) {
-            var al = (g.body + (a[i] - g.body) * w) * sc, rho = Math.sqrt(Math.max(R2 - al * al, 1e-6));
-            var ang = Math.asin(Math.max(-1, Math.min(1, a[i + 1] * sc / rho))) + mid, p;
-            if (ang > -H && ang < H) { p = rho * Math.sin(ang); seen = true; } else p = (rho + OVER) * side;
+            var al = (a[i] < g.body ? g.body + (a[i] - g.body) * w : a[i]) * sc, rho = Math.sqrt(Math.max(R2 - al * al, 1e-6));
+            var p = (g.R + (rho - g.R) * BOW) * sn + a[i + 1] * sc * c;
             d += (i ? 'L' : 'M') + (g.cx + al * g.ex - p * g.ey).toFixed(1) + ' ' + (g.cy + al * g.ey + p * g.ex).toFixed(1);
           }
           d += 'Z';

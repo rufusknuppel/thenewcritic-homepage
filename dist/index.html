@@ -13777,22 +13777,25 @@ window.ncOpenH = function () {
   };
   var PI = Math.PI, H = PI / 2;
   var SMALL = 0.75;
-  var OVER = 6;
+  var CLOSE = 0.175;
+  var BOW = 0.5;
   var norm = function (x) { x = (x + PI) % (2 * PI); if (x < 0) x += 2 * PI; return x - PI; };
-  var FLAP = 1100, BEAT = 0.04; // (0.14 at first — "Make wing flap much subltler")
+  var FLAP = 1100, BEAT = 0.02; // (0.14 at first — "Make wing flap much subltler"; then 0.04 — "Make wing flap more subtle")
   var draw = function (g, th, now) {
     if (!g.pre) return;
     var R2 = g.R * g.R, w = now == null ? 1 : 1 - BEAT * (0.5 - 0.5 * Math.cos(now / FLAP * 2 * PI));
     for (var k = 0; k < g.out.length; k++) {
-      var mid = norm(th - k * g.sp), side = mid >= 0 ? 1 : -1, d = '', seen = false;
-      if (k < g.n && Math.abs(mid) < H + 1.3) {
-        var c = Math.abs(mid) < H ? Math.cos(mid) : 0, sc = SMALL + (1 - SMALL) * c * c;
+      var mid = norm(th - k * g.sp); mid -= CLOSE * Math.sin(2 * mid);
+      var d = '', seen = false;
+      var c = Math.cos(mid), sn = Math.sin(mid);
+      if (k < g.n && c > 0.02) {
+        var sc = SMALL + (1 - SMALL) * c * c;
+        seen = true;
         for (var s = 0; s < g.pre.length; s++) {
           var a = g.pre[s];
           for (var i = 0; i < a.length; i += 2) {
-            var al = (g.body + (a[i] - g.body) * w) * sc, rho = Math.sqrt(Math.max(R2 - al * al, 1e-6));
-            var ang = Math.asin(Math.max(-1, Math.min(1, a[i + 1] * sc / rho))) + mid, p;
-            if (ang > -H && ang < H) { p = rho * Math.sin(ang); seen = true; } else p = (rho + OVER) * side;
+            var al = (a[i] < g.body ? g.body + (a[i] - g.body) * w : a[i]) * sc, rho = Math.sqrt(Math.max(R2 - al * al, 1e-6));
+            var p = (g.R + (rho - g.R) * BOW) * sn + a[i + 1] * sc * c;
             d += (i ? 'L' : 'M') + (g.cx + al * g.ex - p * g.ey).toFixed(1) + ' ' + (g.cy + al * g.ey + p * g.ex).toFixed(1);
           }
           d += 'Z';
