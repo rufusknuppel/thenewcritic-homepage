@@ -140,6 +140,10 @@
     var bw = band.getBoundingClientRect().width, ni = parseFloat(band.style.getPropertyValue('--nav-in'));
     var xp = ni ? Math.round((ni + bw - 27 - sc.getBoundingClientRect().width) / 2) + 'px' : x;
     if (band.style.getPropertyValue('--tlm-xp') !== xp) band.style.setProperty('--tlm-xp', xp);
+    // (the medallion in the date's place as big as the band's name's ring — "Replace the date with the medallion in
+    // the top band", 2026-12-13)
+    var rb = band.querySelector(':scope > a.op-tnc svg.tnc-bird--after');
+    if (rb && tg.classList.contains('rail-tlm--bird')) { var bs = (Math.round(rb.getBoundingClientRect().height * 2) / 2) + 'px'; if (rb.getBoundingClientRect().height && band.style.getPropertyValue('--tlm-bird') !== bs) band.style.setProperty('--tlm-bird', bs); }
     var tw = tg.firstElementChild ? tg.firstElementChild.getBoundingClientRect().width : 0;
     var tight = sl - nr < tw + 54;
     if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);
@@ -164,6 +168,7 @@
   span();
   // (the band's date the reader's own day, as the metas write it, 12.2.26 — "Add back the date in neue", 2026-12-02)
   var dg = document.querySelector('main.has-mega .op-band > a.rail-tlm--date > .rail-tlm__g');
+  if (dg && dg.querySelector('svg')) dg = null; // (the medallion in the date's place since, 2026-12-13)
   if (dg) dg.textContent = new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric' }).replace(/\//g, '.');
   // (the band's middle the date at the opening and, once the band's name has come in, the name of the section under
   // its foot — "Over each section, i'd like the date to change to The Latest Essays. Postscript. Contra. Or Editors'
