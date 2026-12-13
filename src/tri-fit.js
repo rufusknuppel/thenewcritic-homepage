@@ -202,7 +202,16 @@
       el.addEventListener('mouseleave', function () { n = Math.max(0, n - 1); set(); });
     });
   })();
-  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
+  // (every postscript's and contra's title at one size, the smallest any of them takes by its own rules, so none is
+  // bigger than another — "Keep all postscript and contra titles the same size"; style.css --pc-fs)
+  var same = function () {
+    var ts = [].filter.call(list.querySelectorAll('.tri--postscript a.tri-title, .tri--contra a.tri-title'), function (t) { return t.offsetWidth; });
+    if (list.style.getPropertyValue('--pc-fs')) list.style.removeProperty('--pc-fs');
+    var m = Infinity;
+    ts.forEach(function (t) { var f = parseFloat(getComputedStyle(t).fontSize); if (f < m) m = f; });
+    if (isFinite(m)) list.style.setProperty('--pc-fs', (Math.floor(m * 100) / 100) + 'px');
+  };
+  var run = function () { span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column

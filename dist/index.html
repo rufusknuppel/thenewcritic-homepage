@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=4d7af33e">
+<link rel="stylesheet" href="style.css?v=e28191f8">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13686,7 +13686,14 @@ window.ncOpenH = function () {
       el.addEventListener('mouseleave', function () { n = Math.max(0, n - 1); set(); });
     });
   })();
-  var run = function () { span(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
+  var same = function () {
+    var ts = [].filter.call(list.querySelectorAll('.tri--postscript a.tri-title, .tri--contra a.tri-title'), function (t) { return t.offsetWidth; });
+    if (list.style.getPropertyValue('--pc-fs')) list.style.removeProperty('--pc-fs');
+    var m = Infinity;
+    ts.forEach(function (t) { var f = parseFloat(getComputedStyle(t).fontSize); if (f < m) m = f; });
+    if (isFinite(m)) list.style.setProperty('--pc-fs', (Math.floor(m * 100) / 100) + 'px');
+  };
+  var run = function () { span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   list.addEventListener('click', function (e) {
