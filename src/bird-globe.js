@@ -1,15 +1,13 @@
 // THE NAME'S DISC A GLOBE — "Have the circle rotate like a globe along the axis that the birds body paints. Have a
 // second bird on the backside of the globe", 2026-12-13: the charcoal disc after CRITIC stands still, a globe seen
 // straight on, and turns so that the bird flies forward along the line its body draws, beak first. The bird
-// is painted on the globe's near face as it is drawn at rest; a second, the same, follows a third of a turn behind. As the
+// is painted on the globe's near face as it is drawn at rest; a second, the same, follows close behind. As the
 // globe turns each flies round it: out over the limb ahead, thinning as it goes, behind, and in from the limb behind.
 // Every point of the drawing is carried round its own circle of the globe and seen flat on (p' = r·sin of its angle),
 // so at the turn's start the bird is exactly the drawing. A point that has gone behind is held on the limb, where it
 // has no width. Still for a reader who asks for less motion, and while the disc is off the window.
 (function () {
   var TURN = 18000;   // (ms for one turn of the globe)
-  var GAP = 2.1;      // (the second bird 120 degrees of the globe behind the first, its beak just off the first's tail —
-                      // "Have the second bird follow right behind the first", 2026-12-13; it was on the far face, half a turn off)
   var STEP = 0.7;     // (the drawing sampled every 0.7 of its own units)
   var globes = [];
   var make = function (svg) {
@@ -46,15 +44,23 @@
     var sx = r.left + r.width / 2, sy = r.top + r.height / 2, det = m.a * m.d - m.b * m.c;
     g.cx = (m.d * (sx - m.e) - m.c * (sy - m.f)) / det; g.cy = (m.a * (sy - m.f) - m.b * (sx - m.e)) / det;
     g.R = r.width / 2 / Math.sqrt(Math.abs(det));
+    var fMax = -9, fMin = 9, tailGap = 0;
     g.pre = g.subs.map(function (pts) {
       var a = [];
       for (var i = 0; i < pts.length; i += 2) {
         var vx = pts[i] - g.cx, vy = pts[i + 1] - g.cy, al = vx * g.ex + vy * g.ey, p = -vx * g.ey + vy * g.ex;
         var rho = Math.sqrt(Math.max(g.R * g.R - al * al, 1e-6));
-        a.push(al, rho, Math.asin(Math.max(-1, Math.min(1, p / rho))));
+        var f = Math.asin(Math.max(-1, Math.min(1, p / rho)));
+        if (f > fMax) fMax = f;
+        if (f < fMin) { fMin = f; tailGap = rho + p; }
+        a.push(al, rho, f);
       }
       return a;
     });
+    // (the second bird's beak as far behind the first's tail as that tail's tip stands from the disc's edge at rest,
+    // the same length laid on the globe's middle — "Have equivalent spacing as tail to side in resting", 2026-12-13;
+    // a third of a turn at first, the beak on the tail)
+    g.gap = fMax - fMin + Math.asin(Math.max(0, Math.min(1, tailGap / g.R)));
     return true;
   };
   var PI = Math.PI, H = PI / 2;
@@ -62,11 +68,11 @@
   var draw = function (g, th) {
     if (!g.pre) return;
     for (var k = 0; k < 2; k++) {
-      var mid = norm(th - k * GAP), side = mid >= 0 ? 1 : -1, d = '', seen = false;
+      var mid = norm(th - k * g.gap), side = mid >= 0 ? 1 : -1, d = '', seen = false;
       for (var s = 0; s < g.pre.length; s++) {
         var a = g.pre[s];
         for (var i = 0; i < a.length; i += 3) {
-          var ang = norm(a[i + 2] + th - k * GAP), p;
+          var ang = norm(a[i + 2] + th - k * g.gap), p;
           if (ang > -H && ang < H) { p = a[i + 1] * Math.sin(ang); seen = true; } else p = a[i + 1] * side;
           d += (i ? 'L' : 'M') + (g.cx + a[i] * g.ex - p * g.ey).toFixed(1) + ' ' + (g.cy + a[i] * g.ey + p * g.ex).toFixed(1);
         }

@@ -13727,7 +13727,6 @@ window.ncOpenH = function () {
 <script>
 (function () {
   var TURN = 18000;   // (ms for one turn of the globe)
-  var GAP = 2.1;      // (the second bird 120 degrees of the globe behind the first, its beak just off the first's tail —
   var STEP = 0.7;     // (the drawing sampled every 0.7 of its own units)
   var globes = [];
   var make = function (svg) {
@@ -13758,15 +13757,20 @@ window.ncOpenH = function () {
     var sx = r.left + r.width / 2, sy = r.top + r.height / 2, det = m.a * m.d - m.b * m.c;
     g.cx = (m.d * (sx - m.e) - m.c * (sy - m.f)) / det; g.cy = (m.a * (sy - m.f) - m.b * (sx - m.e)) / det;
     g.R = r.width / 2 / Math.sqrt(Math.abs(det));
+    var fMax = -9, fMin = 9, tailGap = 0;
     g.pre = g.subs.map(function (pts) {
       var a = [];
       for (var i = 0; i < pts.length; i += 2) {
         var vx = pts[i] - g.cx, vy = pts[i + 1] - g.cy, al = vx * g.ex + vy * g.ey, p = -vx * g.ey + vy * g.ex;
         var rho = Math.sqrt(Math.max(g.R * g.R - al * al, 1e-6));
-        a.push(al, rho, Math.asin(Math.max(-1, Math.min(1, p / rho))));
+        var f = Math.asin(Math.max(-1, Math.min(1, p / rho)));
+        if (f > fMax) fMax = f;
+        if (f < fMin) { fMin = f; tailGap = rho + p; }
+        a.push(al, rho, f);
       }
       return a;
     });
+    g.gap = fMax - fMin + Math.asin(Math.max(0, Math.min(1, tailGap / g.R)));
     return true;
   };
   var PI = Math.PI, H = PI / 2;
@@ -13774,11 +13778,11 @@ window.ncOpenH = function () {
   var draw = function (g, th) {
     if (!g.pre) return;
     for (var k = 0; k < 2; k++) {
-      var mid = norm(th - k * GAP), side = mid >= 0 ? 1 : -1, d = '', seen = false;
+      var mid = norm(th - k * g.gap), side = mid >= 0 ? 1 : -1, d = '', seen = false;
       for (var s = 0; s < g.pre.length; s++) {
         var a = g.pre[s];
         for (var i = 0; i < a.length; i += 3) {
-          var ang = norm(a[i + 2] + th - k * GAP), p;
+          var ang = norm(a[i + 2] + th - k * g.gap), p;
           if (ang > -H && ang < H) { p = a[i + 1] * Math.sin(ang); seen = true; } else p = a[i + 1] * side;
           d += (i ? 'L' : 'M') + (g.cx + a[i] * g.ex - p * g.ey).toFixed(1) + ' ' + (g.cy + a[i] * g.ey + p * g.ex).toFixed(1);
         }
