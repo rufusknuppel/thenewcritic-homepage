@@ -305,15 +305,17 @@ const BIRD_K = 1.1025;
 // (the bird's room a circle as wide as the bird stood tall, BIRD_K of a capital, since "make the bird a teal bird in a
 // charcoal circle", 2026-12-12; it was the bird's own width, BIRD_K * NAME_BIRD.ar)
 const bandBlockLineW = (sp = NAME_SP) => ['the', 'new', 'critic'].reduce((t, x) => t + spacedWord(x, LETTER_K).ar, 0) + 2 * sp * WM_SPACE
-  + (NAME_BIRD ? BIRD_K + sp * WM_SPACE / 6 : 0); // (two thirds of a space from the medallion to the C — "Actually I want C gap to be 2/3", 2026-12-13; three quarters before — "only reduce the gap between the C and medallion by 25% not 50", 2026-12-13; (half a space either side of the medallion, between NEW and CRITIC — "Halve the gaps between the w and medallion and C and medallion", 2026-12-13; before that: (a whole space NEW to CRITIC and a whole one on to the bird — "Make the sapce between C and bird same as between words", 2026-12-09; half a one at first — after CRITIC since "Move the bird to the right of Critic", 2026-12-09; it stood between NEW and CRITIC, half a space either side))
+  + (NAME_BIRD ? BIRD_K * NAME_BIRD.ar + sp * WM_SPACE : 0); // (the bird's own width and a whole space, the disc gone — "Remove the medallion. Have bird to the right of Critic", 2026-12-13; before: (two thirds of a space from the medallion to the C — "Actually I want C gap to be 2/3", 2026-12-13; three quarters before — "only reduce the gap between the C and medallion by 25% not 50", 2026-12-13; (half a space either side of the medallion, between NEW and CRITIC — "Halve the gaps between the w and medallion and C and medallion", 2026-12-13; before that: (a whole space NEW to CRITIC and a whole one on to the bird — "Make the sapce between C and bird same as between words", 2026-12-09; half a one at first — after CRITIC since "Move the bird to the right of Critic", 2026-12-09; it stood between NEW and CRITIC, half a space either side))
 function bandBlockWords(sp = NAME_SP) {
   const w = (x) => spacedWord(x, LETTER_K).svg;
   return `<span class="tnc-words" style="--tw-space: ${(sp * WM_SPACE).toFixed(4)}">`
     // (the medallion between NEW and CRITIC, a word space either side — "move medallion between the new and critic",
     // 2026-12-13; it stood after CRITIC. It keeps the class it took there, tnc-bird--after, which the medallion's
     // rules in style.css are written on.)
-    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}${NAME_BIRD ? NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--after"') : ''}</span></span>`
-    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}</span></span></span>`;
+    // (the bird alone after CRITIC again, a word space on, no disc — "Remove the medallion. Have bird to the right of
+    // Critic", 2026-12-13)
+    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}</span></span>`
+    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}${NAME_BIRD ? NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--after"') : ''}</span></span></span>`;
 }
 // (the name with its bird after CRITIC, half a word space on, in place of between NEW and CRITIC — "Move critic to
 // the other side of bird in the top band", "Then move Critic over in the top band too", 2026-12-02)
