@@ -309,8 +309,11 @@ const bandBlockLineW = (sp = NAME_SP) => ['the', 'new', 'critic'].reduce((t, x) 
 function bandBlockWords(sp = NAME_SP) {
   const w = (x) => spacedWord(x, LETTER_K).svg;
   return `<span class="tnc-words" style="--tw-space: ${(sp * WM_SPACE).toFixed(4)}">`
-    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}</span></span>`
-    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}${NAME_BIRD ? NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--after"') : ''}</span></span></span>`;
+    // (the medallion between NEW and CRITIC, a word space either side — "move medallion between the new and critic",
+    // 2026-12-13; it stood after CRITIC. It keeps the class it took there, tnc-bird--after, which the medallion's
+    // rules in style.css are written on.)
+    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('the')}${w('new')}${NAME_BIRD ? NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--after"') : ''}</span></span>`
+    + `<span class="tnc-words__grp"><span class="tnc-words__row">${w('critic')}</span></span></span>`;
 }
 // (the name with its bird after CRITIC, half a word space on, in place of between NEW and CRITIC — "Move critic to
 // the other side of bird in the top band", "Then move Critic over in the top band too", 2026-12-02)
