@@ -13634,7 +13634,7 @@ window.ncOpenH = function () {
     var band = document.querySelector('main.has-mega .op-band');
     var tg = band && band.querySelector(':scope > a.rail-tlm'), nv = band && band.querySelector('.rail-top__nav'), sc = band && band.querySelector(':scope > nav.op-secs');
     if (!tg || !nv || !sc || innerWidth < 1024) return;
-    var nr = nv.getBoundingClientRect().right, sl = sc.getBoundingClientRect().left;
+    var nr = nv.getBoundingClientRect().right - (parseFloat(getComputedStyle(nv).translate) || 0), sl = sc.getBoundingClientRect().left;
     var x = Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px';
     if (band.style.getPropertyValue('--tlm-x') !== x) band.style.setProperty('--tlm-x', x);
     var bw = band.getBoundingClientRect().width, ni = parseFloat(band.style.getPropertyValue('--nav-in'));

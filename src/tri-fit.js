@@ -132,7 +132,9 @@
     var band = document.querySelector('main.has-mega .op-band');
     var tg = band && band.querySelector(':scope > a.rail-tlm'), nv = band && band.querySelector('.rail-top__nav'), sc = band && band.querySelector(':scope > nav.op-secs');
     if (!tg || !nv || !sc || innerWidth < 1024) return;
-    var nr = nv.getBoundingClientRect().right, sl = sc.getBoundingClientRect().left;
+    // (the tagline's right where it rests at the opening, its slide taken off, so the date's start holds still and the
+    // two move and land together — "date and tagline should move and land together", 2026-12-13)
+    var nr = nv.getBoundingClientRect().right - (parseFloat(getComputedStyle(nv).translate) || 0), sl = sc.getBoundingClientRect().left;
     var x = Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px';
     if (band.style.getPropertyValue('--tlm-x') !== x) band.style.setProperty('--tlm-x', x);
     // (and where it rests in the pinned band: the middle of the room between the band's name and the nav at its 27 —
