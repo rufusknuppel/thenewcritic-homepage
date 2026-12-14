@@ -62,6 +62,8 @@ module.exports = {
   // "Remove outline from most recent post, like the george mcnally",
   // 2026-11-04: the drawing stands from rows 34 to 564 of the scan's 608)
   'the-puri-teens': {
+    // (THE over PURI-TEENS, the hyphenated word kept whole on its own line — "I want the puriteens to be The/Puri-Teens", 2026-12-13)
+    title: 'The\nPuri-Teens',
     boxZoom: 1.16,
     boxPos: '50% 44%',
   },
