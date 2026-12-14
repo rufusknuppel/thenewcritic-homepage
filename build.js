@@ -388,6 +388,8 @@ function opBand(currentKey = '') {
   // (and back in it since, before Store, the banner gone — "Remove subscribe banner, add back next to Store", 2026-10-28)
   // (and Store out of it since — "Remove the store from nav", 2026-12-01; the nav's box kept as wide as it stood with it,
   // style.css THE NAV WITHOUT STORE)
+  // (the band's copy, op-secs, sets Subscribe letter by letter, teal and ink blue by turns — "I want the letters of
+  // subscribe to alternate between teal and ink blue", 2026-12-14; style.css .op-secs__l)
   const nav = [`<a class="rail-top__a" href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`]
     .concat(ar ? [`<a class="rail-top__a" href="${escapeHtml(ar.href)}"${cur('archive')}>Archive</a>`] : [])
     // (the tagline in About's place for a moment — "Replace about with the tagline" — and About back since, "add back about, keep tagline in italics", 2026-12-02)
@@ -410,7 +412,7 @@ function opBand(currentKey = '') {
     // editors' picks called Classics)
     // (the date back for a minute, between the nav and the five — "Bring back date, centered between the nav and the
     // sections" — and gone again, "Remove date", 2026-12-01)
-    + `<nav class="op-secs" aria-label="${currentKey ? 'Sections' : 'Site'}">${currentKey ? [['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']].map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k === 'essays' ? 'latest' : k}">${w}</a>`).join('<span class="op-secs__sep">, </span>') : nav.replace(/rail-top__a/g, 'op-secs__a').replace(/rail-top__sep/g, 'op-secs__sep')}${NAME_BIRD ? `<a class="op-secs__med" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--tlm"')}</a>` : ''}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
+    + `<nav class="op-secs" aria-label="${currentKey ? 'Sections' : 'Site'}">${currentKey ? [['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']].map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k === 'essays' ? 'latest' : k}">${w}</a>`).join('<span class="op-secs__sep">, </span>') : nav.replace(/rail-top__a/g, 'op-secs__a').replace(/rail-top__sep/g, 'op-secs__sep').replace('rel="noopener">Subscribe</a>', `rel="noopener" aria-label="Subscribe">${[...'Subscribe'].map((ch, j) => `<span class="op-secs__l op-secs__l--${j % 2 ? 'b' : 't'}" aria-hidden="true">${ch}</span>`).join('')}</a>`)}${NAME_BIRD ? `<a class="op-secs__med" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--tlm"')}</a>` : ''}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
     // (the date back, the medallion that stood in its place moved to the nav's right — "Move medallion to right of nav.
     // add back date", 2026-12-13; it replaced the date first — "Replace the date with the medallion in the top band")
     // (the date back, the medallion in the name since, after NEW, as the foot's name has it — "Bring date back, move
