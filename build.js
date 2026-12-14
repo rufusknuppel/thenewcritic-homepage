@@ -303,6 +303,9 @@ const NAME_BIRD = (() => {
 // copy of the name refits its room)
 const NAME_SP = 1.2;
 // (the bird 5% taller than the capitals, then another 5% (1.05²), centred on them, its width counted at the same — "Make bird 5% bigger", "Another 5%", 2026-12-02)
+// The party's registration link, the bottom banner's "Register for our party" and the flyer over the front page alike
+// ("Should direct you to the same link as registering for the party", 2026-12-14); the event's own Luma page still to come
+const PARTY_URL = 'https://lu.ma';
 const BIRD_K = 0.928; // (0.9 of the letters as they print, their ink 1.03 of the em — "Increase to 90%"; 85% before, "Actually make it 85%"; three quarters at first — "Make the medallion in the top and footer wordmark 75% the size of the
 // letters. Don't do this in top band", 2026-12-14; the band's medallion keeps its 1.1025, src/tri-fit.js; style.css)
 // (the bird's room a circle as wide as the bird stood tall, BIRD_K of a capital, since "make the bird a teal bird in a
@@ -4852,7 +4855,7 @@ ${siteFooter()}
 <!-- THE PARTY BANNER, AT THE PAGE'S END since "Move top banner to the bottom of site" (2026-12-02 — "Add a 54px teal banner to the top of the site that says in Neue: Register for our
      party on January 9th in New York!"): style.css THE PARTY BANNER -->
 <!-- (the newsletter, the party and the subscription three links again, the medallion at the band's right end — "Move medallion to the bottom right. Split up sign up and subscribe again", 2026-12-13, and gone from it, back in the top band — "Remove bottom one"; merged and the medallion beside the party's line for a while before) -->
-<p class="party-banner"><a class="party-banner__a party-banner__a--free" href="https://www.thenewcritic.com/subscribe"><span class="pb-hi">Sign up</span> for The New Critic <span class="pb-hi">newsletter</span></a><a class="party-banner__a party-banner__a--party" href="https://lu.ma" target="_blank" rel="noopener">Register for our <span class="pb-hi">party</span> in <span class="pb-hi">New York</span> on <span class="pb-hi">January 9</span>!</a><a class="party-banner__a party-banner__a--paid" href="https://www.thenewcritic.com/subscribe"><span class="pb-hi pb-hi--sub">Subscribe</span> for $30 / year — <span class="pb-hi">40% off</span> until January 1</a></p>
+<p class="party-banner"><a class="party-banner__a party-banner__a--free" href="https://www.thenewcritic.com/subscribe"><span class="pb-hi">Sign up</span> for The New Critic <span class="pb-hi">newsletter</span></a><a class="party-banner__a party-banner__a--party" href="${PARTY_URL}" target="_blank" rel="noopener">Register for our <span class="pb-hi">party</span> in <span class="pb-hi">New York</span> on <span class="pb-hi">January 9</span>!</a><a class="party-banner__a party-banner__a--paid" href="https://www.thenewcritic.com/subscribe"><span class="pb-hi pb-hi--sub">Subscribe</span> for $30 / year — <span class="pb-hi">40% off</span> until January 1</a></p>
 <!-- (the two subscription links to the Substack's subscribe page; the 40% offer's own link still to come) -->
 <!-- (the event's own Luma page still to come — the site's for now) -->
 ${cornerBird()}
@@ -4877,6 +4880,32 @@ ${slimJs(fs.readFileSync(path.join(__dirname, 'src/tri-fit.js'), 'utf8'))}
 ${renderEditModeScript()}
 ${renderCoverCueScript()}
 ${renderCardRevealScript()}
+<!-- THE PARTY FLYER OVER THE FRONT PAGE ("When the site opens, display the flyer I designed in the middle of the site over
+     everything with a charcoal border of 13.5px featuring an x in the top right corner like the carets. Should direct you
+     to the same link as registering for the party", 2026-12-14): the flyer (assets/party-flyer.jpg, from the flyer's own
+     worktree, flyers/2026-01-09-new-york) centred over everything, a link to the party; the X, the Escape key or a click
+     beside it shuts it, and once shut it stays shut for the visit (sessionStorage). style.css THE PARTY FLYER -->
+<div class="nc-flyer" id="nc-flyer" role="dialog" aria-modal="true" aria-label="The New Critic party — January 9, Chinatown, New York" hidden>
+<div class="nc-flyer__box"><a class="nc-flyer__a" href="${PARTY_URL}" target="_blank" rel="noopener"><img class="nc-flyer__img" src="party-flyer.jpg" width="1080" height="1627" alt="The New Critic — January 9th, Chinatown, 8pm to midnight, featuring Sasha Crush and an open bar. Register for the party." decoding="async"></a><button class="nc-flyer__x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 4.25l7.5 7.5M11.75 4.25l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
+</div>
+<script>
+(function () {
+  var f = document.getElementById('nc-flyer'); if (!f) return;
+  var K = 'nc-flyer-shut';
+  try { if (sessionStorage.getItem(K)) { f.remove(); return; } } catch (e) {}
+  var shut = function () {
+    f.hidden = true; f.remove();
+    try { sessionStorage.setItem(K, '1'); } catch (e) {}
+    document.removeEventListener('keydown', key);
+  };
+  var key = function (e) { if (e.key === 'Escape') shut(); };
+  f.hidden = false;
+  f.querySelector('.nc-flyer__x').addEventListener('click', shut);
+  f.addEventListener('click', function (e) { if (e.target === f) shut(); });
+  document.addEventListener('keydown', key);
+  try { f.querySelector('.nc-flyer__x').focus({ preventScroll: true }); } catch (e) {}
+})();
+</script>
 </body>
 </html>`;
 }
@@ -7055,6 +7084,7 @@ async function main() {
   // the charcoal svg of the bird and The New Critic", 2026-11-07: assets/favicon.svg, the column's bird squared, and its
   // 64px rendering; the old white bird on black, FAVICON_B64, kept for nothing)
   fs.copyFileSync(path.join(__dirname, 'assets', 'favicon.png'), path.join(OUT_DIR, 'favicon.png'));
+  fs.copyFileSync(path.join(__dirname, 'assets', 'party-flyer.jpg'), path.join(OUT_DIR, 'party-flyer.jpg')); // (the party flyer over the front page)
   fs.copyFileSync(path.join(__dirname, 'assets', 'favicon.svg'), path.join(OUT_DIR, 'favicon.svg'));
   // (The band's bird mask and its assets/bird.png copy are retired, 2026-09-17.)
   // ONE LINE SAYS WHETHER THE BUILD IS WHOLE (2026-09-17): the pages
