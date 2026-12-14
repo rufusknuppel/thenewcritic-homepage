@@ -4884,9 +4884,10 @@ ${renderCardRevealScript()}
      everything with a charcoal border of 13.5px featuring an x in the top right corner like the carets. Should direct you
      to the same link as registering for the party", 2026-12-14): the flyer (assets/party-flyer.jpg, from the flyer's own
      worktree, flyers/2026-01-09-new-york) centred over everything, a link to the party; the X, the Escape key or a click
-     beside it shuts it, and once shut it stays shut for the visit (sessionStorage). style.css THE PARTY FLYER (The place CHINATOWN, NY since, the flyer re-rendered from a copy of its page — "Add CHINATOWN, NY", 2026-12-14.) (No X since, the Escape key or a click beside the flyer shutting it; the frame ink blue — "Remove the x. make the border ink blue not charcoal", 2026-12-14.) (The flyer's wordmark across its whole top since, 952 of 1080, 64 in either side, re-rendered — "Have the wordmark across the whole top of the image", 2026-12-14.) -->
+     beside it shuts it, and once shut it stays shut for the visit (sessionStorage). style.css THE PARTY FLYER (The place CHINATOWN, NY since, the flyer re-rendered from a copy of its page — "Add CHINATOWN, NY", 2026-12-14.) (No X since, the Escape key or a click beside the flyer shutting it; the frame ink blue — "Remove the x. make the border ink blue not charcoal", 2026-12-14.) (The flyer's wordmark across its whole top since, 952 of 1080, 64 in either side, re-rendered — "Have the wordmark across the whole top of the image", 2026-12-14.) (The duotone a filtered copy of the flyer faded in over it since, no blend — "Sometimes the duotone doesn't show, only the monochrome", 2026-12-14: Chrome sometimes dropped the screen blend over the flyer's own layer, leaving only the grey.) -->
+<svg class="nc-flyer__defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="nc-flyer-duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.1334 0.4488 0.0453 0 0.3725 0.0809 0.2721 0.0275 0 0.6196 0.0792 0.2664 0.0269 0 0.6275 0 0 0 1 0"/></filter></svg>
 <div class="nc-flyer" id="nc-flyer" role="dialog" aria-modal="true" aria-label="The New Critic party — January 9, Chinatown, New York" hidden>
-<div class="nc-flyer__box"><a class="nc-flyer__a" href="${PARTY_URL}" target="_blank" rel="noopener"><img class="nc-flyer__img" src="party-flyer.jpg" width="1080" height="1627" alt="The New Critic — January 9th, Chinatown, NY, 8pm to midnight, featuring Sasha Crush and an open bar. Register for the party." decoding="async"><span class="nc-flyer__cta" aria-hidden="true">Register now!</span></a></div>
+<div class="nc-flyer__box"><a class="nc-flyer__a" href="${PARTY_URL}" target="_blank" rel="noopener"><img class="nc-flyer__img" src="party-flyer.jpg" width="1080" height="1627" alt="The New Critic — January 9th, Chinatown, NY, 8pm to midnight, featuring Sasha Crush and an open bar. Register for the party." decoding="async"><img class="nc-flyer__duo" src="party-flyer.jpg" width="1080" height="1627" alt="" aria-hidden="true" decoding="async"><span class="nc-flyer__cta" aria-hidden="true">Register now!</span></a></div>
 </div>
 <script>
 (function () {
@@ -4916,8 +4917,10 @@ ${renderCardRevealScript()}
   var later = function () { hold(); t = setTimeout(unpeek, 400); };
   f.addEventListener('click', function (e) { if (e.target === f) shut(); });
   var box = f.querySelector('.nc-flyer__box');
+  // (the hand off the flyer, once it has been on it, takes it away: a peek at once, the opening flyer shut as by Escape —
+  // "Have flyer disappear after hover when mouse leaves the flyer", 2026-12-14; the 0.4s left only for the way up from the line)
   box.addEventListener('mouseenter', hold);
-  box.addEventListener('mouseleave', later);
+  box.addEventListener('mouseleave', function () { hold(); if (f.classList.contains('is-peek')) unpeek(); else shut(); });
   [].forEach.call(document.querySelectorAll('.party-banner__a--party'), function (a) {
     a.addEventListener('mouseenter', peek);
     a.addEventListener('mouseleave', later);
