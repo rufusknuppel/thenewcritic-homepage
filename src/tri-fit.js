@@ -175,6 +175,7 @@
   span();
   // (the band's date the reader's own day, as the metas write it, 12.2.26 — "Add back the date in neue", 2026-12-02)
   var dg = document.querySelector('main.has-mega .op-band > a.rail-tlm--date > .rail-tlm__g');
+  if (dg && dg.querySelector('svg')) dg = null; // (the medallion in the date's place, 2026-12-13)
   if (dg) dg.textContent = new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric' }).replace(/\//g, '.');
   // (the band's middle the date at the opening and, once the band's name has come in, the name of the section under
   // its foot — "Over each section, i'd like the date to change to The Latest Essays. Postscript. Contra. Or Editors'
