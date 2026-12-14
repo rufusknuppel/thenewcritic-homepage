@@ -226,7 +226,9 @@ const LETTER_K = 1.2 * 1.2 * 1.2; // (a fifth more again since — "Increase gap
 // (CRITIC's C and R and its last I and C a quarter closer, 26 to 19.5 and 30 to 22.5, as THE's H and E, NEW's N and E and
 // CRITIC's R and I are in the drawing — "Reduce the space between the H and E, the N and E, the C and R, the R and I, and
 // the I and C in the wordmark by 25%", 2026-11-04)
-const WM_KERN = { the: { 1: 15 }, critic: { 1: 19.5, 3: 15, 4: 15, 5: 22.5 }, new: { 2: 15 } };
+// (CRITIC's last I and C as close as its first C and R, 19.5 — the two pairs alike, a stem by a round letter, and the
+// last C had stood 2.7px further off at 1440 — "Look for imperfections in the wordmark and fix them", 2026-12-13)
+const WM_KERN = { the: { 1: 15 }, critic: { 1: 19.5, 3: 15, 4: 15, 5: 19.5 }, new: { 2: 15 } };
 // (CRITIC's two Cs 3% bigger than the other letters, about their own middles, so they stand over the capitals' line and
 // under the baseline as a round letter must to look as tall — "Make Cs 3% bigger than other letters", 2026-10-15)
 const WM_GROW = { critic: { 0: 1.03, 5: 1.03 } };
