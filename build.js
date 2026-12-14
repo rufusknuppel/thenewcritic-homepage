@@ -4892,18 +4892,25 @@ ${renderCardRevealScript()}
 (function () {
   var f = document.getElementById('nc-flyer'); if (!f) return;
   var K = 'nc-flyer-shut';
-  try { if (sessionStorage.getItem(K)) { f.remove(); return; } } catch (e) {}
+  var key = function (e) { if (e.key === 'Escape') shut(); };
+  var open = function () {
+    if (!f.hidden) return;
+    f.hidden = false;
+    document.addEventListener('keydown', key);
+  };
   var shut = function () {
-    f.hidden = true; f.remove();
+    if (f.hidden) return;
+    f.hidden = true;
     try { sessionStorage.setItem(K, '1'); } catch (e) {}
     document.removeEventListener('keydown', key);
   };
-  var key = function (e) { if (e.key === 'Escape') shut(); };
-  f.hidden = false;
   f.querySelector('.nc-flyer__x').addEventListener('click', shut);
   f.addEventListener('click', function (e) { if (e.target === f) shut(); });
-  document.addEventListener('keydown', key);
-  try { f.querySelector('.nc-flyer__x').focus({ preventScroll: true }); } catch (e) {}
+  // (back over the page whenever the hand comes onto the banner's party line, shut or not — "Want the flyer to reappear
+  // when Register is hovered too", 2026-12-14; shut again as ever)
+  [].forEach.call(document.querySelectorAll('.party-banner__a--party'), function (a) { a.addEventListener('mouseenter', open); });
+  var was = false; try { was = !!sessionStorage.getItem(K); } catch (e) {}
+  if (!was) { open(); try { f.querySelector('.nc-flyer__x').focus({ preventScroll: true }); } catch (e) {} }
 })();
 </script>
 </body>
