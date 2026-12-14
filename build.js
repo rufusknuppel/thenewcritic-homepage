@@ -4893,21 +4893,26 @@ ${renderCardRevealScript()}
   var f = document.getElementById('nc-flyer'); if (!f) return;
   var K = 'nc-flyer-shut';
   var key = function (e) { if (e.key === 'Escape') shut(); };
+  // (on open the flyer stays till shut, Escape or a click beside it; from the banner's Register line it only shows while
+  // the hand is on the line, a see-through peek the line keeps its own hover under — "Register should hover normally and
+  // flyer should show only while register is hovered", "Except on open", 2026-12-14)
   var open = function () {
-    if (!f.hidden) return;
-    f.hidden = false;
+    f.classList.remove('is-peek'); f.hidden = false;
     document.addEventListener('keydown', key);
   };
   var shut = function () {
-    if (f.hidden) return;
+    if (f.hidden || f.classList.contains('is-peek')) return;
     f.hidden = true;
     try { sessionStorage.setItem(K, '1'); } catch (e) {}
     document.removeEventListener('keydown', key);
   };
+  var peek = function () { if (!f.hidden) return; f.classList.add('is-peek'); f.hidden = false; };
+  var unpeek = function () { if (!f.classList.contains('is-peek')) return; f.hidden = true; f.classList.remove('is-peek'); };
   f.addEventListener('click', function (e) { if (e.target === f) shut(); });
-  // (back over the page whenever the hand comes onto the banner's party line, shut or not — "Want the flyer to reappear
-  // when Register is hovered too", 2026-12-14; shut again as ever)
-  [].forEach.call(document.querySelectorAll('.party-banner__a--party'), function (a) { a.addEventListener('mouseenter', open); });
+  [].forEach.call(document.querySelectorAll('.party-banner__a--party'), function (a) {
+    a.addEventListener('mouseenter', peek);
+    a.addEventListener('mouseleave', unpeek);
+  });
   // (a refresh brings it back too, shut or not — "Flyer should reapper on hard refresh", 2026-12-14: a page can't tell a
   // hard refresh from a soft one, so any reload; coming back to the front page from another page in the visit keeps it shut)
   var reload = false;
