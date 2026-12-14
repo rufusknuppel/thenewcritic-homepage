@@ -405,16 +405,16 @@ function opBand(currentKey = '') {
     + `<nav class="op-secs" aria-label="${currentKey ? 'Sections' : 'Site'}">${currentKey ? [['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']].map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k === 'essays' ? 'latest' : k}">${w}</a>`).join('<span class="op-secs__sep">, </span>') : nav.replace(/rail-top__a/g, 'op-secs__a').replace(/rail-top__sep/g, 'op-secs__sep')}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
     // (the date back, the medallion that stood in its place moved to the nav's right — "Move medallion to right of nav.
     // add back date", 2026-12-13; it replaced the date first — "Replace the date with the medallion in the top band")
-    // (the medallion in the date's place once more — "Replace date with medallion", 2026-12-13; the date stood there
-    // between, "Bring back the date"; style.css THE MEDALLION IN THE DATE'S PLACE AGAIN)
-    + (NAME_BIRD ? `<a class="rail-tlm rail-tlm--date rail-tlm--bird" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1"><span class="rail-tlm__g">${NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--tlm"')}</span></a>` : `<a class="rail-tlm rail-tlm--date" href="#top" tabindex="-1"><span class="rail-tlm__g">${new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric', timeZone: 'America/New_York' }).replace(/\//g, '.')}</span></a>`)
+    // (the date back, the medallion in the name since, after NEW, as the foot's name has it — "Bring date back, move
+    // medallion into wordmark like the footer", 2026-12-13; the medallion stood in the date's place three times before)
+    + `<a class="rail-tlm rail-tlm--date" href="#top" tabindex="-1"><span class="rail-tlm__g">${new Date().toLocaleDateString('en-US', { year: '2-digit', month: 'numeric', day: 'numeric', timeZone: 'America/New_York' }).replace(/\//g, '.')}</span></a>`
     // (THE NEW CRITIC in THE LAST MAGAZINE's place since, as tall, coming in as it goes over the last fifth of the
     // opening name's climb out of the window — "Over the last 20% of the new critic disappearing, have the last magazine
     // fade out in the nav band and be replaced by THE NEW CRITIC, same height", 2026-10-15; style.css THE NAME INTO THE
     // BAND)
     // (the bird after CRITIC here too, the bird at the band's right gone — "Then move Critic over in the top band too", 2026-12-02;
     // the bird back between NEW and CRITIC since — "Move bird between NEW and Critic", 2026-12-02)
-    + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${bandBlockWords(NAME_SP, false)}</a>`
+    + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${bandBlockWords()}</a>`
     // (the name's bird at the band's top right once the band pins, the name at its left without it — "When band hits, move the
     // bird to the top right of the band, leaving just The New Critic in the top left", 2026-12-01; style.css THE BIRD AT THE
     // BAND'S RIGHT)
@@ -449,9 +449,9 @@ function siteFooter() {
     + `<a class="nc-foot__name nc-foot__name--under" href="#top" aria-label="${escapeHtml(SITE_NAME)}" style="--nf-lwb: ${bandBlockLineW().toFixed(4)}">${bandBlockWords()}</a>`
     + `</footer><script>(function(){var f=document.querySelector('.nc-foot');if(!f)return;[].slice.call(document.querySelectorAll('body > .nc-vr')).reverse().forEach(function(v){document.body.insertBefore(v,document.body.firstChild);});var seat=function(){`
     + `var w=document.querySelector('a.content-name .content-name__block > .tnc-words'),b=document.querySelector('main .op-band');`
-    + `if(w){var fs=parseFloat(getComputedStyle(w).fontSize);if(fs>0)f.style.setProperty('--nf-fs',(fs*${(bandBlockLineW(NAME_SP, false) / bandBlockLineW()).toFixed(5)})+'px');}`
-    // (the foot's name keeps its bird, so its letters are the opening's times the two lines' widths, to fill the same
-    // line — the opening's bird gone, "Sorry I mean top", 2026-12-13)
+    + `if(w){var fs=parseFloat(getComputedStyle(w).fontSize);if(fs>0)f.style.setProperty('--nf-fs',fs+'px');}`
+    // (the foot's name at the opening's size again, the opening's name with its bird again too — "Bring date back, move
+    // medallion into wordmark like the footer", 2026-12-13; scaled by the two lines' widths while the opening's had none)
     + `if(b){var q=getComputedStyle(b),r=b.getBoundingClientRect();if(r.height){f.style.setProperty('--nf-h',r.height+'px');var H=innerHeight-r.height-54,op=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--op-s'))||0,s0=H>0?Math.max(0,(H-op)/H):1;[].forEach.call(document.querySelectorAll('body > .nc-vr'),function(v){v.style.setProperty('--nv-t',(r.height+27)+'px');v.style.setProperty('--nv-s',s0.toFixed(5));});}var l=q.getPropertyValue('--opb-navl'),e=q.getPropertyValue('--opb-soc-r');if(l)f.style.setProperty('--nf-l',l);if(e)f.style.setProperty('--nf-r',e);}`
     + `};seat();addEventListener('resize',function(){setTimeout(seat,250);});addEventListener('load',function(){setTimeout(seat,500);setTimeout(seat,1700);});document.addEventListener('newcritic:fit',function(){setTimeout(seat,0);});addEventListener('newcritic:fitdone',seat);var mb=document.querySelector('main .op-band');if(mb&&window.MutationObserver)new MutationObserver(seat).observe(mb,{attributes:true,attributeFilter:['style']});})();</script>`;
 }
@@ -583,7 +583,7 @@ function contentNameBlock() {
   // (THE LAST MAGAZINE under CRITIC since, as wide as CRITIC, a fifth of a capital under it — "Move the last magazine
   // below Critic", 2026-10-14: --cn-tlmk its capital in the name's; style.css THE LAST MAGAZINE UNDER CRITIC)
   const tlmK = TLM_WORDS ? spacedWord('critic', LETTER_K).ar / tlmLineW() : 0;
-  const words = !TLM_WORDS ? bandBlockWords(NAME_SP, false) : bandBlockWords(NAME_SP, false).replace(/(<span class="tnc-words__grp)("><span class="tnc-words__row">)((?:(?!<span class="tnc-words__grp)[\s\S])*)$/,
+  const words = !TLM_WORDS ? bandBlockWords() : bandBlockWords().replace(/(<span class="tnc-words__grp)("><span class="tnc-words__row">)((?:(?!<span class="tnc-words__grp)[\s\S])*)$/,
     (m, a1, a2, rest) => `${a1} tnc-words__grp--critic${a2}${rest.replace(/<\/span><\/span>$/, `</span><span class="content-name__tlm" aria-label="${escapeHtml(SITE_TAGLINE)}">${tlmWords()}</span></span>`)}`);
   // (the bird back between NEW and CRITIC since — "Move bird between NEW and Critic", 2026-12-02; the lines below
   // unused, kept for the record)
@@ -595,7 +595,7 @@ function contentNameBlock() {
     .replace(/(tnc-words__grp--critic"><span class="tnc-words__row">[\s\S]*?<\/svg>)/, (m) => m + after);
   const lw = bandBlockLineW() + (NAME_BIRD ? 0.5 * NAME_SP * WM_SPACE : 0);
   return cn.replace('<a class="content-name content-name--stamp"', '<a class="content-name content-name--stamp content-name--block"')
-    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${bandBlockLineW(NAME_SP, false).toFixed(4)}; --cn-lwb0: ${bandBlockLineW(NAME_SP, false).toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words}</span></a>`);
+    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${bandBlockLineW().toFixed(4)}; --cn-lwb0: ${bandBlockLineW().toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words}</span></a>`);
 }
 function contentName() {
   const TNC_MARK = TNC_BOX;
