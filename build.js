@@ -303,7 +303,8 @@ const NAME_BIRD = (() => {
 // copy of the name refits its room)
 const NAME_SP = 1.2;
 // (the bird 5% taller than the capitals, then another 5% (1.05²), centred on them, its width counted at the same — "Make bird 5% bigger", "Another 5%", 2026-12-02)
-const BIRD_K = 1.1025;
+const BIRD_K = 0.876; // (0.85 of the letters as they print, their ink 1.03 of the em — "Actually make it 85%"; three quarters at first — "Make the medallion in the top and footer wordmark 75% the size of the
+// letters. Don't do this in top band", 2026-12-14; the band's medallion keeps its 1.1025, src/tri-fit.js; style.css)
 // (the bird's room a circle as wide as the bird stood tall, BIRD_K of a capital, since "make the bird a teal bird in a
 // charcoal circle", 2026-12-12; it was the bird's own width, BIRD_K * NAME_BIRD.ar)
 // (bird false: the name without its ringed bird, as the opening's and the band's read since — "Remove medallion from the
@@ -4521,7 +4522,8 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // between the author and the date since — "Move kicker between author and date"; first since, the author and the
     // date on one line under it, a dot between — "Move the author beside the date under the kicker", 2026-12-14: the
     // kicker takes .tri-by so it gets the author line's gap above, style.css .tri-by--kick; the section back under the
-    // kicker, as it is written — "Add beneath the sentence case section, like Essays, Postscript, etc", .tri-by--sec)
+    // kicker, as it is written — "Add beneath the sentence case section, like Essays, Postscript, etc", .tri-by--sec;
+    // under the author and date since — "Essays should go underneath author date line", 2026-12-14)
     const sec = SECTION_BY_LINK.get(p.link) || '';
     const by = authorDisplay(p, false);
     const on = arcIndexDate(p);
@@ -4542,7 +4544,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // 489-wide file stretched over 732)
     const k = kindOf(p);
     return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${/\/p\/freak-show(?:[/?#]|$)/.test(p.link || '') ? ' tri--half' : ''}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-lw:${triLongestWord(p.title || '')};--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
-    <div class="tri-head"><a class="tri-title" href="${href}">${triTitleHtml(p.title || '')}</a>${p.kicker ? `<p class="tri-by tri-by--kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${sec ? `<p class="tri-by tri-by--sec"><a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a></p>` : ''}${by || on ? `<p class="tri-by">${by ? `<a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a>` : ''}${by && on ? '<span class="tri-by__dot" aria-hidden="true"> · </span>' : ''}${on ? `<span class="tri-by__when">${escapeHtml(on)}</span>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
+    <div class="tri-head"><a class="tri-title" href="${href}">${triTitleHtml(p.title || '')}</a>${p.kicker ? `<p class="tri-by tri-by--kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${by || on ? `<p class="tri-by">${by ? `<a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a>` : ''}${by && on ? '<span class="tri-by__dot" aria-hidden="true"> · </span>' : ''}${on ? `<span class="tri-by__when">${escapeHtml(on)}</span>` : ''}</p>` : ''}${sec ? `<p class="tri-by tri-by--sec"><a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t, j) => `<p>${j ? emHtml(t) : triLeadCaps(t)}</p>`).join('')}</div>
     <div class="tri-mover"><a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 66vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}${kindOf(p) === 'postscript' && p.head ? ` data-face="${(+p.head[0]).toFixed(3)} ${(+p.head[1]).toFixed(3)}"` : ''}>` : ''}</a><button class="tri-arrow" type="button" aria-expanded="false" aria-controls="tri-body-${i}" aria-label="Read the opening"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.25 3.5 5.75 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
