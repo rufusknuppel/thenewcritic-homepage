@@ -303,7 +303,7 @@ const NAME_BIRD = (() => {
 // copy of the name refits its room)
 const NAME_SP = 1.2;
 // (the bird 5% taller than the capitals, then another 5% (1.05²), centred on them, its width counted at the same — "Make bird 5% bigger", "Another 5%", 2026-12-02)
-const BIRD_K = 0.876; // (0.85 of the letters as they print, their ink 1.03 of the em — "Actually make it 85%"; three quarters at first — "Make the medallion in the top and footer wordmark 75% the size of the
+const BIRD_K = 0.928; // (0.9 of the letters as they print, their ink 1.03 of the em — "Increase to 90%"; 85% before, "Actually make it 85%"; three quarters at first — "Make the medallion in the top and footer wordmark 75% the size of the
 // letters. Don't do this in top band", 2026-12-14; the band's medallion keeps its 1.1025, src/tri-fit.js; style.css)
 // (the bird's room a circle as wide as the bird stood tall, BIRD_K of a capital, since "make the bird a teal bird in a
 // charcoal circle", 2026-12-12; it was the bird's own width, BIRD_K * NAME_BIRD.ar)
