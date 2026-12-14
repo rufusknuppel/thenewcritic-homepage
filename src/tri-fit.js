@@ -98,6 +98,12 @@
         var q = p.getBoundingClientRect();
         if (q.width && getComputedStyle(p.closest('svg')).display !== 'none') { l = Math.min(l, q.left); r = Math.max(r, q.right); }
       });
+      // (the ringed bird's ink its ring, the svg's own box — the medallion at CRITIC's end, "Move medallion to the end of
+      // CRITIC", 2026-12-13)
+      [].forEach.call(el.querySelectorAll('svg.tnc-bird--end'), function (sv) {
+        var q = sv.getBoundingClientRect();
+        if (q.width && getComputedStyle(sv).display !== 'none') { l = Math.min(l, q.left); r = Math.max(r, q.right); }
+      });
       return r > l ? { l: l, r: r } : null;
     };
     var bl = band.getBoundingClientRect().left, n = ink(nm), b = ink(bd);
