@@ -4884,9 +4884,9 @@ ${renderCardRevealScript()}
      everything with a charcoal border of 13.5px featuring an x in the top right corner like the carets. Should direct you
      to the same link as registering for the party", 2026-12-14): the flyer (assets/party-flyer.jpg, from the flyer's own
      worktree, flyers/2026-01-09-new-york) centred over everything, a link to the party; the X, the Escape key or a click
-     beside it shuts it, and once shut it stays shut for the visit (sessionStorage). style.css THE PARTY FLYER -->
+     beside it shuts it, and once shut it stays shut for the visit (sessionStorage). style.css THE PARTY FLYER (The place CHINATOWN, NY since, the flyer re-rendered from a copy of its page — "Add CHINATOWN, NY", 2026-12-14.) -->
 <div class="nc-flyer" id="nc-flyer" role="dialog" aria-modal="true" aria-label="The New Critic party — January 9, Chinatown, New York" hidden>
-<div class="nc-flyer__box"><a class="nc-flyer__a" href="${PARTY_URL}" target="_blank" rel="noopener"><img class="nc-flyer__img" src="party-flyer.jpg" width="1080" height="1627" alt="The New Critic — January 9th, Chinatown, 8pm to midnight, featuring Sasha Crush and an open bar. Register for the party." decoding="async"><span class="nc-flyer__cta" aria-hidden="true">Register now!</span></a><button class="nc-flyer__x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 4.25l7.5 7.5M11.75 4.25l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
+<div class="nc-flyer__box"><a class="nc-flyer__a" href="${PARTY_URL}" target="_blank" rel="noopener"><img class="nc-flyer__img" src="party-flyer.jpg" width="1080" height="1627" alt="The New Critic — January 9th, Chinatown, NY, 8pm to midnight, featuring Sasha Crush and an open bar. Register for the party." decoding="async"><span class="nc-flyer__cta" aria-hidden="true">Register now!</span></a><button class="nc-flyer__x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 4.25l7.5 7.5M11.75 4.25l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
 </div>
 <script>
 (function () {
