@@ -405,7 +405,7 @@ function opBand(currentKey = '') {
     // editors' picks called Classics)
     // (the date back for a minute, between the nav and the five — "Bring back date, centered between the nav and the
     // sections" — and gone again, "Remove date", 2026-12-01)
-    + `<nav class="op-secs" aria-label="${currentKey ? 'Sections' : 'Site'}">${currentKey ? [['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']].map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k === 'essays' ? 'latest' : k}">${w}</a>`).join('<span class="op-secs__sep">, </span>') : nav.replace(/rail-top__a/g, 'op-secs__a').replace(/rail-top__sep/g, 'op-secs__sep')}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
+    + `<nav class="op-secs" aria-label="${currentKey ? 'Sections' : 'Site'}">${currentKey ? [['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']].map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k === 'essays' ? 'latest' : k}">${w}</a>`).join('<span class="op-secs__sep">, </span>') : nav.replace(/rail-top__a/g, 'op-secs__a').replace(/rail-top__sep/g, 'op-secs__sep')}${NAME_BIRD ? `<a class="op-secs__med" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--tlm"')}</a>` : ''}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
     // (the date back, the medallion that stood in its place moved to the nav's right — "Move medallion to right of nav.
     // add back date", 2026-12-13; it replaced the date first — "Replace the date with the medallion in the top band")
     // (the date back, the medallion in the name since, after NEW, as the foot's name has it — "Bring date back, move
@@ -417,7 +417,8 @@ function opBand(currentKey = '') {
     // BAND)
     // (the bird after CRITIC here too, the bird at the band's right gone — "Then move Critic over in the top band too", 2026-12-02;
     // the bird back between NEW and CRITIC since — "Move bird between NEW and Critic", 2026-12-02)
-    + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${bandBlockWords()}</a>`
+    // (the band's name without its medallion, which stands at the nav's right — "have medallion sit right of nav in band", 2026-12-13)
+    + `<a class="op-tnc" href="#top" aria-hidden="true" tabindex="-1">${bandBlockWords(NAME_SP, false)}</a>`
     // (the name's bird at the band's top right once the band pins, the name at its left without it — "When band hits, move the
     // bird to the top right of the band, leaving just The New Critic in the top left", 2026-12-01; style.css THE BIRD AT THE
     // BAND'S RIGHT)
