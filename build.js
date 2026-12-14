@@ -4496,7 +4496,8 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   const triArt = (p, i, firstKey, odd = i % 2 === 0, swap = false, cream = false) => {
     const d = /_(\d+)x(\d+)\.[a-z]+$/i.exec(decodeURIComponent(p.image || ''));
     const ar = d && +d[1] > 0 && +d[2] > 0 ? Math.min(1.6, Math.max(0.6, +d[1] / +d[2])) : 1;
-    // (the meta the date alone, the section gone from after it — "Remove section from post meta", 2026-12-13)
+    // (the meta the date alone, the section gone from after it — "Remove section from post meta", 2026-12-13; the kicker
+    // a meta line of its own under it, as the date is set — "Add kicker as a meta under the date", tri-when--kick)
     const sec = SECTION_BY_LINK.get(p.link) || '';
     const by = authorDisplay(p, false);
     const on = arcIndexDate(p);
@@ -4517,7 +4518,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // 489-wide file stretched over 732)
     const k = kindOf(p);
     return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${/\/p\/freak-show(?:[/?#]|$)/.test(p.link || '') ? ' tri--half' : ''}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-lw:${triLongestWord(p.title || '')};--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
-    <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
+    <div class="tri-head"><a class="tri-title" href="${href}">${escapeHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${p.kicker ? `<p class="tri-when tri-when--kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
     <div class="tri-mover"><a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 66vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}${kindOf(p) === 'postscript' && p.head ? ` data-face="${(+p.head[0]).toFixed(3)} ${(+p.head[1]).toFixed(3)}"` : ''}>` : ''}</a><button class="tri-arrow" type="button" aria-expanded="false" aria-controls="tri-body-${i}" aria-label="Read the opening"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.25 3.5 5.75 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
