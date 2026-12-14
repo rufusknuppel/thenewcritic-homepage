@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=3cd37bdb">
+<link rel="stylesheet" href="style.css?v=fffeaa5a">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13728,7 +13728,14 @@ window.ncOpenH = function () {
     });
     two.forEach(function (p) { p.classList.add('tri-by--two'); });
   };
-  var run = function () { meta(); span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
+  var medSmall = function () {
+    if (innerWidth >= 1024) return;
+    var band = document.querySelector('main.has-mega .op-band');
+    var rb = band && band.querySelector(':scope > a.op-tnc svg');
+    var rh = rb ? rb.getBoundingClientRect().height * 1.1025 : 0;
+    if (rh) { var bs = (Math.round(rh * 2) / 2) + 'px'; if (band.style.getPropertyValue('--tlm-bird') !== bs) band.style.setProperty('--tlm-bird', bs); }
+  };
+  var run = function () { meta(); span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); medSmall(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   list.addEventListener('click', function (e) {

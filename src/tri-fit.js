@@ -258,7 +258,17 @@
     });
     two.forEach(function (p) { p.classList.add('tri-by--two'); });
   };
-  var run = function () { meta(); span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
+  // (under 1024 the band's medallion at its right, as big against the band's name as it is above 1024, 1.1025 of the
+  // name's capital — "On tablet and phone, have the medallion displayed on the right with the nav items centered between
+  // the wordmark and the medallion", 2026-12-14; mid() sets it from 1024 up)
+  var medSmall = function () {
+    if (innerWidth >= 1024) return;
+    var band = document.querySelector('main.has-mega .op-band');
+    var rb = band && band.querySelector(':scope > a.op-tnc svg');
+    var rh = rb ? rb.getBoundingClientRect().height * 1.1025 : 0;
+    if (rh) { var bs = (Math.round(rh * 2) / 2) + 'px'; if (band.style.getPropertyValue('--tlm-bird') !== bs) band.style.setProperty('--tlm-bird', bs); }
+  };
+  var run = function () { meta(); span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); medSmall(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column
