@@ -245,7 +245,20 @@
       f = Math.max(m, f * 0.96);
     }
   };
-  var run = function () { span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
+  // (the author and the date on one line, a dot between — "Move the author beside the date under the kicker",
+  // 2026-12-14; a line too long for its column, as at 1024, breaks at the dot instead: .tri-by--two hides the dot and
+  // sets the date on a line of its own, style.css. All the class writes first, then one read, then the writes.)
+  var meta = function () {
+    var ps = [].slice.call(list.querySelectorAll('.tri-head > p.tri-by'));
+    ps = ps.filter(function (p) { return p.querySelector('.tri-by__dot'); });
+    ps.forEach(function (p) { p.classList.remove('tri-by--two'); });
+    var two = ps.filter(function (p) {
+      var h = p.getBoundingClientRect().height, lh = parseFloat(getComputedStyle(p).lineHeight) || 20;
+      return h > lh * 1.5;
+    });
+    two.forEach(function (p) { p.classList.add('tri-by--two'); });
+  };
+  var run = function () { meta(); span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column
