@@ -4906,12 +4906,21 @@ ${renderCardRevealScript()}
     try { sessionStorage.setItem(K, '1'); } catch (e) {}
     document.removeEventListener('keydown', key);
   };
-  var peek = function () { if (!f.hidden) return; f.classList.add('is-peek'); f.hidden = false; };
+  // (the hand may go from the line to the flyer and light it, the flyer itself taking the pointer in a peek: leaving either
+  // gives it 0.4s to reach the other before the flyer goes — "Except on hover, mouse should be able to travel between
+  // register and flyer to illuminate it", 2026-12-14)
+  var t = 0;
+  var hold = function () { clearTimeout(t); };
+  var peek = function () { hold(); if (!f.hidden) return; f.classList.add('is-peek'); f.hidden = false; };
   var unpeek = function () { if (!f.classList.contains('is-peek')) return; f.hidden = true; f.classList.remove('is-peek'); };
+  var later = function () { hold(); t = setTimeout(unpeek, 400); };
   f.addEventListener('click', function (e) { if (e.target === f) shut(); });
+  var box = f.querySelector('.nc-flyer__box');
+  box.addEventListener('mouseenter', hold);
+  box.addEventListener('mouseleave', later);
   [].forEach.call(document.querySelectorAll('.party-banner__a--party'), function (a) {
     a.addEventListener('mouseenter', peek);
-    a.addEventListener('mouseleave', unpeek);
+    a.addEventListener('mouseleave', later);
   });
   // (a refresh brings it back too, shut or not — "Flyer should reapper on hard refresh", 2026-12-14: a page can't tell a
   // hard refresh from a soft one, so any reload; coming back to the front page from another page in the visit keeps it shut)
