@@ -4912,15 +4912,19 @@ ${renderCardRevealScript()}
   // register and flyer to illuminate it", 2026-12-14)
   var t = 0;
   var hold = function () { clearTimeout(t); };
-  var peek = function () { hold(); if (!f.hidden) return; f.classList.add('is-peek'); f.hidden = false; };
-  var unpeek = function () { if (!f.classList.contains('is-peek')) return; f.hidden = true; f.classList.remove('is-peek'); };
-  var later = function () { hold(); t = setTimeout(unpeek, 400); };
+  var peekKey = function (e) { if (e.key === 'Escape') unpeek(); };
+  var peek = function () { hold(); if (!f.hidden) return; f.classList.add('is-peek'); f.hidden = false; document.addEventListener('keydown', peekKey); };
+  var unpeek = function () { if (!f.classList.contains('is-peek')) return; f.hidden = true; f.classList.remove('is-peek'); document.removeEventListener('keydown', peekKey); };
+  // (from the line the flyer stays up till the hand leaves the flyer itself; a hand that never gets to it lets it go after
+  // 1.5s — "when register in the bottom band is hovered and flyer appears, keep the flyer up until mouse leaves flyer",
+  // 2026-12-14; the opening flyer as it was, shut only by Escape or a click beside it — "keep flyer as it is on initial open")
+  var later = function () { hold(); t = setTimeout(unpeek, 1500); };
   f.addEventListener('click', function (e) { if (e.target === f) shut(); });
   var box = f.querySelector('.nc-flyer__box');
   // (the hand off the flyer, once it has been on it, takes it away: a peek at once, the opening flyer shut as by Escape —
   // "Have flyer disappear after hover when mouse leaves the flyer", 2026-12-14; the 0.4s left only for the way up from the line)
   box.addEventListener('mouseenter', hold);
-  box.addEventListener('mouseleave', function () { hold(); if (f.classList.contains('is-peek')) unpeek(); else shut(); });
+  box.addEventListener('mouseleave', function () { if (f.classList.contains('is-peek')) { hold(); unpeek(); } });
   [].forEach.call(document.querySelectorAll('.party-banner__a--party'), function (a) {
     a.addEventListener('mouseenter', peek);
     a.addEventListener('mouseleave', later);
