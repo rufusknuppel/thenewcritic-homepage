@@ -14580,6 +14580,11 @@ window.ncOpenH = function () {
   // (back over the page whenever the hand comes onto the banner's party line, shut or not — "Want the flyer to reappear
   // when Register is hovered too", 2026-12-14; shut again as ever)
   [].forEach.call(document.querySelectorAll('.party-banner__a--party'), function (a) { a.addEventListener('mouseenter', open); });
+  // (a refresh brings it back too, shut or not — "Flyer should reapper on hard refresh", 2026-12-14: a page can't tell a
+  // hard refresh from a soft one, so any reload; coming back to the front page from another page in the visit keeps it shut)
+  var reload = false;
+  try { var nav = performance.getEntriesByType('navigation')[0]; reload = !!nav && nav.type === 'reload'; } catch (e) {}
+  if (reload) { try { sessionStorage.removeItem(K); } catch (e) {} }
   var was = false; try { was = !!sessionStorage.getItem(K); } catch (e) {}
   if (!was) { open(); try { f.querySelector('.nc-flyer__x').focus({ preventScroll: true }); } catch (e) {} }
 })();
