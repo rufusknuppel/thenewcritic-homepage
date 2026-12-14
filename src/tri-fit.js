@@ -215,7 +215,9 @@
     var band = document.querySelector('main.has-mega .op-band');
     if (!band) return;
     var n = 0, set = function () { band.classList.toggle('is-name-hot', n > 0); };
-    [].forEach.call(band.querySelectorAll(':scope > a.op-tnc, :scope > a.op-bird'), function (el) {
+    // (the medallion in the band's nav since the bird left the name — "Want wordmark and medallion to hover together in
+    // band too", 2026-12-14)
+    [].forEach.call(band.querySelectorAll(':scope > a.op-tnc, :scope > a.op-bird, :scope > nav.op-secs > a.op-secs__med'), function (el) {
       el.addEventListener('mouseenter', function () { n++; set(); });
       el.addEventListener('mouseleave', function () { n = Math.max(0, n - 1); set(); });
     });
