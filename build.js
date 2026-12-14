@@ -392,7 +392,8 @@ function opBand(currentKey = '') {
     // the five's, which slides out to the bird; the date, in the metas' Neue, on the middle in the tagline's old slot,
     // the reader's own day set on load, tri-fit.js)
     // (the front page only; the Archive and About keep the nav in the left slot, currentKey set there)
-    + (currentKey ? `<div class="rail-top"><div class="rail-top__nav">${nav}</div></div>` : `<div class="rail-top"><div class="rail-top__nav rail-top__nav--tag"><span class="rail-top__tag"><a class="rail-top__a" href="${escapeHtml((ab && ab.href) || 'about.html')}">The Young American’s Magazine</a></span><span class="rail-top__phone">${nav}</span></div></div>`)
+    // (the band's tagline The Young American Magazine, as the foot has it — "Switch to \"The Young American Magazine\"", 2026-12-13)
+    + (currentKey ? `<div class="rail-top"><div class="rail-top__nav">${nav}</div></div>` : `<div class="rail-top"><div class="rail-top__nav rail-top__nav--tag"><span class="rail-top__tag"><a class="rail-top__a" href="${escapeHtml((ab && ab.href) || 'about.html')}">The Young American Magazine</a></span><span class="rail-top__phone">${nav}</span></div></div>`)
     // (today's date at the band's left — "add a Tuesday, November 2, 2026 date Garamond to the left side of the top band",
     // 2026-11-03: the build's day here, the reader's own set on load, latest-rail.js; style.css THE DATE IN THE BAND)
     // (the date gone since, the sections in its place, in the metas' Neue, each to its first post on the front page —
