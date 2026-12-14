@@ -221,7 +221,21 @@
     if (list.style.getPropertyValue('--pc-fs')) list.style.removeProperty('--pc-fs');
     var m = Infinity;
     ts.forEach(function (t) { var f = parseFloat(getComputedStyle(t).fontSize); if (f < m) m = f; });
-    if (isFinite(m)) list.style.setProperty('--pc-fs', (Math.floor(m * 100) / 100) + 'px');
+    if (!isFinite(m)) return;
+    // (a fifth larger than the smallest, and back down a step at a time till every
+    // line stands inside its title's box — "Postscritpt and contra titles should be larger", 2026-12-13)
+    var fits = function () {
+      return ts.every(function (t) {
+        var b = t.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(t);
+        return [].every.call(rg.getClientRects(), function (r) { return r.left >= b.left - 0.5 && r.right <= b.right + 0.5; });
+      });
+    };
+    var f = m * 1.2;
+    for (;;) {
+      list.style.setProperty('--pc-fs', (Math.floor(f * 100) / 100) + 'px');
+      if (f <= m || fits()) break;
+      f = Math.max(m, f * 0.96);
+    }
   };
   var run = function () { span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); };
   var midT = false;
