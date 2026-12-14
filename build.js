@@ -1819,6 +1819,19 @@ function curlyApos(name) {
   return String(name).replace(/'/g, '\u2019');
 }
 
+// The first three words of a card's body preview in capitals, a magazine's lead-in — "For body previews capitalize the
+// first three words", 2026-12-13. Upper-cased in the text itself (italic markers pass through toUpperCase untouched)
+// and wrapped in span.tri-lead; an italic left open across the span's end is closed inside it and reopened after.
+function triLeadCaps(text) {
+  const m = /^(\s*(?:\S+\s+){0,2}\S+)([\s\S]*)$/.exec(text || '');
+  if (!m) return emHtml(text);
+  let lead = m[1].toUpperCase();
+  let rest = m[2];
+  const open = (lead.match(/\u0001/g) || []).length - (lead.match(/\u0002/g) || []).length;
+  if (open > 0) { lead += EM_CLOSE; rest = EM_OPEN + rest; }
+  return `<span class="tri-lead">${emHtml(lead)}</span>${emHtml(rest)}`;
+}
+
 function emHtml(text) {
   let html = escapeHtml(text).replace(/\u0001/g, '<em>').replace(/\u0002/g, '</em>');
   // A truncation (truncateWords) can cut a paragraph off mid-italic,
@@ -4528,7 +4541,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${/\/p\/freak-show(?:[/?#]|$)/.test(p.link || '') ? ' tri--half' : ''}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-lw:${triLongestWord(p.title || '')};--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head"><a class="tri-title" href="${href}">${triTitleHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${p.kicker ? `<p class="tri-when tri-when--kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${on ? `<p class="tri-when"><span>${escapeHtml(on)}</span></p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
-    <div class="tri-body" id="tri-body-${i}">${keep.map((t) => `<p>${emHtml(t)}</p>`).join('')}</div>
+    <div class="tri-body" id="tri-body-${i}">${keep.map((t, j) => `<p>${j ? emHtml(t) : triLeadCaps(t)}</p>`).join('')}</div>
     <div class="tri-mover"><a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 66vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}${kindOf(p) === 'postscript' && p.head ? ` data-face="${(+p.head[0]).toFixed(3)} ${(+p.head[1]).toFixed(3)}"` : ''}>` : ''}</a><button class="tri-arrow" type="button" aria-expanded="false" aria-controls="tri-body-${i}" aria-label="Read the opening"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.25 3.5 5.75 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
     </div>
   </article>`;
