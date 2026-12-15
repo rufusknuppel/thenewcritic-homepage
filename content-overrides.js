@@ -55,6 +55,7 @@ module.exports = {
   // visible in the frame", 2026-10-14: the drawing stands from rows 80
   // to 830 of the scan's 912)
   'mcnally-the-younger': {
+    kicker: 'Restaurants', // (the contras' kickers the form reviewed — "Add kickers to contras", 2026-12-14)
     boxZoom: 1.24,
     boxPos: '50% 49%',
   },
@@ -70,6 +71,7 @@ module.exports = {
   // (and the wall above and the paper below its drawing, "Same with samba
   // coutu", 2026-11-04: rows 38 to 548 of the scan's 594)
   'depleted-shells': {
+    kicker: 'Art', // (the contras' kickers the form reviewed — "Add kickers to contras", 2026-12-14)
     boxZoom: 1.17,
     boxPos: '50% 46%',
   },
@@ -459,6 +461,9 @@ module.exports = {
     byline: 'Jasmine Sun',
     head: [0.38, 0.44],
     zoom: 1,
+  },
+  'a-garish-smile': {
+    kicker: 'Music', // ("Add kickers to contras", 2026-12-14: PEACE + WAR, Bassvictim's album)
   },
   'the-doctor-of-girlhood': {
     kicker: 'Books',
