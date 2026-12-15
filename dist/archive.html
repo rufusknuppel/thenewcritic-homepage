@@ -861,31 +861,74 @@ window.ncSubW = window.ncSubW || function (nav) {
   var band = document.querySelector('main.has-mega .op-band');
   if (!band) return;
   var put = function (k, v) { if (band.style.getPropertyValue(k) !== v) band.style.setProperty(k, v); };
-  var fit = function () {
-    var nm = band.querySelector(':scope > a.op-tnc');
-    if (!nm) return;
-    var bl = band.getBoundingClientRect().left, r = -1e9;
-    [].forEach.call(nm.querySelectorAll('path'), function (p) {
-      var q = p.getBoundingClientRect();
-      if (q.width && getComputedStyle(p.closest('svg')).display !== 'none') r = Math.max(r, q.right);
-    });
-    var rb = nm.querySelector('svg'), rh = rb ? rb.getBoundingClientRect().height * 1.1025 : 0;
-    if (rh) put('--tlm-bird', (Math.round(rh * 2) / 2) + 'px');
-    if (innerWidth < 1024 || r < -1e8) return;
-    var ni = Math.round(r - bl);
-    put('--nav-in', ni + 'px');
-    var tg = band.querySelector('.rail-top__nav--tag'), sc = band.querySelector(':scope > nav.op-secs');
-    var tgw = tg ? tg.getBoundingClientRect().width : 0, scw = sc ? sc.getBoundingClientRect().width : 0;
-    var x = Math.round((ni + (tgw ? 27 + tgw : 0) + band.getBoundingClientRect().width - 27 - scw) / 2) + 'px';
-    put('--tlm-x', x);
-    put('--tlm-xp', x);
+  var tlm = function () {
+    var nm = band.querySelector(':scope > a.op-tnc'), bd = band.querySelector(':scope > .op-bird');
+    if (!nm || !bd) return;
+    var ink = function (el) {
+      var l = 1e9, r = -1e9;
+      [].forEach.call(el.querySelectorAll('path'), function (p) {
+        var q = p.getBoundingClientRect();
+        if (q.width && getComputedStyle(p.closest('svg')).display !== 'none') { l = Math.min(l, q.left); r = Math.max(r, q.right); }
+      });
+      [].forEach.call(el.querySelectorAll('svg.tnc-bird--end'), function (sv) {
+        var q = sv.getBoundingClientRect();
+        if (q.width && getComputedStyle(sv).display !== 'none') { l = Math.min(l, q.left); r = Math.max(r, q.right); }
+      });
+      return r > l ? { l: l, r: r } : null;
+    };
+    var bl = band.getBoundingClientRect().left, n = ink(nm), b = ink(bd);
+    if (!n) return;
+    put('--nav-in', Math.round(n.r - bl) + 'px');
+    put('--secs-in', (b ? Math.round(b.r - b.l + 27) : 0) + 'px');
   };
-  var t = 0;
-  fit();
-  addEventListener('load', fit);
-  addEventListener('newcritic:fitdone', fit);
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit);
-  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
+  var stem = function () {
+    var sv = [].filter.call(document.querySelectorAll('a.content-name svg'), function (v) { return v.getBoundingClientRect().height; })[0];
+    var t = sv && [].filter.call(sv.querySelectorAll('path'), function (q) { return getComputedStyle(q).display !== 'none'; })[0];
+    if (!t || !t.isPointInFill || !t.getScreenCTM()) return;
+    if (t.__stem == null) {
+      var bb = t.getBBox(), y = bb.y + bb.height * 0.7, x;
+      for (x = bb.x; x < bb.x + bb.width; x += 0.05) if (t.isPointInFill(new DOMPoint(x, y))) break;
+      t.__stem = [x, y];
+    }
+    var at = new DOMPoint(t.__stem[0], t.__stem[1]).matrixTransform(t.getScreenCTM()).x - band.getBoundingClientRect().left;
+    put('--nav-x', (Math.round(at * 2) / 2) + 'px');
+  };
+  var ring = function () {
+    var rb = band.querySelector(':scope > a.op-tnc svg');
+    var rh = rb ? rb.getBoundingClientRect().height * 1.1025 : 0;
+    if (rh) put('--tlm-bird', (Math.round(rh * 2) / 2) + 'px');
+  };
+  var mid = function () {
+    var tg = band.querySelector(':scope > a.rail-tlm'), nv = band.querySelector('.rail-top__nav'), sc = band.querySelector(':scope > nav.op-secs');
+    if (!tg || !nv || !sc || innerWidth < 1024) return;
+    var nr = nv.getBoundingClientRect().right - (parseFloat(getComputedStyle(nv).translate) || 0), sl = sc.getBoundingClientRect().left;
+    var x = Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px';
+    put('--tlm-x', x);
+    var bw = band.getBoundingClientRect().width, ni = parseFloat(band.style.getPropertyValue('--nav-in'));
+    var tgl = band.querySelector('.rail-top__nav--tag'), tgw = tgl ? tgl.getBoundingClientRect().width : 0;
+    put('--tlm-xp', ni ? Math.round((ni + (tgw ? 27 + tgw : 0) + bw - 27 - sc.getBoundingClientRect().width) / 2) + 'px' : x);
+    ring();
+    var tw = tg.firstElementChild ? tg.firstElementChild.getBoundingClientRect().width : 0;
+    var tight = sl - nr < tw + 54;
+    if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);
+  };
+  var medSmall = function () { if (innerWidth < 1024) ring(); };
+  (function () {
+    var n = 0, set = function () { band.classList.toggle('is-name-hot', n > 0); };
+    [].forEach.call(band.querySelectorAll(':scope > a.op-tnc, :scope > a.op-bird, :scope > nav.op-secs > a.op-secs__med'), function (el) {
+      el.addEventListener('mouseenter', function () { n++; set(); });
+      el.addEventListener('mouseleave', function () { n = Math.max(0, n - 1); set(); });
+    });
+  })();
+  var run = function () { tlm(); stem(); mid(); medSmall(); };
+  var midT = false, t = 0;
+  addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); }); } }, { passive: true });
+  run();
+  addEventListener('load', run);
+  addEventListener('newcritic:fitdone', run);
+  addEventListener('newcritic:lay', function () { setTimeout(run, 0); });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', run);
+  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 150); });
 })();
 
 </script>
