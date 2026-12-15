@@ -16,7 +16,13 @@
     var q = held; held = [];
     q.forEach(function (h) { try { h.cb.call(h.ro, h.entries, h.ro); } catch (e) { setTimeout(function () { throw e; }); } });
   }
+  var touch = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+  var lastW = window.innerWidth;
   window.addEventListener('resize', function (e) {
+    if (e.isTrusted && touch && !moving) {
+      if (window.innerWidth === lastW) { e.stopImmediatePropagation(); return; }
+      lastW = window.innerWidth;
+    }
     if (!e.isTrusted && !moving) return;
     e.stopImmediatePropagation();
     if (!e.isTrusted) return;
@@ -59,7 +65,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=64f7be8d">
+<link rel="stylesheet" href="style.css?v=dd4990e2">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
