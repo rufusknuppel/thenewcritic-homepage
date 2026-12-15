@@ -154,9 +154,12 @@
     if (!tg || !nv || !sc || innerWidth < 1024) return;
     // (the tagline's right where it rests at the opening, its slide taken off, so the date's start holds still and the
     // two move and land together — "date and tagline should move and land together", 2026-12-13)
-    var nr = nv.getBoundingClientRect().right - (parseFloat(getComputedStyle(nv).translate) || 0), sl = sc.getBoundingClientRect().left;
-    var x = Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px';
-    if (band.style.getPropertyValue('--tlm-x') !== x) band.style.setProperty('--tlm-x', x);
+    // (measured only at the page's top: the nav at its right slides as well, and measured mid-scroll it moved the date's
+    // start under the date frame by frame — "kind of a stutter as I scroll", 2026-12-15; band-fit.js the same)
+    var rest = (window.pageYOffset || 0) <= 0;
+    var nr = rest ? nv.getBoundingClientRect().right - (parseFloat(getComputedStyle(nv).translate) || 0) : 0, sl = rest ? sc.getBoundingClientRect().left : 0;
+    var x = rest ? Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px' : band.style.getPropertyValue('--tlm-x');
+    if (rest && band.style.getPropertyValue('--tlm-x') !== x) band.style.setProperty('--tlm-x', x);
     // (and where it rests in the pinned band: the middle of the room between the band's name and the nav at its 27 —
     // "date should move to sit between nav and wordmark in resting band"; style.css nc-tlm-pin)
     var bw = band.getBoundingClientRect().width, ni = parseFloat(band.style.getPropertyValue('--nav-in'));
@@ -171,6 +174,7 @@
     var rb = band.querySelector(':scope > a.op-tnc svg');
     var rh = rb ? rb.getBoundingClientRect().height * 1.1025 : 0;
     if (rh) { var bs = (Math.round(rh * 2) / 2) + 'px'; if (band.style.getPropertyValue('--tlm-bird') !== bs) band.style.setProperty('--tlm-bird', bs); }
+    if (!rest) return;
     var tw = tg.firstElementChild ? tg.firstElementChild.getBoundingClientRect().width : 0;
     var tight = sl - nr < tw + 54;
     if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);
@@ -289,7 +293,7 @@
   };
   var run = function () { meta(); span(); same(); evenC(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); medSmall(); };
   var midT = false;
-  addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
+  addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; if ((window.pageYOffset || 0) <= 0) mid(); label(); }); } }, { passive: true });
   // (no picture lights under a still hand while the page scrolls past it — "Find any easy wins and clean up to make the
   // site run quicker and more smoothly", 2026-12-14: each picture going under the pointer mid-scroll took the grey and the
   // teal sheet laid on by screen, a .3s repaint of the whole picture, frame after frame; a clear sheet over the window

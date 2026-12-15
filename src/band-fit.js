@@ -50,13 +50,18 @@
   var mid = function () {
     var tg = band.querySelector(':scope > a.rail-tlm'), nv = band.querySelector('.rail-top__nav'), sc = band.querySelector(':scope > nav.op-secs');
     if (!tg || !nv || !sc || innerWidth < 1024) return;
-    var nr = nv.getBoundingClientRect().right - (parseFloat(getComputedStyle(nv).translate) || 0), sl = sc.getBoundingClientRect().left;
-    var x = Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px';
-    put('--tlm-x', x);
+    // (the opening's place measured only at the page's top, where nothing in the band has slid: the nav at its right
+    // slides too, and measured mid-scroll it moved the date's start under the date frame by frame — a stutter as the
+    // page scrolled, "About has a little hitch in it", "kind of a stutter as I scroll", 2026-12-15)
+    var rest = (window.pageYOffset || 0) <= 0;
+    var nr = rest ? nv.getBoundingClientRect().right - (parseFloat(getComputedStyle(nv).translate) || 0) : 0, sl = rest ? sc.getBoundingClientRect().left : 0;
+    var x = rest ? Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px' : band.style.getPropertyValue('--tlm-x');
+    if (rest) put('--tlm-x', x);
     var bw = band.getBoundingClientRect().width, ni = parseFloat(band.style.getPropertyValue('--nav-in'));
     var tgl = band.querySelector('.rail-top__nav--tag'), tgw = tgl ? tgl.getBoundingClientRect().width : 0;
     put('--tlm-xp', ni ? Math.round((ni + (tgw ? 27 + tgw : 0) + bw - 27 - sc.getBoundingClientRect().width) / 2) + 'px' : x);
     ring();
+    if (!rest) return;
     var tw = tg.firstElementChild ? tg.firstElementChild.getBoundingClientRect().width : 0;
     var tight = sl - nr < tw + 54;
     if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);
@@ -71,7 +76,9 @@
   })();
   var run = function () { tlm(); stem(); mid(); medSmall(); };
   var midT = false, t = 0;
-  addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); }); } }, { passive: true });
+  // (only back at the top is there anything to measure again — the rest of the scroll moves nothing mid() reads but by
+  // sliding it, and its reads each frame forced the page's styles through between the scroll's frames)
+  addEventListener('scroll', function () { if (!midT && (window.pageYOffset || 0) <= 0) { midT = true; requestAnimationFrame(function () { midT = false; mid(); }); } }, { passive: true });
   run();
   addEventListener('load', run);
   addEventListener('newcritic:fitdone', run);
