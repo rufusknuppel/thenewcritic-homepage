@@ -37226,3 +37226,18 @@ html:not(#nc-ph0):not(#nc-ph1):not(#nc-ph2):not(#nc-ph3):not(#nc-ph4):not(#nc-ph
    or Books is marked"): the two sections' names set as Contra's Art, Books… are — Garamond italic 18 on 24, the list
    4 under it — in place of the 22 on 28 with 36 under that the section names have. */
 html body.archive-page .arc.arc--index :is(.arc-ix-sec--essays, .arc-ix-sec--postscript) > .arc-ix-sec__name{ font-size: 18px; line-height: 24px; margin-bottom: 4px; }
+
+/* THE PAGE YOU ARE ON TEAL IN THE OPENING'S NAV TOO (2026-12-15 — "On archive and about make archive and about the
+   resting teal"): the Archive's and About's own word in the nav under the big name (op-secs, aria-current) in the
+   resting teal Subscribe has, as the pinned band's nav already sets it (THE PAGE YOU ARE ON BLUE IN THE NAV). */
+html:not(#nc-cur0):not(#nc-cur1):not(#nc-cur2):not(#nc-cur3):not(#nc-cur4):not(#nc-cur5):not(#nc-cur6):not(#nc-cur7):not(#nc-cur8):not(#nc-cur9):not(#nc-cur10):not(#nc-cur11):not(#nc-cur12):not(#nc-cur13):not(#nc-cur14):not(#nc-cur15):not(#nc-cur16):not(#nc-cur17):not(#nc-cur18):not(#nc-cur19):not(#nc-cur20):not(#nc-cur21):not(#nc-cur22):not(#nc-cur23):not(#nc-cur24):not(#nc-cur25):not(#nc-cur26):not(#nc-cur27):not(#nc-cur28):not(#nc-cur29):not(#nc-cur30):not(#nc-cur31):not(#nc-cur32):not(#nc-cur33):not(#nc-cur34):not(#nc-cur35):not(#nc-cur36):not(#nc-cur37):not(#nc-cur38):not(#nc-cur39):not(#nc-cur40):not(#nc-cur41):not(#nc-cur42):not(#nc-cur43):not(#nc-cur44):not(#nc-cur45):not(#nc-cur46):not(#nc-cur47):not(#nc-cur48):not(#nc-cur49):not(#nc-cur50):not(#nc-cur51) body main .op-band nav.op-secs a[aria-current="page"]{ --k: var(--nc-lit-ink, #5F9EA0); color: var(--nc-lit-ink, #5F9EA0) !important; -webkit-text-fill-color: var(--nc-lit-ink, #5F9EA0) !important; }
+
+/* THE ARCHIVE'S SIDE COLUMNS STOP AT THE BOTTOM BAND (2026-12-15 — "Account for the bottom band in archive cards"):
+   the search's and the preview's columns, pinned under the top band, run to the bottom band's top rather than under
+   it, so their cream ends where the band begins, as it starts where the top band ends; their contents centre in what
+   is left, and the preview fits its lines to it (src/archive.js measures the column). --arc-foot is the bottom band's
+   54 where the page has one. */
+@media (min-width: 1024px){
+  html:has(body > p.party-banner) body.archive-page{ --arc-foot: 54px; }
+  html:not(#nc-ft0):not(#nc-ft1):not(#nc-ft2):not(#nc-ft3) body.archive-page .arc.arc--index .arc-main > :is(.arc-find-row, .arc-peek){ height: calc(100vh - var(--arc-band, 0px) - var(--arc-foot, 0px)) !important; }
+}
