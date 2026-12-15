@@ -37205,3 +37205,14 @@ body.archive-page .arc.arc--index .arc-ix-item .arc-ix-title{ text-transform: up
     background: linear-gradient(var(--arc-cream), var(--arc-cream)) no-repeat left var(--arc-gut) top 0 / calc(100% - var(--arc-out) - var(--arc-gut)) 100%;
   }
 }
+
+/* THE ARCHIVE'S PREVIEW SET AS THE FRONT PAGE'S BODY TEXT (2026-12-15 — "Update side column with body text to show like
+   body text on homepage"): the peek's paragraphs in the front page's three-column body setting — Garamond 15.5 on a 19
+   line, justified and hyphenated, 19 between paragraphs, the opening's first three words in capitals (build.js,
+   archivePeekJson) — over THE SAMPLES IN NEUE HAAS, which had set them as the cards' previews. */
+html:not(#nc-ap0):not(#nc-ap1):not(#nc-ap2):not(#nc-ap3):not(#nc-ap4):not(#nc-ap5):not(#nc-ap6):not(#nc-ap7):not(#nc-ap8):not(#nc-ap9):not(#nc-ap10):not(#nc-ap11):not(#nc-ap12):not(#nc-ap13):not(#nc-ap14):not(#nc-ap15):not(#nc-ap16):not(#nc-ap17):not(#nc-ap18):not(#nc-ap19):not(#nc-ap20):not(#nc-ap21):not(#nc-ap22):not(#nc-ap23):not(#nc-ap24):not(#nc-ap25):not(#nc-ap26):not(#nc-ap27):not(#nc-ap28):not(#nc-ap29):not(#nc-ap30):not(#nc-ap31):not(#nc-ap32):not(#nc-ap33) body.archive-page .arc-peek .arc-peek__p{
+  font-family: garamond-premier-pro, "EB Garamond", Garamond, serif !important;
+  font-size: 15.5px !important; line-height: 19px !important; letter-spacing: 0 !important;
+  text-align: justify !important; hyphens: auto !important; -webkit-hyphens: auto !important;
+}
+html:not(#nc-ap0):not(#nc-ap1):not(#nc-ap2):not(#nc-ap3):not(#nc-ap4):not(#nc-ap5):not(#nc-ap6):not(#nc-ap7):not(#nc-ap8):not(#nc-ap9):not(#nc-ap10):not(#nc-ap11):not(#nc-ap12):not(#nc-ap13):not(#nc-ap14):not(#nc-ap15):not(#nc-ap16):not(#nc-ap17):not(#nc-ap18):not(#nc-ap19):not(#nc-ap20):not(#nc-ap21):not(#nc-ap22):not(#nc-ap23):not(#nc-ap24):not(#nc-ap25):not(#nc-ap26):not(#nc-ap27):not(#nc-ap28):not(#nc-ap29):not(#nc-ap30):not(#nc-ap31):not(#nc-ap32):not(#nc-ap33) body.archive-page .arc-peek .arc-peek__p + .arc-peek__p{ margin-top: 19px !important; }

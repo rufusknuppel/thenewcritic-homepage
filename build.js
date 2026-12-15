@@ -6541,7 +6541,9 @@ function archivePeekJson(posts) {
     const paras = p.previewParagraphs && p.previewParagraphs.length ? p.previewParagraphs : (p.preview ? [p.preview] : []);
     const keep = [];
     let n = 0;
-    for (const t of paras) { if (n >= 2000) break; keep.push(emHtml(t)); n += t.length; }
+    // (the opening's first three words in capitals, as the front page's body text has them — "Update side column with
+    // body text to show like body text on homepage", 2026-12-15: triLeadCaps)
+    for (const t of paras) { if (n >= 2000) break; keep.push(keep.length ? emHtml(t) : triLeadCaps(t)); n += t.length; }
     // (and its dek, as the front page's cards set it, under the author and date — "Add the dek under the meta too", 2026-11-06)
     const sub = (p.subtitle || '').trim();
     const dek = !sub ? '' : arcIndexSection(p) === 'contra' ? contraWorkDek(capDek(sub)) : escapeHtml(capDek(sub));
