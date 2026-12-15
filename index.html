@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=866ffe94">
+<link rel="stylesheet" href="style.css?v=c65f25cf">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13738,6 +13738,15 @@ window.ncOpenH = function () {
   var run = function () { meta(); span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); medSmall(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
+  if (window.matchMedia && matchMedia('(hover: hover)').matches) {
+    var veil = document.createElement('div'), veilT = 0;
+    veil.className = 'nc-scroll-veil'; veil.hidden = true; veil.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(veil);
+    addEventListener('scroll', function () {
+      if (veil.hidden) veil.hidden = false;
+      clearTimeout(veilT); veilT = setTimeout(function () { veil.hidden = true; }, 150);
+    }, { passive: true });
+  }
   list.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.tri-arrow');
     if (!a) return;
