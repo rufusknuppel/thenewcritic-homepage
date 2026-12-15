@@ -239,7 +239,12 @@
   // (every postscript's and contra's title at one size, the smallest any of them takes by its own rules, so none is
   // bigger than another — "Keep all postscript and contra titles the same size"; style.css --pc-fs)
   var same = function () {
-    var ts = [].filter.call(list.querySelectorAll('.tri--postscript a.tri-title, .tri--contra a.tri-title'), function (t) { return t.offsetWidth; });
+    // (on a phone the essays' titles join them, every title on the page at the one size — "On phone widths, contra and
+    // postscript titles render at different size than the essays. keep them the same", 2026-12-15; .tri-list--one-fs,
+    // style.css)
+    var one = innerWidth < 700;
+    list.classList.toggle('tri-list--one-fs', one);
+    var ts = [].filter.call(list.querySelectorAll(one ? '.tri--postscript a.tri-title, .tri--contra a.tri-title, .tri--essay a.tri-title' : '.tri--postscript a.tri-title, .tri--contra a.tri-title'), function (t) { return t.offsetWidth; });
     if (list.style.getPropertyValue('--pc-fs')) list.style.removeProperty('--pc-fs');
     var m = Infinity;
     ts.forEach(function (t) { var f = parseFloat(getComputedStyle(t).fontSize); if (f < m) m = f; });
