@@ -26,7 +26,17 @@
     var q = held; held = [];
     q.forEach(function (h) { try { h.cb.call(h.ro, h.entries, h.ro); } catch (e) { setTimeout(function () { throw e; }); } });
   }
+  // (a phone's toolbar coming and going changes only the window's height — iOS shows it again as the page reaches its
+  // end — and every fitter answering that relaid the page under the reader's thumb, so the page moved back up at the
+  // bottom: "experiencing a glitch at the bottom on the phone where the site moves back up", 2026-12-15. On a touch
+  // screen a resize that keeps the width is let go unheard; the sheet sizes by the large viewport, which does not move)
+  var touch = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+  var lastW = window.innerWidth;
   window.addEventListener('resize', function (e) {
+    if (e.isTrusted && touch && !moving) {
+      if (window.innerWidth === lastW) { e.stopImmediatePropagation(); return; }
+      lastW = window.innerWidth;
+    }
     // (the page's own resizes pass while the window is still; while it moves they are held too — latest-rail.js sends one
     // whenever the column's edge moves, and each set off a whole fit mid-drag — the one sent at rest answers them all)
     if (!e.isTrusted && !moving) return;
