@@ -25,6 +25,20 @@
     if (mt !== cur) list.style.marginTop = mt + 'px';
   };
   var fontGen = 0;
+  // (every contra row as tall as the tallest: a title that takes two lines made its row a line taller than the next,
+  // each row standing to its own tallest title column — "Why are first row on contras shorter than the second?",
+  // 2026-12-14. Each contra's title column is let go to its own height, and then all of them are held at the tallest,
+  // their words centred in it as before; under 1024 the rows stand as they are)
+  var evenC = function () {
+    var hs = list.querySelectorAll('.tri-row--3 > .tri > .tri-head');
+    if (!hs.length) return;
+    var i, m = 0;
+    for (i = 0; i < hs.length; i++) hs[i].style.minHeight = '';
+    if (innerWidth < 1024) return;
+    for (i = 0; i < hs.length; i++) m = Math.max(m, hs[i].getBoundingClientRect().height);
+    m = Math.ceil(m) + 'px';
+    for (i = 0; i < hs.length; i++) hs[i].style.minHeight = m;
+  };
   var trim = function () {
     if (innerWidth < 1024) return;
     [].forEach.call(list.querySelectorAll('.tri-body'), function (b) {
@@ -268,7 +282,7 @@
     var rh = rb ? rb.getBoundingClientRect().height * 1.1025 : 0;
     if (rh) { var bs = (Math.round(rh * 2) / 2) + 'px'; if (band.style.getPropertyValue('--tlm-bird') !== bs) band.style.setProperty('--tlm-bird', bs); }
   };
-  var run = function () { meta(); span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); medSmall(); };
+  var run = function () { meta(); span(); same(); evenC(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); medSmall(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   // (no picture lights under a still hand while the page scrolls past it — "Find any easy wins and clean up to make the

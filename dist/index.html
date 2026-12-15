@@ -13553,6 +13553,16 @@ window.ncOpenH = function () {
     if (mt !== cur) list.style.marginTop = mt + 'px';
   };
   var fontGen = 0;
+  var evenC = function () {
+    var hs = list.querySelectorAll('.tri-row--3 > .tri > .tri-head');
+    if (!hs.length) return;
+    var i, m = 0;
+    for (i = 0; i < hs.length; i++) hs[i].style.minHeight = '';
+    if (innerWidth < 1024) return;
+    for (i = 0; i < hs.length; i++) m = Math.max(m, hs[i].getBoundingClientRect().height);
+    m = Math.ceil(m) + 'px';
+    for (i = 0; i < hs.length; i++) hs[i].style.minHeight = m;
+  };
   var trim = function () {
     if (innerWidth < 1024) return;
     [].forEach.call(list.querySelectorAll('.tri-body'), function (b) {
@@ -13735,7 +13745,7 @@ window.ncOpenH = function () {
     var rh = rb ? rb.getBoundingClientRect().height * 1.1025 : 0;
     if (rh) { var bs = (Math.round(rh * 2) / 2) + 'px'; if (band.style.getPropertyValue('--tlm-bird') !== bs) band.style.setProperty('--tlm-bird', bs); }
   };
-  var run = function () { meta(); span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); medSmall(); };
+  var run = function () { meta(); span(); same(); evenC(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); medSmall(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
   if (window.matchMedia && matchMedia('(hover: hover)').matches) {
