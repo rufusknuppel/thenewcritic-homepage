@@ -271,6 +271,20 @@
   var run = function () { meta(); span(); same(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); medSmall(); };
   var midT = false;
   addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
+  // (no picture lights under a still hand while the page scrolls past it — "Find any easy wins and clean up to make the
+  // site run quicker and more smoothly", 2026-12-14: each picture going under the pointer mid-scroll took the grey and the
+  // teal sheet laid on by screen, a .3s repaint of the whole picture, frame after frame; a clear sheet over the window
+  // while the page moves, gone 150ms after it stops, keeps the hover for a hand that moves. Its own hidden flag only,
+  // so showing it restyles nothing else; a hand that has no hover keeps the page as it was)
+  if (window.matchMedia && matchMedia('(hover: hover)').matches) {
+    var veil = document.createElement('div'), veilT = 0;
+    veil.className = 'nc-scroll-veil'; veil.hidden = true; veil.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(veil);
+    addEventListener('scroll', function () {
+      if (veil.hidden) veil.hidden = false;
+      clearTimeout(veilT); veilT = setTimeout(function () { veil.hidden = true; }, 150);
+    }, { passive: true });
+  }
   // (the arrow on a picture slides it over the title and brings out the text under it, and back — "Tuck the body column
   // under the image. Have an arrow on the image that causes it to slide"; style.css THE TEXT TUCKED UNDER THE PICTURE)
   list.addEventListener('click', function (e) {

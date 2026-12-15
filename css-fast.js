@@ -417,7 +417,19 @@ function fastSelectorList(prelude) {
   for (const pieces of split) for (const p of pieces) idx += simpleCount(p);
   if (idx > INDEX_ROOM) { split = gathered.map((s) => [s]); stats.roomKept++; }
   for (const p of split) if (p.length > 1) { stats.split++; stats.pieces += p.length; }
-  return lead + split.flat().join(',') + trail;
+  return lead + split.flat().map(collapseIdPads).join(',') + trail;
+}
+
+// 3. THE ID WEIGHTS (2026-12-14 — "Find any easy wins and clean up to make the site run quicker and more smoothly").
+// The overrides' weight is written as :not(#nc-xx) up to 510 times in a row, and each is its own test whenever the
+// match walks up to html — half of every full-page restyle went on them (a load's 1.49s of recalcs to 0.73s, first
+// paint 2.2s to 1.4s, at 1440). A run of the SAME id is one :not() of that id repeated in a compound,
+// :not(#nc-xx#nc-xx…): the same match (not that id, whether the id exists or not) and the same weight, a compound's
+// ids counted as its own ids, one test that fails at the first #. Chrome gave both forms equal weight in every case
+// tried — runs of 3 to 510, beyond its 255 cap, beside ids, 300 classes or 300 :not(template) (2026-12-14); Firefox
+// sums parts freely, so its count is the same. A run of different ids (:not(#nc-w0):not(#nc-w1)) is left as written.
+function collapseIdPads(sel) {
+  return sel.replace(/(:not\(#([\w-]+)\))(?:\1)+/g, (run, one, id) => `:not(${('#' + id).repeat(run.length / one.length)})`);
 }
 
 // Walk the sheet; every style rule's selector list through fastSelectorList.
