@@ -4913,7 +4913,16 @@ ${renderCardRevealScript()}
   var t = 0;
   var hold = function () { clearTimeout(t); };
   var peekKey = function (e) { if (e.key === 'Escape') unpeek(); };
-  var peek = function () { hold(); if (!f.hidden) return; f.classList.add('is-peek'); f.hidden = false; document.addEventListener('keydown', peekKey); };
+  // (the peek seated over the Register line, centred on it and 27px above the band, kept 27px inside the window's sides —
+  // "On register hover in bottom band have the flyer appear center over Register, set 27px above the band", 2026-12-14)
+  var seat = function (a) {
+    var band = a.closest('.party-banner') || a, br = band.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    f.style.setProperty('--nc-peek-b', (window.innerHeight - br.top + 27) + 'px');
+    var w = box.getBoundingClientRect().width, vw = document.documentElement.clientWidth;
+    var cx = Math.max(27 + w / 2, Math.min(vw - 27 - w / 2, (ar.left + ar.right) / 2));
+    f.style.setProperty('--nc-peek-x', cx + 'px');
+  };
+  var peek = function () { hold(); if (!f.hidden) return; f.classList.add('is-peek'); f.hidden = false; seat(this); document.addEventListener('keydown', peekKey); };
   var unpeek = function () { if (!f.classList.contains('is-peek')) return; f.hidden = true; f.classList.remove('is-peek'); document.removeEventListener('keydown', peekKey); };
   // (from the line the flyer stays up till the hand leaves the flyer itself; a hand that never gets to it lets it go after
   // 1.5s — "when register in the bottom band is hovered and flyer appears, keep the flyer up until mouse leaves flyer",
