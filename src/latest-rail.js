@@ -3716,6 +3716,17 @@ window.ncOpenH = function () {
   window.addEventListener('load', function () { setTimeout(lay, 300); setTimeout(lay, 1500); });
   setTimeout(lay, 800);
   lay();
+  // (the band laid again in the same frame whenever the page's head moves main — the masthead's measures written on the
+  // root, main's own — not on the next timer: on a visit with the faces already cached the page is shown before the
+  // timers came round, and for 0.7s the rows stood 911 up the window and dropped back — "when coming back from the
+  // archive, homepage loads with a stutter", 2026-12-15. Only while the page settles: the first few seconds)
+  if (window.MutationObserver) {
+    var mainEl = document.querySelector('main.has-mega');
+    var mo = new MutationObserver(function () { lay(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    if (mainEl) mo.observe(mainEl, { attributes: true, attributeFilter: ['style', 'class'] });
+    window.addEventListener('load', function () { setTimeout(function () { mo.disconnect(); }, 4000); });
+  }
 })();
 
 // (each row's picture and words centred as one between the site's left edge and the side column — "Center image and ink edge

@@ -13391,6 +13391,13 @@ window.ncOpenH = function () {
   window.addEventListener('load', function () { setTimeout(lay, 300); setTimeout(lay, 1500); });
   setTimeout(lay, 800);
   lay();
+  if (window.MutationObserver) {
+    var mainEl = document.querySelector('main.has-mega');
+    var mo = new MutationObserver(function () { lay(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    if (mainEl) mo.observe(mainEl, { attributes: true, attributeFilter: ['style', 'class'] });
+    window.addEventListener('load', function () { setTimeout(function () { mo.disconnect(); }, 4000); });
+  }
 })();
 (function () {
   function centre() {
