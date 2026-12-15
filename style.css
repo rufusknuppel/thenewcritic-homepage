@@ -37221,3 +37221,8 @@ html:not(#nc-ap0):not(#nc-ap1):not(#nc-ap2):not(#nc-ap3):not(#nc-ap4):not(#nc-ap
    the writer, date and dek over the preview are not shown; src/archive.js still fills them and measures the head as 0,
    so the paragraphs take the column's whole room. */
 html:not(#nc-ph0):not(#nc-ph1):not(#nc-ph2):not(#nc-ph3):not(#nc-ph4):not(#nc-ph5):not(#nc-ph6):not(#nc-ph7):not(#nc-ph8):not(#nc-ph9):not(#nc-ph10):not(#nc-ph11):not(#nc-ph12):not(#nc-ph13):not(#nc-ph14):not(#nc-ph15):not(#nc-ph16):not(#nc-ph17):not(#nc-ph18):not(#nc-ph19):not(#nc-ph20):not(#nc-ph21):not(#nc-ph22):not(#nc-ph23):not(#nc-ph24):not(#nc-ph25):not(#nc-ph26):not(#nc-ph27):not(#nc-ph28):not(#nc-ph29):not(#nc-ph30):not(#nc-ph31):not(#nc-ph32):not(#nc-ph33) body.archive-page .arc-peek > .arc-peek__head{ display: none !important; }
+
+/* ESSAYS AND POSTSCRIPT HEADED AS CONTRA'S KINDS ARE (2026-12-15 — "Mark essays and postscript section titles like Art,
+   or Books is marked"): the two sections' names set as Contra's Art, Books… are — Garamond italic 18 on 24, the list
+   4 under it — in place of the 22 on 28 with 36 under that the section names have. */
+html body.archive-page .arc.arc--index :is(.arc-ix-sec--essays, .arc-ix-sec--postscript) > .arc-ix-sec__name{ font-size: 18px; line-height: 24px; margin-bottom: 4px; }
