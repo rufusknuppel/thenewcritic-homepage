@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Every date the build writes is New York's, wherever it runs — the Rebuild Action runs in UTC, where a post published
+// in the evening fell on the next day ("fix the dates to match est time zone", 2026-12-15). Set before any Date is made.
+process.env.TZ = 'America/New_York';
 // Builds a static homepage for The New Critic from its Substack RSS feed,
 // styled to match the existing thenewcritic.com brand (same nav, hero,
 // buttons, footer, fonts, and bird mark used on the Give page).
