@@ -383,7 +383,7 @@ function subBanner() {
     + `<span class="nc-sub-banner__line">${escapeHtml(SUBSCRIBE_BELOW[0].replace(/\.$/, ` for ${SUBSCRIBE_PITCH_PARTS[1]}.`))}</span></a>`;
     // (the word again on the line's other side 2026-10-28, gone again the same day — "Remove the right subscribe")
 }
-function opBand(currentKey = '') {
+function opBand(currentKey = '', { asFront = !currentKey } = {}) {
   const ar = SITE_LINKS.find((l) => l.key === 'archive'), ab = SITE_LINKS.find((l) => l.key === 'about');
   const cur = (k) => (k === currentKey ? ' aria-current="page"' : '');
   // (Subscribe out of the band since, to the banner pinned to the window's foot — "Remove subscribe from top band. Place
@@ -406,7 +406,7 @@ function opBand(currentKey = '') {
     // the reader's own day set on load, tri-fit.js)
     // (the front page only; the Archive and About keep the nav in the left slot, currentKey set there)
     // (the band's tagline The Young American Magazine, as the foot has it — "Switch to \"The Young American Magazine\"", 2026-12-13)
-    + (currentKey ? `<div class="rail-top"><div class="rail-top__nav">${nav}</div></div>` : `<div class="rail-top"><div class="rail-top__nav rail-top__nav--tag"><span class="rail-top__tag"><a class="rail-top__a" href="${escapeHtml((ab && ab.href) || 'about.html')}">The Young American Magazine</a></span><span class="rail-top__phone">${nav}</span></div></div>`)
+    + (!asFront ? `<div class="rail-top"><div class="rail-top__nav">${nav}</div></div>` : `<div class="rail-top"><div class="rail-top__nav rail-top__nav--tag"><span class="rail-top__tag"><a class="rail-top__a" href="${escapeHtml((ab && ab.href) || 'about.html')}">The Young American Magazine</a></span><span class="rail-top__phone">${nav}</span></div></div>`)
     // (today's date at the band's left — "add a Tuesday, November 2, 2026 date Garamond to the left side of the top band",
     // 2026-11-03: the build's day here, the reader's own set on load, latest-rail.js; style.css THE DATE IN THE BAND)
     // (the date gone since, the sections in its place, in the metas' Neue, each to its first post on the front page —
@@ -415,7 +415,7 @@ function opBand(currentKey = '') {
     // editors' picks called Classics)
     // (the date back for a minute, between the nav and the five — "Bring back date, centered between the nav and the
     // sections" — and gone again, "Remove date", 2026-12-01)
-    + `<nav class="op-secs" aria-label="${currentKey ? 'Sections' : 'Site'}">${currentKey ? [['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']].map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k === 'essays' ? 'latest' : k}">${w}</a>`).join('<span class="op-secs__sep">, </span>') : nav.replace(/rail-top__a/g, 'op-secs__a').replace(/rail-top__sep/g, 'op-secs__sep').replace('rel="noopener">Subscribe</a>', `rel="noopener" aria-label="Subscribe">${[...'Subscribe'].map((ch, j) => `<span class="op-secs__l op-secs__l--${j % 2 ? 'b' : 't'}" data-l="${ch}" aria-hidden="true">${ch}</span>`).join('')}</a>`)}${NAME_BIRD ? `<a class="op-secs__med" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--tlm"')}</a>` : ''}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
+    + `<nav class="op-secs" aria-label="${!asFront ? 'Sections' : 'Site'}">${!asFront ? [['latest', 'Latest'], ['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['picks', 'Classics']].map(([k, w]) => `<a class="op-secs__a" href="./#tri-${k === 'essays' ? 'latest' : k}">${w}</a>`).join('<span class="op-secs__sep">, </span>') : nav.replace(/rail-top__a/g, 'op-secs__a').replace(/rail-top__sep/g, 'op-secs__sep').replace('rel="noopener">Subscribe</a>', `rel="noopener" aria-label="Subscribe">${[...'Subscribe'].map((ch, j) => `<span class="op-secs__l op-secs__l--${j % 2 ? 'b' : 't'}" data-l="${ch}" aria-hidden="true">${ch}</span>`).join('')}</a>`)}${NAME_BIRD ? `<a class="op-secs__med" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg.replace('class="tnc-bird"', 'class="tnc-bird tnc-bird--tlm"')}</a>` : ''}${NAME_BIRD ? `<span class="op-secs__bird"><a class="op-secs__bird-a" href="#top" aria-label="The New Critic — to the top of the front page" tabindex="-1">${NAME_BIRD.svg}</a></span>` : ''}</nav>`
     // (the date back, the medallion that stood in its place moved to the nav's right — "Move medallion to right of nav.
     // add back date", 2026-12-13; it replaced the date first — "Replace the date with the medallion in the top band")
     // (the date back, the medallion in the name since, after NEW, as the foot's name has it — "Bring date back, move
@@ -4869,7 +4869,7 @@ ${siteFooter()}
 <!-- THE PARTY BANNER, AT THE PAGE'S END since "Move top banner to the bottom of site" (2026-12-02 — "Add a 54px teal banner to the top of the site that says in Neue: Register for our
      party on January 9th in New York!"): style.css THE PARTY BANNER -->
 <!-- (the newsletter, the party and the subscription three links again, the medallion at the band's right end — "Move medallion to the bottom right. Split up sign up and subscribe again", 2026-12-13, and gone from it, back in the top band — "Remove bottom one"; merged and the medallion beside the party's line for a while before) -->
-<p class="party-banner"><a class="party-banner__a party-banner__a--free" href="https://www.thenewcritic.com/subscribe"><span class="pb-hi">Sign up</span> for The New Critic <span class="pb-hi">newsletter</span></a><a class="party-banner__a party-banner__a--party" href="${PARTY_URL}" target="_blank" rel="noopener">Register for our <span class="pb-hi">party</span> in <span class="pb-hi">New York</span> on <span class="pb-hi">January 9</span>!</a><a class="party-banner__a party-banner__a--paid" href="https://www.thenewcritic.com/subscribe"><span class="pb-hi pb-hi--sub">Subscribe</span> for $30 / year — <span class="pb-hi">40% off</span> until January 1</a></p>
+${partyBannerHtml()}
 <!-- (the two subscription links to the Substack's subscribe page; the 40% offer's own link still to come) -->
 <!-- (the event's own Luma page still to come — the site's for now) -->
 ${cornerBird()}
@@ -4899,68 +4899,7 @@ ${renderCardRevealScript()}
      to the same link as registering for the party", 2026-12-14): the flyer (assets/party-flyer.jpg, from the flyer's own
      worktree, flyers/2026-01-09-new-york) centred over everything, a link to the party; the X, the Escape key or a click
      beside it shuts it, and once shut it stays shut for the visit (sessionStorage). style.css THE PARTY FLYER (The place CHINATOWN, NY since, the flyer re-rendered from a copy of its page — "Add CHINATOWN, NY", 2026-12-14.) (No X since, the Escape key or a click beside the flyer shutting it; the frame ink blue — "Remove the x. make the border ink blue not charcoal", 2026-12-14.) (The flyer's wordmark across its whole top since, 952 of 1080, 64 in either side, re-rendered — "Have the wordmark across the whole top of the image", 2026-12-14.) (The duotone a filtered copy of the flyer faded in over it since, no blend — "Sometimes the duotone doesn't show, only the monochrome", 2026-12-14: Chrome sometimes dropped the screen blend over the flyer's own layer, leaving only the grey.) -->
-<svg class="nc-flyer__defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="nc-flyer-duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.1334 0.4488 0.0453 0 0.3725 0.0809 0.2721 0.0275 0 0.6196 0.0792 0.2664 0.0269 0 0.6275 0 0 0 1 0"/></filter></svg>
-<div class="nc-flyer" id="nc-flyer" role="dialog" aria-modal="true" aria-label="The New Critic party — January 9, Chinatown, New York" hidden>
-<div class="nc-flyer__box"><a class="nc-flyer__a" href="${PARTY_URL}" target="_blank" rel="noopener"><img class="nc-flyer__img" src="party-flyer.jpg" width="1080" height="1627" alt="The New Critic — January 9th, Chinatown, NY, 8pm to midnight, featuring Sasha Crush, dancing and an open bar, free for paid subscribers. Register for the party." decoding="async"><img class="nc-flyer__duo" src="party-flyer.jpg" width="1080" height="1627" alt="" aria-hidden="true" decoding="async"><span class="nc-flyer__cta" aria-hidden="true">Register now!</span></a></div>
-</div>
-<script>
-(function () {
-  var f = document.getElementById('nc-flyer'); if (!f) return;
-  var K = 'nc-flyer-shut';
-  var key = function (e) { if (e.key === 'Escape') shut(); };
-  // (on open the flyer stays till shut, Escape or a click beside it; from the banner's Register line it only shows while
-  // the hand is on the line, a see-through peek the line keeps its own hover under — "Register should hover normally and
-  // flyer should show only while register is hovered", "Except on open", 2026-12-14)
-  var open = function () {
-    f.classList.remove('is-peek'); f.hidden = false;
-    document.addEventListener('keydown', key);
-  };
-  var shut = function () {
-    if (f.hidden || f.classList.contains('is-peek')) return;
-    f.hidden = true;
-    try { sessionStorage.setItem(K, '1'); } catch (e) {}
-    document.removeEventListener('keydown', key);
-  };
-  // (the hand may go from the line to the flyer and light it, the flyer itself taking the pointer in a peek: leaving either
-  // gives it 0.4s to reach the other before the flyer goes — "Except on hover, mouse should be able to travel between
-  // register and flyer to illuminate it", 2026-12-14)
-  var t = 0;
-  var hold = function () { clearTimeout(t); };
-  var peekKey = function (e) { if (e.key === 'Escape') unpeek(); };
-  // (the peek seated over the Register line, centred on it and 27px above the band, kept 27px inside the window's sides —
-  // "On register hover in bottom band have the flyer appear center over Register, set 27px above the band", 2026-12-14)
-  var seat = function (a) {
-    var band = a.closest('.party-banner') || a, br = band.getBoundingClientRect(), ar = a.getBoundingClientRect();
-    f.style.setProperty('--nc-peek-b', (window.innerHeight - br.top + 27) + 'px');
-    var w = box.getBoundingClientRect().width, vw = document.documentElement.clientWidth;
-    var cx = Math.max(27 + w / 2, Math.min(vw - 27 - w / 2, (ar.left + ar.right) / 2));
-    f.style.setProperty('--nc-peek-x', cx + 'px');
-  };
-  var peek = function () { hold(); if (!f.hidden) return; f.classList.add('is-peek'); f.hidden = false; seat(this); document.addEventListener('keydown', peekKey); };
-  var unpeek = function () { if (!f.classList.contains('is-peek')) return; f.hidden = true; f.classList.remove('is-peek'); document.removeEventListener('keydown', peekKey); };
-  // (from the line the flyer stays up till the hand leaves the flyer itself; a hand that never gets to it lets it go after
-  // 1.5s — "when register in the bottom band is hovered and flyer appears, keep the flyer up until mouse leaves flyer",
-  // 2026-12-14; the opening flyer as it was, shut only by Escape or a click beside it — "keep flyer as it is on initial open")
-  var later = function () { hold(); t = setTimeout(unpeek, 1500); };
-  f.addEventListener('click', function (e) { if (e.target === f) shut(); });
-  var box = f.querySelector('.nc-flyer__box');
-  // (the hand off the flyer, once it has been on it, takes it away: a peek at once, the opening flyer shut as by Escape —
-  // "Have flyer disappear after hover when mouse leaves the flyer", 2026-12-14; the 0.4s left only for the way up from the line)
-  box.addEventListener('mouseenter', hold);
-  box.addEventListener('mouseleave', function () { if (f.classList.contains('is-peek')) { hold(); unpeek(); } });
-  [].forEach.call(document.querySelectorAll('.party-banner__a--party'), function (a) {
-    a.addEventListener('mouseenter', peek);
-    a.addEventListener('mouseleave', later);
-  });
-  // (a refresh brings it back too, shut or not — "Flyer should reapper on hard refresh", 2026-12-14: a page can't tell a
-  // hard refresh from a soft one, so any reload; coming back to the front page from another page in the visit keeps it shut)
-  var reload = false;
-  try { var nav = performance.getEntriesByType('navigation')[0]; reload = !!nav && nav.type === 'reload'; } catch (e) {}
-  if (reload) { try { sessionStorage.removeItem(K); } catch (e) {} }
-  var was = false; try { was = !!sessionStorage.getItem(K); } catch (e) {}
-  if (!was) open();
-})();
-</script>
+${partyFlyerHtml(true)}
 </body>
 </html>`;
 }
@@ -5801,7 +5740,78 @@ function holdFirstCovers(html, filename) {
   });
 }
 
-function renderPageShell({ currentKey, title, description, bodyHtml, extraScripts = '', bodyClass = '', ogImage, bare = false, preMain = '' }) {
+// THE PARTY BANNER AND ITS FLYER, on the front page and, since 2026-12-14, the Archive and About too ("update archive and
+// about to match new homepage styles", "specifically top and bottom bands colophon etc"): the banner pinned to the window's
+// foot, and the flyer its Register line peeks; the flyer opens by itself on the front page only (open)
+function partyBannerHtml() {
+  return `<p class="party-banner"><a class="party-banner__a party-banner__a--free" href="https://www.thenewcritic.com/subscribe"><span class="pb-hi">Sign up</span> for The New Critic <span class="pb-hi">newsletter</span></a><a class="party-banner__a party-banner__a--party" href="${PARTY_URL}" target="_blank" rel="noopener">Register for our <span class="pb-hi">party</span> in <span class="pb-hi">New York</span> on <span class="pb-hi">January 9</span>!</a><a class="party-banner__a party-banner__a--paid" href="https://www.thenewcritic.com/subscribe"><span class="pb-hi pb-hi--sub">Subscribe</span> for $30 / year — <span class="pb-hi">40% off</span> until January 1</a></p>`;
+}
+function partyFlyerHtml(open = false) {
+  return `<svg class="nc-flyer__defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="nc-flyer-duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.1334 0.4488 0.0453 0 0.3725 0.0809 0.2721 0.0275 0 0.6196 0.0792 0.2664 0.0269 0 0.6275 0 0 0 1 0"/></filter></svg>
+<div class="nc-flyer" id="nc-flyer" role="dialog" aria-modal="true" aria-label="The New Critic party — January 9, Chinatown, New York" hidden>
+<div class="nc-flyer__box"><a class="nc-flyer__a" href="${PARTY_URL}" target="_blank" rel="noopener"><img class="nc-flyer__img" src="party-flyer.jpg" width="1080" height="1627" alt="The New Critic — January 9th, Chinatown, NY, 8pm to midnight, featuring Sasha Crush, dancing and an open bar, free for paid subscribers. Register for the party." decoding="async"><img class="nc-flyer__duo" src="party-flyer.jpg" width="1080" height="1627" alt="" aria-hidden="true" decoding="async"><span class="nc-flyer__cta" aria-hidden="true">Register now!</span></a></div>
+</div>
+<script>
+(function () {
+  var f = document.getElementById('nc-flyer'); if (!f) return;
+  var K = 'nc-flyer-shut';
+  var key = function (e) { if (e.key === 'Escape') shut(); };
+  // (on open the flyer stays till shut, Escape or a click beside it; from the banner's Register line it only shows while
+  // the hand is on the line, a see-through peek the line keeps its own hover under — "Register should hover normally and
+  // flyer should show only while register is hovered", "Except on open", 2026-12-14)
+  var open = function () {
+    f.classList.remove('is-peek'); f.hidden = false;
+    document.addEventListener('keydown', key);
+  };
+  var shut = function () {
+    if (f.hidden || f.classList.contains('is-peek')) return;
+    f.hidden = true;
+    try { sessionStorage.setItem(K, '1'); } catch (e) {}
+    document.removeEventListener('keydown', key);
+  };
+  // (the hand may go from the line to the flyer and light it, the flyer itself taking the pointer in a peek: leaving either
+  // gives it 0.4s to reach the other before the flyer goes — "Except on hover, mouse should be able to travel between
+  // register and flyer to illuminate it", 2026-12-14)
+  var t = 0;
+  var hold = function () { clearTimeout(t); };
+  var peekKey = function (e) { if (e.key === 'Escape') unpeek(); };
+  // (the peek seated over the Register line, centred on it and 27px above the band, kept 27px inside the window's sides —
+  // "On register hover in bottom band have the flyer appear center over Register, set 27px above the band", 2026-12-14)
+  var seat = function (a) {
+    var band = a.closest('.party-banner') || a, br = band.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    f.style.setProperty('--nc-peek-b', (window.innerHeight - br.top + 27) + 'px');
+    var w = box.getBoundingClientRect().width, vw = document.documentElement.clientWidth;
+    var cx = Math.max(27 + w / 2, Math.min(vw - 27 - w / 2, (ar.left + ar.right) / 2));
+    f.style.setProperty('--nc-peek-x', cx + 'px');
+  };
+  var peek = function () { hold(); if (!f.hidden) return; f.classList.add('is-peek'); f.hidden = false; seat(this); document.addEventListener('keydown', peekKey); };
+  var unpeek = function () { if (!f.classList.contains('is-peek')) return; f.hidden = true; f.classList.remove('is-peek'); document.removeEventListener('keydown', peekKey); };
+  // (from the line the flyer stays up till the hand leaves the flyer itself; a hand that never gets to it lets it go after
+  // 1.5s — "when register in the bottom band is hovered and flyer appears, keep the flyer up until mouse leaves flyer",
+  // 2026-12-14; the opening flyer as it was, shut only by Escape or a click beside it — "keep flyer as it is on initial open")
+  var later = function () { hold(); t = setTimeout(unpeek, 1500); };
+  f.addEventListener('click', function (e) { if (e.target === f) shut(); });
+  var box = f.querySelector('.nc-flyer__box');
+  // (the hand off the flyer, once it has been on it, takes it away: a peek at once, the opening flyer shut as by Escape —
+  // "Have flyer disappear after hover when mouse leaves the flyer", 2026-12-14; the 0.4s left only for the way up from the line)
+  box.addEventListener('mouseenter', hold);
+  box.addEventListener('mouseleave', function () { if (f.classList.contains('is-peek')) { hold(); unpeek(); } });
+  [].forEach.call(document.querySelectorAll('.party-banner__a--party'), function (a) {
+    a.addEventListener('mouseenter', peek);
+    a.addEventListener('mouseleave', later);
+  });
+  // (a refresh brings it back too, shut or not — "Flyer should reapper on hard refresh", 2026-12-14: a page can't tell a
+  // hard refresh from a soft one, so any reload; coming back to the front page from another page in the visit keeps it shut)
+  var reload = false;
+  try { var nav = performance.getEntriesByType('navigation')[0]; reload = !!nav && nav.type === 'reload'; } catch (e) {}
+  if (reload) { try { sessionStorage.removeItem(K); } catch (e) {} }
+  var was = false; try { was = !!sessionStorage.getItem(K); } catch (e) {}
+  if (!was && ${open ? 'true' : 'false'}) open();
+})();
+</script>`;
+}
+
+function renderPageShell({ currentKey, title, description, bodyHtml, extraScripts = '', bodyClass = '', ogImage, bare = false, preMain = '', party = false }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -5835,6 +5845,7 @@ ${preMain}
 ${bodyHtml}
 </main>
 ${siteFooter()}
+${party ? `${partyBannerHtml()}\n${partyFlyerHtml(false)}` : ''}
 
 ${bare ? '' : renderFooter()}
 
@@ -6411,10 +6422,10 @@ function toFront(html) {
 }
 function renderFrontPage({ currentKey, title, description, bodyClass, bodyHtml, script = '' }) {
   // (the band's rule along its foot in the markup — the front page's script draws it there)
-  const band = toFront(opBand(currentKey)).replace(/<\/div><\/div>$/, '<span class="nc-band-dash" aria-hidden="true"></span></div></div>');
-  const js = ['src/front-head.js'].concat(script ? [script] : [])
+  const band = toFront(opBand(currentKey, { asFront: true })).replace(/<\/div><\/div>$/, '<span class="nc-band-dash" aria-hidden="true"></span></div></div>');
+  const js = ['src/front-head.js', 'src/band-fit.js'].concat(script ? [script] : [])
     .map((f) => `<script>\n${slimJs(fs.readFileSync(path.join(__dirname, f), 'utf8'))}\n</script>`).join('\n');
-  return renderPageShell({ currentKey, title, description, preMain: toFront(contentNameBlock()), bodyHtml: `${band}\n${bodyHtml}`, bodyClass, bare: true, extraScripts: js });
+  return renderPageShell({ currentKey, title, description, preMain: toFront(contentNameBlock()), bodyHtml: `${band}\n${bodyHtml}`, bodyClass, bare: true, party: true, extraScripts: js });
 }
 // THE STORE (2026-10-23 — "I want it to be on thenewcritic.com/store", "I want the store to have a charcoal
 // background"): About's page — the front page's name and band over it — on the dark ground whatever the reader's
