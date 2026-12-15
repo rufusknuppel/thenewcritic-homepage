@@ -309,7 +309,7 @@ const NAME_BIRD = (() => {
 const NAME_SP = 1.2;
 // (the bird 5% taller than the capitals, then another 5% (1.05²), centred on them, its width counted at the same — "Make bird 5% bigger", "Another 5%", 2026-12-02)
 // The party's registration link, the bottom banner's "Register for our party" and the flyer over the front page alike
-// ("Should direct you to the same link as registering for the party", 2026-12-14); the event's own Luma page still to come
+// ("Should direct you to the same link as registering for the party", 2026-12-14): the event's own Luma page
 const PARTY_URL = 'https://luma.com/flzq340j'; // (the party's Luma page — "update luma link with this", 2026-12-15)
 const BIRD_K = 0.928; // (0.9 of the letters as they print, their ink 1.03 of the em — "Increase to 90%"; 85% before, "Actually make it 85%"; three quarters at first — "Make the medallion in the top and footer wordmark 75% the size of the
 // letters. Don't do this in top band", 2026-12-14; the band's medallion keeps its 1.1025, src/tri-fit.js; style.css)
