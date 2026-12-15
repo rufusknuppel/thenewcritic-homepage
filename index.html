@@ -44,11 +44,11 @@
 </script>
 <meta name="theme-color" content="#FDFDFB">
 <title>The New Critic</title>
-<meta name="description" content="The Young American Magazine. Criticism, essays, and conversation from the most urgent writers of our generation.">
+<meta name="description" content="The Young American Magazine">
 <meta property="og:site_name" content="The New Critic">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The New Critic — The Young American Magazine">
-<meta property="og:description" content="The Young American Magazine. Criticism, essays, and conversation from the most urgent writers of our generation.">
+<meta property="og:description" content="The Young American Magazine">
 <meta property="og:url" content="https://thenewcritic.com/">
 <meta property="og:image" content="https://substackcdn.com/image/fetch/$s_!xVGb!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F86d20636-17dc-43ca-9b3e-53ceb2bc34d6_4750x3400.jpeg">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=d099b76f">
+<link rel="stylesheet" href="style.css?v=64f7be8d">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -13660,9 +13660,10 @@ window.ncOpenH = function () {
     var band = document.querySelector('main.has-mega .op-band');
     var tg = band && band.querySelector(':scope > a.rail-tlm'), nv = band && band.querySelector('.rail-top__nav'), sc = band && band.querySelector(':scope > nav.op-secs');
     if (!tg || !nv || !sc || innerWidth < 1024) return;
-    var nr = nv.getBoundingClientRect().right - (parseFloat(getComputedStyle(nv).translate) || 0), sl = sc.getBoundingClientRect().left;
-    var x = Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px';
-    if (band.style.getPropertyValue('--tlm-x') !== x) band.style.setProperty('--tlm-x', x);
+    var rest = (window.pageYOffset || 0) <= 0;
+    var nr = rest ? nv.getBoundingClientRect().right - (parseFloat(getComputedStyle(nv).translate) || 0) : 0, sl = rest ? sc.getBoundingClientRect().left : 0;
+    var x = rest ? Math.round((nr + sl) / 2 - band.getBoundingClientRect().left) + 'px' : band.style.getPropertyValue('--tlm-x');
+    if (rest && band.style.getPropertyValue('--tlm-x') !== x) band.style.setProperty('--tlm-x', x);
     var bw = band.getBoundingClientRect().width, ni = parseFloat(band.style.getPropertyValue('--nav-in'));
     var tgl = band.querySelector('.rail-top__nav--tag'), tgw = tgl ? tgl.getBoundingClientRect().width : 0;
     var xp = ni ? Math.round((ni + (tgw ? 27 + tgw : 0) + bw - 27 - sc.getBoundingClientRect().width) / 2) + 'px' : x;
@@ -13670,6 +13671,7 @@ window.ncOpenH = function () {
     var rb = band.querySelector(':scope > a.op-tnc svg');
     var rh = rb ? rb.getBoundingClientRect().height * 1.1025 : 0;
     if (rh) { var bs = (Math.round(rh * 2) / 2) + 'px'; if (band.style.getPropertyValue('--tlm-bird') !== bs) band.style.setProperty('--tlm-bird', bs); }
+    if (!rest) return;
     var tw = tg.firstElementChild ? tg.firstElementChild.getBoundingClientRect().width : 0;
     var tight = sl - nr < tw + 54;
     if (tight !== tg.classList.contains('tlm-tight')) tg.classList.toggle('tlm-tight', tight);
@@ -13718,7 +13720,9 @@ window.ncOpenH = function () {
     });
   })();
   var same = function () {
-    var ts = [].filter.call(list.querySelectorAll('.tri--postscript a.tri-title, .tri--contra a.tri-title'), function (t) { return t.offsetWidth; });
+    var one = innerWidth < 700;
+    list.classList.toggle('tri-list--one-fs', one);
+    var ts = [].filter.call(list.querySelectorAll(one ? '.tri--postscript a.tri-title, .tri--contra a.tri-title, .tri--essay a.tri-title' : '.tri--postscript a.tri-title, .tri--contra a.tri-title'), function (t) { return t.offsetWidth; });
     if (list.style.getPropertyValue('--pc-fs')) list.style.removeProperty('--pc-fs');
     var m = Infinity;
     ts.forEach(function (t) { var f = parseFloat(getComputedStyle(t).fontSize); if (f < m) m = f; });
@@ -13755,7 +13759,7 @@ window.ncOpenH = function () {
   };
   var run = function () { meta(); span(); same(); evenC(); trim(); seat(); tlm(); stem(); mid(); label(); faces(); medSmall(); };
   var midT = false;
-  addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; mid(); label(); }); } }, { passive: true });
+  addEventListener('scroll', function () { if (!midT) { midT = true; requestAnimationFrame(function () { midT = false; if ((window.pageYOffset || 0) <= 0) mid(); label(); }); } }, { passive: true });
   if (window.matchMedia && matchMedia('(hover: hover)').matches) {
     var veil = document.createElement('div'), veilT = 0;
     veil.className = 'nc-scroll-veil'; veil.hidden = true; veil.setAttribute('aria-hidden', 'true');
