@@ -43,7 +43,10 @@ window.ncSubW = window.ncSubW || function (nav) {
   var lay = function () {
     if (!main || !band || !cn) return;
     // (the band alone at the head since, the big name unseen and kept only to read its measures from: "On archive/store/about, should only be top nav band, remove the big wordmark at the top", 2026-11-05; style.css THE BAND ALONE AT THE HEAD)
-    var h = window.innerWidth >= 1024 && band.offsetHeight ? band.offsetHeight : 0;
+    // (the front page's opening again since, THE NEW CRITIC across the top and the band pinning under it as the page
+    // rises — "Give Archive and About the homepage's full opening?" "Yes, full opening", 2026-12-14: the opening's height
+    // the name's and the band's, --op-s the name's, as latest-rail.js lays the front page's)
+    var h = window.innerWidth >= 1024 && band.offsetHeight ? cn.offsetHeight + band.offsetHeight : 0;
     var mt = h - (main.getBoundingClientRect().top + (window.pageYOffset || 0));
     var ws = cn.querySelectorAll('.content-name__block .tnc-words svg');
     var mids = [].map.call(ws, function (w) { var r = w.getBoundingClientRect(); return (r.left + r.right) / 2; });
@@ -55,7 +58,7 @@ window.ncSubW = window.ncSubW || function (nav) {
     // (the ledger begins on the band's foot, its head pinning under the band)
     de.style.setProperty('--arc-top', Math.max(0, mt).toFixed(1) + 'px');
     de.style.setProperty('--arc-band', band.offsetHeight + 'px');
-    de.style.setProperty('--op-s', '0px');
+    de.style.setProperty('--op-s', (window.innerWidth >= 1024 ? cn.offsetHeight : 0).toFixed(1) + 'px');
     de.style.setProperty('--nc-pinch', cn.offsetHeight.toFixed(1) + 'px');
     ['--opb-the', '--opb-new', '--opb-critic'].forEach(function (v, k) { if (mids[k] != null) band.style.setProperty(v, mids[k].toFixed(1) + 'px'); });
     if (navE && socE && ws[0]) {
