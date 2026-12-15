@@ -4576,6 +4576,8 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   const ctRows = chunk(byDate(contras).slice(0, 6), 3).map((r) => ({ posts: r, band: 'Contra' }));
   psRows.forEach((r) => { r.band = 'Postscript'; });
   if (psRows[1] && ctRows[0]) { const ps2 = psRows[1]; psRows[1] = Object.assign(ctRows[0], { anchor: 'contra' }); ctRows[0] = Object.assign(ps2, { anchor: '' }); }
+  // ("Also swap the third row of the postscripts with the second row of the contras")
+  if (psRows[2] && ctRows[1]) { const ps3 = psRows[2]; psRows[2] = Object.assign(ctRows[1], { anchor: '' }); ctRows[1] = Object.assign(ps3, { anchor: '' }); }
   const midEssays = topEssays.slice(3, 6).map((p) => ({ posts: [p], band: 'Essays' })); // (the third after the last postscript row, before the contras)
   const psMix = psRows.flatMap((r, j) => (midEssays[j] ? [r, midEssays[j]] : [r]));
   // (Curtis Yarvin Jr. and Beyond Pain side by side, a row of two where the first of them stood — "display beyond pain
