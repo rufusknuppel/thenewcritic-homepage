@@ -4570,6 +4570,12 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
   // essays between the postscripts and add a third", 2026-12-02: three postscript rows, an essay between each two, the
   // postscript rows still mirrored by turns; an essay there carries its own section's name to the band)
   const psRows = chunk(byDate(postscripts).slice(0, 6), 2).map((r, j) => ({ posts: r, odd: () => j % 2 === 1, swap: j !== 1 })); // (each row both the same way round, the rows by turns — "Alternate postscripts left right left right then right left right left", 2026-12-02) // (the pictures always in the middle — "And flip the postscripts so their images are always in the middle"; by turns with the outer edges for a while, then "I like postscripts all inner images") // (and the third's — "Also this row") // (the first row's charcoal and cream the other way about — "Switch black/white in this row", 2026-12-02) // (both of a row the same way round, the rows by turns — "Postscripts on same row should be both left/right, left/right")
+  // (the first row of contras where the second row of postscripts stood, and that row of postscripts where the contras
+  // began — "Swap the first row of the contras with the second row of the postscripts", 2026-12-14: each row keeps its
+  // own section's name for the band, and the sections' anchors go with their first rows, wherever they now stand)
+  const ctRows = chunk(byDate(contras).slice(0, 6), 3).map((r) => ({ posts: r, band: 'Contra' }));
+  psRows.forEach((r) => { r.band = 'Postscript'; });
+  if (psRows[1] && ctRows[0]) { const ps2 = psRows[1]; psRows[1] = Object.assign(ctRows[0], { anchor: 'contra' }); ctRows[0] = Object.assign(ps2, { anchor: '' }); }
   const midEssays = topEssays.slice(3, 6).map((p) => ({ posts: [p], band: 'Essays' })); // (the third after the last postscript row, before the contras)
   const psMix = psRows.flatMap((r, j) => (midEssays[j] ? [r, midEssays[j]] : [r]));
   // (Curtis Yarvin Jr. and Beyond Pain side by side, a row of two where the first of them stood — "display beyond pain
@@ -4587,7 +4593,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     { key: 'latest', band: 'Essays', rows: topEssays.slice(0, 3).map((p, j) => ({ posts: [p], band: j === 0 ? 'The Latest' : 'Essays' })) },
     { key: 'postscript', band: 'Postscript', rows: psMix },
     // (the sixth essay between the contras' two rows — "Add another essay between contra rows", 2026-12-02)
-    { key: 'contra', band: 'Contra', rows: chunk(byDate(contras).slice(0, 6), 3).map((r) => ({ posts: r })).flatMap((r, j) => (j === 0 && topEssays[6] ? [r, { posts: [topEssays[6]], band: 'Essays' }] : [r])) }, // (two rows since — "Add a second row of contras")
+    { key: 'contra', band: 'Contra', rows: ctRows.flatMap((r, j) => (j === 0 && topEssays[6] ? [r, { posts: [topEssays[6]], band: 'Essays' }] : [r])) }, // (two rows since — "Add a second row of contras")
     { key: 'picks', band: 'Editors’ Picks', rows: pickPairs(pickRows.flat().filter((p) => !topEssays.includes(p))) },
   ].filter((g) => g.rows.length);
   let triI = 0, triSolo = 0;
@@ -4602,7 +4608,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // (a post alone in its row turns by its own count, picture left then right down the page, whatever rows of two
     // and three stand between — "Why is safe at slutcon not flipped", 2026-12-09: the side came from every post's
     // running number, the rows' posts counted in, so Coxon Day, Safe at SlutCon and p(doom) all stood the same way)
-    const arts = row.map((p, m) => triArt(p, triI++, j === 0 && m === 0 ? g.key : '', r.odd ? r.odd(m) : (row.length === 1 ? triSolo++ % 2 === 0 : undefined), !!r.swap, nextToRow && kindOf(p) === 'essay'));
+    const arts = row.map((p, m) => triArt(p, triI++, m === 0 ? (r.anchor !== undefined ? r.anchor : (j === 0 ? g.key : '')) : '', r.odd ? r.odd(m) : (row.length === 1 ? triSolo++ % 2 === 0 : undefined), !!r.swap, nextToRow && kindOf(p) === 'essay'));
     const band = ` data-band="${escapeHtml(r.band || g.band)}"`;
     return row.length > 1
       ? `<div class="tri-row tri-row--${row.length}"${band}>${arts.join('\n')}</div>`
