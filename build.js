@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Every date the build writes is New York's, wherever it runs — the Rebuild Action runs in UTC, where a post published
 // in the evening fell on the next day ("fix the dates to match est time zone", 2026-12-15). Set before any Date is made.
+// (the page rewrites the posts' dates in the reader's own zone since — renderLocalDatesScript; these are what stands
+// before it runs and without it)
 process.env.TZ = 'America/New_York';
 // Builds a static homepage for The New Critic from its Substack RSS feed,
 // styled to match the existing thenewcritic.com brand (same nav, hero,
@@ -3305,7 +3307,7 @@ function renderCard(post, { dekLength = 110, eager = false, kicker = '' } = {}) 
           <a class="duo-essays-btn card-category-btn pc pc-left" href="archive.html">The Latest</a>
           ${artBoxHtml(post)}${readNowHtml}
         </div>`;
-  const imageHtml = `<span class="card-image-frame"><a class="card-image-link" href="${escapeHtml(post.link)}" data-on="${arcIndexDate(post)}" data-sec="${escapeHtml(SECTION_BY_LINK.get(post.link) || '')}" rel="noopener">
+  const imageHtml = `<span class="card-image-frame"><a class="card-image-link" href="${escapeHtml(post.link)}" data-on="${arcIndexDate(post)}"${tsAttr(post)} data-sec="${escapeHtml(SECTION_BY_LINK.get(post.link) || '')}" rel="noopener">
         ${post.image ? `<img class="card-image" src="${escapeHtml(post.image)}" alt=""${focalStyle(post)} ${imgAttrs}>` : '<span class="card-image card-image--blank"></span>'}
       </a></span>`;
 
@@ -3597,7 +3599,7 @@ function renderDuoHalf(post, { tag, btnLabel, btnHref, sectionBtn = true, showAr
   // title facing from a centred column on the left (the CSS pins the
   // strip over the right column; the markup is one shared path).
   return `<div class="duo-half${halfClass ? ` ${halfClass}` : ''}${sectionClass}">
-        <span class="card-image-frame duo-card-image"><a class="card-image-link" href="${escapeHtml(post.link)}" data-on="${arcIndexDate(post)}" data-sec="${escapeHtml(SECTION_BY_LINK.get(post.link) || '')}" rel="noopener">
+        <span class="card-image-frame duo-card-image"><a class="card-image-link" href="${escapeHtml(post.link)}" data-on="${arcIndexDate(post)}"${tsAttr(post)} data-sec="${escapeHtml(SECTION_BY_LINK.get(post.link) || '')}" rel="noopener">
           ${post.image ? `<img class="card-image" ${coverSrcAttrs(post.image, halfClass.includes('duo-half--wide') ? COVER_SIZES.wide : COVER_SIZES.cell)} alt=""${focalStyle(post)} loading="eager" fetchpriority="low" decoding="async">` : '<span class="card-image card-image--blank"></span>'}
         </a></span>
         <div class="duo-panel">
@@ -4552,7 +4554,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // 489-wide file stretched over 732)
     const k = kindOf(p);
     return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${/\/p\/freak-show(?:[/?#]|$)/.test(p.link || '') ? ' tri--half' : ''}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-lw:${triLongestWord(p.title || '')};--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
-    <div class="tri-head"><a class="tri-title" href="${href}">${triTitleHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${p.kicker ? `<p class="tri-by tri-by--kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${sec || on ? `<p class="tri-by tri-by--sec">${sec ? `<a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a>` : ''}${sec && on ? '<span class="tri-by__dot" aria-hidden="true"> · </span>' : ''}${on ? `<span class="tri-by__when"><a href="${escapeHtml(archiveHref(p, 'date'))}">${escapeHtml(on)}</a></span>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
+    <div class="tri-head"><a class="tri-title" href="${href}">${triTitleHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${p.kicker ? `<p class="tri-by tri-by--kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${sec || on ? `<p class="tri-by tri-by--sec">${sec ? `<a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a>` : ''}${sec && on ? '<span class="tri-by__dot" aria-hidden="true"> · </span>' : ''}${on ? `<span class="tri-by__when"><a href="${escapeHtml(archiveHref(p, 'date'))}"${tsAttr(p)}>${escapeHtml(on)}</a></span>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t, j) => `<p>${j ? emHtml(t) : triLeadCaps(t)}</p>`).join('')}</div>
     <div class="tri-mover"><a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 66vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}${kindOf(p) === 'postscript' && p.head ? ` data-face="${(+p.head[0]).toFixed(3)} ${(+p.head[1]).toFixed(3)}"` : ''}>` : ''}</a><button class="tri-arrow" type="button" aria-expanded="false" aria-controls="tri-body-${i}" aria-label="Read the opening"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.25 3.5 5.75 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
@@ -4868,6 +4870,7 @@ ${duoHtml}
        renderColophonBand.) -->
 ${renderMarginalia()}
 </main>
+${renderLocalDatesScript()}
 ${siteFooter()}
 <!-- THE PARTY BANNER, AT THE PAGE'S END since "Move top banner to the bottom of site" (2026-12-02 — "Add a 54px teal banner to the top of the site that says in Neue: Register for our
      party on January 9th in New York!"): style.css THE PARTY BANNER -->
@@ -5847,6 +5850,7 @@ ${preMain}
 <main id="main">
 ${bodyHtml}
 </main>
+${renderLocalDatesScript()}
 ${siteFooter()}
 ${party ? `${partyBannerHtml()}\n${partyFlyerHtml(false)}` : ''}
 
@@ -6461,6 +6465,18 @@ function arcIndexDate(p) {
   const d = p.date;
   return d && !isNaN(d.getTime()) ? `${d.getMonth() + 1}.${d.getDate()}.${String(d.getFullYear()).slice(-2)}` : '';
 }
+// (the post's moment itself beside its date, so the page can write the date in the reader's own time zone — "Actually use
+// the dates wherever the time zone the user is in", 2026-12-15; renderLocalDatesScript. The build's M.D.YY, New York's,
+// stands till then and for a reader with no script)
+function tsAttr(p) {
+  const d = p.date;
+  return d && !isNaN(d.getTime()) ? ` data-ts="${d.toISOString()}"` : '';
+}
+function renderLocalDatesScript() {
+  return `<script>(function(){var f=function(d){return (d.getMonth()+1)+'.'+d.getDate()+'.'+String(d.getFullYear()).slice(-2);};`
+    + `[].forEach.call(document.querySelectorAll('[data-ts]'),function(e){var d=new Date(e.getAttribute('data-ts'));if(isNaN(d.getTime()))return;var t=f(d);`
+    + `if(e.hasAttribute('data-on')){if(e.getAttribute('data-on')!==t)e.setAttribute('data-on',t);}else if(e.textContent!==t)e.textContent=t;});})();</script>`;
+}
 // (the index's section for a post — its own, but the paper's criticism of itself stands with the Editors: "Move The New
 // Critic's Criticism to editors", 2026-10-23)
 // (the index's tags for the Contras the feed leaves untagged — "Depleted Shells is Art, and McNally the Younger is Food",
@@ -6504,7 +6520,7 @@ function renderArchiveIndexSection(key, label, posts) {
       + (subj ? `<span class="arc-ix-by arc-ix-by--subj">${subj}</span>` : '')
       + `<span class="arc-ix-by${subj ? ' arc-ix-by--writer' : ''}">${escapeHtml(p.author || '')}</span>`
       + `<span class="arc-ix-title">${rest && !subj ? `<span class="arc-ix-subj">${rest}</span><span class="arc-ix-ttl">${escapeHtml(p.title)}</span>` : escapeHtml(p.title)}</span>`
-      + `<span class="arc-ix-on">${arcIndexDate(p)}</span></a>`;
+      + `<span class="arc-ix-on"${tsAttr(p)}>${arcIndexDate(p)}</span></a>`;
   };
   return `<section class="arc-ix-sec arc-ix-sec--${key}" data-section="${key}" aria-label="${label}">
       <h2 class="arc-ix-sec__name">${label}</h2>
