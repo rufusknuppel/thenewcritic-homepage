@@ -37216,3 +37216,8 @@ html:not(#nc-ap0):not(#nc-ap1):not(#nc-ap2):not(#nc-ap3):not(#nc-ap4):not(#nc-ap
   text-align: justify !important; hyphens: auto !important; -webkit-hyphens: auto !important;
 }
 html:not(#nc-ap0):not(#nc-ap1):not(#nc-ap2):not(#nc-ap3):not(#nc-ap4):not(#nc-ap5):not(#nc-ap6):not(#nc-ap7):not(#nc-ap8):not(#nc-ap9):not(#nc-ap10):not(#nc-ap11):not(#nc-ap12):not(#nc-ap13):not(#nc-ap14):not(#nc-ap15):not(#nc-ap16):not(#nc-ap17):not(#nc-ap18):not(#nc-ap19):not(#nc-ap20):not(#nc-ap21):not(#nc-ap22):not(#nc-ap23):not(#nc-ap24):not(#nc-ap25):not(#nc-ap26):not(#nc-ap27):not(#nc-ap28):not(#nc-ap29):not(#nc-ap30):not(#nc-ap31):not(#nc-ap32):not(#nc-ap33) body.archive-page .arc-peek .arc-peek__p + .arc-peek__p{ margin-top: 19px !important; }
+
+/* THE PREVIEW COLUMN THE BODY TEXT ALONE (2026-12-15 — "Want the body text to be the only thing in that side column"):
+   the writer, date and dek over the preview are not shown; src/archive.js still fills them and measures the head as 0,
+   so the paragraphs take the column's whole room. */
+html:not(#nc-ph0):not(#nc-ph1):not(#nc-ph2):not(#nc-ph3):not(#nc-ph4):not(#nc-ph5):not(#nc-ph6):not(#nc-ph7):not(#nc-ph8):not(#nc-ph9):not(#nc-ph10):not(#nc-ph11):not(#nc-ph12):not(#nc-ph13):not(#nc-ph14):not(#nc-ph15):not(#nc-ph16):not(#nc-ph17):not(#nc-ph18):not(#nc-ph19):not(#nc-ph20):not(#nc-ph21):not(#nc-ph22):not(#nc-ph23):not(#nc-ph24):not(#nc-ph25):not(#nc-ph26):not(#nc-ph27):not(#nc-ph28):not(#nc-ph29):not(#nc-ph30):not(#nc-ph31):not(#nc-ph32):not(#nc-ph33) body.archive-page .arc-peek > .arc-peek__head{ display: none !important; }

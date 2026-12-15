@@ -356,7 +356,9 @@
       peek.style.setProperty('--peek-nudge', '0px');
       var firstP = peekBody.firstElementChild, lastP = peekBody.lastElementChild;
       if (!firstP) return;
-      var by = peekHead.firstElementChild;
+      // (the head's writer only where the head is shown — it is not since "Want the body text to be the only thing in that
+      // side column", 2026-12-15, and a hidden one measured at the window's top had sent the opening down the column)
+      var by = peekHead.getClientRects().length ? peekHead.firstElementChild : null;
       // (from the opening's first line's tallest letters to its last line's deepest — the title, that stood over it,
       // gone: "remove title from the body preview", 2026-10-24; Read on, under it, before)
       var top = by ? baseOf(by, false) - inkOf(by, by.textContent.toUpperCase()).actualBoundingBoxAscent
