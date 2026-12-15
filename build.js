@@ -4796,10 +4796,10 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
 ${resizeHushScript()}
 <meta name="theme-color" content="#FDFDFB">
 <title>${escapeHtml(SITE_NAME)}</title>
-<meta name="description" content="${escapeHtml(SITE_TAGLINE)}. Criticism, essays, and conversation from the most urgent writers of our generation.">
+<meta name="description" content="${escapeHtml(SITE_TAGLINE)}">
 ${ogTags({
     title: `${SITE_NAME} \u2014 ${SITE_TAGLINE}`,
-    description: `${SITE_TAGLINE}. Criticism, essays, and conversation from the most urgent writers of our generation.`,
+    description: SITE_TAGLINE, // (the tagline alone in a link's preview — "Remove the tagline that isn't the tagline from links", 2026-12-15)
     pagePath: '/',
     image: lead?.image,
   })}
