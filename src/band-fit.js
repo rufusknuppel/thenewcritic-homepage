@@ -80,6 +80,20 @@
   // sliding it, and its reads each frame forced the page's styles through between the scroll's frames)
   addEventListener('scroll', function () { if (!midT && (window.pageYOffset || 0) <= 0) { midT = true; requestAnimationFrame(function () { midT = false; mid(); }); } }, { passive: true });
   run();
+  // (the page opened at the band, the big name scrolled up out of sight above it and still there to scroll back to —
+  // "On archive and about, start with just the top band", 2026-12-16: the scroll set once the opening's been measured at
+  // the top, again at load while the reader hasn't moved, never over a #link, a way back, or the store)
+  var atBand = function () {
+    if (location.hash || document.body.classList.contains('store-page')) return;
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type === 'back_forward') return;
+    var s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--op-s')) || 0;
+    if (s > 0 && (window.pageYOffset || 0) < s) scrollTo(0, s);
+  };
+  var moved = false, still = function () { moved = true; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { addEventListener(e, still, { once: true, passive: true }); });
+  atBand();
+  addEventListener('load', function () { if (!moved) atBand(); });
   addEventListener('load', run);
   addEventListener('newcritic:fitdone', run);
   addEventListener('newcritic:lay', function () { setTimeout(run, 0); });
