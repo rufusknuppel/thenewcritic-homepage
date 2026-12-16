@@ -151,13 +151,10 @@
   // head still stands over them (before they pin) their middles hang below the window's room; lifted half the head's
   // height still showing, the search stands on the middle of what is seen, and settle home as they pin
   // (style.css THE SIDE COLUMNS LIFTED)
-  var lift = function () {
-    var cut = arcMain.getBoundingClientRect().top - (parseFloat(getComputedStyle(de).getPropertyValue('--arc-band')) || bandH());
-    arcMain.style.setProperty('--arc-lift', Math.max(0, cut / 2).toFixed(1) + 'px');
-  };
-  lift();
-  addEventListener('scroll', lift, { passive: true });
-  addEventListener('resize', lift);
+  // (no longer lifted since: the page opens at the band, and lifted as the big name came back in over them the columns'
+  // tops slid under it — "I just want the content of the columns to stay in place and not scroll under the top when the
+  // top wordmark is revealed", 2026-12-16: the columns now come down with the page, as the list does)
+  arcMain.style.setProperty('--arc-lift', '0px');
 
   // THE ESSAYS' WRITERS (2026-10-24 — "When someone clicks the name of the author should be a filter on the search
   // function"): a writer pressed puts the name in the search, as typed, and the index narrows to them; pressed again,
