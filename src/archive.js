@@ -391,9 +391,13 @@
       // (the room always the opening view's — the window under the whole head, at the page's top — however far down the
       // page the hand is: "have the body text preview only be as tall as the opening viewport allows", 2026-10-24)
       var band0 = parseFloat(getComputedStyle(de).getPropertyValue('--arc-band')) || bandH();
-      var head0 = Math.max(0, arcMain.getBoundingClientRect().top + window.pageYOffset - band0);
+      // (less the big name's height, --op-s, since the page opens scrolled past it to the band — "On archive and about,
+      // start with just the top band", then "have body text fill the side column in the same way it does on the homepage",
+      // 2026-12-16: the room the name had taken left the column's top and foot empty)
+      var opS = parseFloat(getComputedStyle(de).getPropertyValue('--op-s')) || 0;
+      var head0 = Math.max(0, arcMain.getBoundingClientRect().top + window.pageYOffset - band0 - opS);
       var pcs = getComputedStyle(peek), pad = (parseFloat(pcs.paddingTop) || 0) + (parseFloat(pcs.paddingBottom) || 0);
-      var hcs = getComputedStyle(peekHead), hH = peekHead.getBoundingClientRect().height + (parseFloat(hcs.marginTop) || 0) + (parseFloat(hcs.marginBottom) || 0);
+      var hcs = getComputedStyle(peekHead), hH = !peekHead.getClientRects().length ? 0 : peekHead.getBoundingClientRect().height + (parseFloat(hcs.marginTop) || 0) + (parseFloat(hcs.marginBottom) || 0); // (none for a hidden head, whose margins still read)
       peekBody.style.maxHeight = Math.max(0, peek.clientHeight - pad - head0 - hH) + 'px';
       fitPeek();
       peekBody.style.maxHeight = '';

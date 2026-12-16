@@ -6533,7 +6533,7 @@ function archivePeekJson(posts) {
   // THE POST'S OPENING IN THE RIGHT COLUMN (2026-10-24 — "On hover, I want the right column to fill with a body text
   // preview of the post, set 54px from top bottom and sides"; the date out of it since — "Remove the date from the
   // preview column"): each post's opening paragraphs, the front page's preview (previewParagraphs, else the feed's preview),
-  // enough to fill the tallest column (about 2000 letters, the paragraph that crosses it kept whole for the clamp to cut),
+  // enough to fill the tallest column (about 4000 letters since "have body text fill the side column", 2026-12-16; the paragraph that crosses it kept whole for the clamp to cut),
   // written beside the page as archive-peek.json and fetched by src/archive.js once the page is in, so the page itself
   // stays light
   const peek = {};
@@ -6543,7 +6543,7 @@ function archivePeekJson(posts) {
     let n = 0;
     // (the opening's first three words in capitals, as the front page's body text has them — "Update side column with
     // body text to show like body text on homepage", 2026-12-15: triLeadCaps)
-    for (const t of paras) { if (n >= 2000) break; keep.push(keep.length ? emHtml(t) : triLeadCaps(t)); n += t.length; }
+    for (const t of paras) { if (n >= 4000) break; keep.push(keep.length ? emHtml(t) : triLeadCaps(t)); n += t.length; }
     // (and its dek, as the front page's cards set it, under the author and date — "Add the dek under the meta too", 2026-11-06)
     const sub = (p.subtitle || '').trim();
     const dek = !sub ? '' : arcIndexSection(p) === 'contra' ? contraWorkDek(capDek(sub)) : escapeHtml(capDek(sub));
