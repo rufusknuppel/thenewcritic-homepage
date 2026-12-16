@@ -36,9 +36,21 @@
 //             CSS background-position, e.g. '50% 52.5%'
 
 module.exports = {
+  'how-should-a-brown-woman-writer-be': {
+    // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
+    kicker: 'Identity Arts',
+  },
+  'good-game-well-played': {
+    // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
+    kicker: 'Legends of League',
+  },
+  'coxon-day': {
+    // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
+    kicker: 'Doomer Paradise',
+  },
   'big-time-college-football': {
     // ("Use 'Sporting Memories' for kicker of College football post", 2026-12-02)
-    kicker: 'Sporting Memories',
+    kicker: 'Field of Dreams',
   },
   // (the paper above and below the drawing cropped out of the frame —
   // "Zoom to remove white border from most recent post", 2026-10-28: the
@@ -46,7 +58,7 @@ module.exports = {
   // clears both edges by ~2% of the box)
   'city-of-magnificent-intentions': {
     // ("Use 'Train the Swamp' as the kicker for The City of Magnificent intentions", 2026-10-28)
-    kicker: 'Train the Swamp',
+    kicker: 'Running Up That Hill',
     boxZoom: 1.18,
     boxPos: '50% 47%',
   },
@@ -55,7 +67,7 @@ module.exports = {
   // visible in the frame", 2026-10-14: the drawing stands from rows 80
   // to 830 of the scan's 912)
   'mcnally-the-younger': {
-    kicker: 'Restaurants', // (the contras' kickers the form reviewed — "Add kickers to contras", 2026-12-14)
+    kicker: 'Food', // (the contras' kickers the form reviewed — "Add kickers to contras", 2026-12-14)
     boxZoom: 1.24,
     boxPos: '50% 49%',
   },
@@ -63,6 +75,8 @@ module.exports = {
   // "Remove outline from most recent post, like the george mcnally",
   // 2026-11-04: the drawing stands from rows 34 to 564 of the scan's 608)
   'the-puri-teens': {
+    // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
+    kicker: 'The Virgin Generation',
     // (THE over PURI-TEENS, the hyphenated word kept whole on its own line — "I want the puriteens to be The/Puri-Teens", 2026-12-13)
     title: 'The\nPuri-Teens',
     boxZoom: 1.16,
@@ -80,10 +94,10 @@ module.exports = {
   // Middle School' ... I like the current MrBeast 'Becoming a Journalist'
   // 'The Law School Elite'")
   'safe-at-slutcon': {
-    kicker: 'Seduction Camp',
+    kicker: 'Flirt Camp',
   },
   'long-covid': {
-    kicker: 'Who’s Still Masking?',
+    kicker: 'The Permanent Pandemic',
     // (the paper above and below the drawing cropped out of the frame, as
     // McNally's — "Do the same with Long Covid", 2026-10-14: the drawing
     // stands from rows 58 to 830 of the scan's 898)
@@ -91,14 +105,14 @@ module.exports = {
     boxPos: '50% 46%',
   },
   'high-school-or-claude': {
-    kicker: 'AI in 8th Grade',
+    kicker: '8th Grade Inference',
     // the dek reads "Postscript No. 24 | 14-year-old Eli Goldfine on
     // self-educating through AI"; the card says the name alone
     byline: 'Eli Goldfine',
     psName: 'Eli Goldfine',
   },
   'manifest-man': {
-    kicker: 'Rationalist Workshop',
+    kicker: 'Market Makers',
   },
   'change-my-mind': {
     kicker: 'Political Betrayal',
@@ -134,7 +148,7 @@ module.exports = {
     author: 'Tessa Augsberger',
   },
   'the-blackpill': {
-    kicker: 'Internet Terrorism',
+    kicker: 'Internet Terrorists',
     author: 'Jacob Zucker',
   },
   'terms-of-service': {
@@ -244,7 +258,7 @@ module.exports = {
     author: 'Isabel Mehta',
   },
   'monitoring-the-monitoring': {
-    kicker: 'Polymarket Pub',
+    kicker: 'Prediction Market Pub',
     author: 'Will Diana',
   },
   'the-new-critic-secession': {
@@ -260,7 +274,7 @@ module.exports = {
     author: 'Josie Barboriak',
   },
   'naked-journalism': {
-    kicker: 'Covering College',
+    kicker: 'The Journalist and the Student Murderer',
     author: 'Charlotte Hampton, Sarah Miller',
   },
   'chasing-the-story': {
@@ -272,7 +286,7 @@ module.exports = {
     author: 'The New Critic',
   },
   'the-manifesto-is-dead-the-manifesto': {
-    kicker: 'Imperative Prose',
+    kicker: 'The Literary Imperative',
     author: 'Cathy Li',
   },
   'the-manifesto-with-no-name': {
@@ -444,7 +458,7 @@ module.exports = {
     author: 'Rufus Knuppel',
   },
   'the-striver-class': {
-    kicker: 'The Law School Elite',
+    kicker: 'Lawyer Up',
   },
   'mrbeast-slop-auteur': {
     kicker: 'The Art of YouTube',
@@ -455,7 +469,7 @@ module.exports = {
     zoom: 1.05,
   },
   'jasmine-suns-project-of-self-transformation': {
-    kicker: 'Becoming a Tech Journalist',
+    kicker: 'Founder Mindset',
     // (her name, not the dek's "The tech reporter" — "have the tech reporter say Jasmine Sun on the homepage", 2026-10-24)
     psName: 'Jasmine Sun',
     byline: 'Jasmine Sun',
