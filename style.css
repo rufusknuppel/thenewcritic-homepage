@@ -37279,4 +37279,9 @@ html:not(#nc-us0):not(#nc-us1):not(#nc-us2):not(#nc-us3):not(#nc-us4):not(#nc-us
   html:not(#nc-pm0):not(#nc-pm1):not(#nc-pm2):not(#nc-pm3):not(#nc-pm4):not(#nc-pm5):not(#nc-pm6):not(#nc-pm7):not(#nc-pm8):not(#nc-pm9):not(#nc-pm10):not(#nc-pm11):not(#nc-pm12):not(#nc-pm13):not(#nc-pm14):not(#nc-pm15):not(#nc-pm16):not(#nc-pm17):not(#nc-pm18):not(#nc-pm19):not(#nc-pm20):not(#nc-pm21):not(#nc-pm22):not(#nc-pm23):not(#nc-pm24):not(#nc-pm25):not(#nc-pm26):not(#nc-pm27):not(#nc-pm28):not(#nc-pm29) body.archive-page .arc.arc--index .arc-main > .arc-peek{
     padding: 40.5px calc(var(--arc-out, 27px) + 40.5px) 40.5px calc(var(--arc-gut, 13.5px) + 40.5px) !important;
   }
+  /* (and the search on the middle of its own cream, 40.5 in from each side as the peek — "Make sure search is centered
+     too": the cream 27 in at its left and 13.5 at its right had set it 6.75 left of the middle) */
+  html:not(#nc-pm0):not(#nc-pm1):not(#nc-pm2):not(#nc-pm3):not(#nc-pm4):not(#nc-pm5):not(#nc-pm6):not(#nc-pm7):not(#nc-pm8):not(#nc-pm9):not(#nc-pm10):not(#nc-pm11):not(#nc-pm12):not(#nc-pm13):not(#nc-pm14):not(#nc-pm15):not(#nc-pm16):not(#nc-pm17):not(#nc-pm18):not(#nc-pm19):not(#nc-pm20):not(#nc-pm21):not(#nc-pm22):not(#nc-pm23):not(#nc-pm24):not(#nc-pm25):not(#nc-pm26):not(#nc-pm27):not(#nc-pm28):not(#nc-pm29) body.archive-page .arc.arc--index .arc-main > .arc-find-row{
+    padding-left: calc(var(--arc-out, 27px) + 40.5px) !important; padding-right: calc(var(--arc-gut, 13.5px) + 40.5px) !important;
+  }
 }
