@@ -261,7 +261,7 @@
     if (!r.classList.contains('is-open')) return;
     r.classList.remove('is-open'); r.classList.add('is-closing');
     clearTimeout(r.__shutT);
-    r.__shutT = setTimeout(function () { r.classList.remove('is-closing'); }, 320);
+    r.__shutT = setTimeout(function () { r.classList.remove('is-closing'); }, 440);
   };
   var openNow = function (r) {
     if (openItem && openItem !== r) shutItem(openItem);
