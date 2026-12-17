@@ -6621,7 +6621,11 @@ function renderArchivePage(posts) {
     + `<ul class="arc-who__list">${writers.map((n) => `<li><button class="arc-who__w" type="button" data-name="${escapeHtml(n)}">${escapeHtml(n)}</button></li>`).join('')}</ul></nav>`;
   const used = new Set(posts.flatMap((p) => kickerCategories(p.kicker)));
   const cats = ARC_CATEGORIES.filter((c) => used.has(c.toLowerCase()));
-  const catsHtml = !cats.length ? '' : `<nav class="arc-cats" aria-label="Categories"><ul class="arc-cats__list">${cats.map((c) => `<li><a class="arc-cat" href="#topic=${encodeURIComponent(c.toLowerCase())}" data-kind="topic" data-v="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</a></li>`).join('')}</ul></nav>`;
+  const catsHtml = !cats.length ? '' : `<nav class="arc-cats" aria-label="Categories"><ul class="arc-cats__list">${cats.map((c) => /^editors/i.test(c)
+    // (Editors' Notes among the topics keeps the whole Editors' Notes section, not only the posts its kicker names — six,
+    // not two, 2026-12-17)
+    ? `<li><a class="arc-cat" href="#section=editors" data-kind="section" data-v="editors">${escapeHtml(c)}</a></li>`
+    : `<li><a class="arc-cat" href="#topic=${encodeURIComponent(c.toLowerCase())}" data-kind="topic" data-v="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</a></li>`).join('')}</ul></nav>`;
   // (a line of the sections over the topics for an hour — "Add a line above the topics in search", then "Remove essays,
   // postscript, section from under search", 2026-12-17)
   const peekJson = archivePeekJson(posts);
