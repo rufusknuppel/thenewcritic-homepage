@@ -24,7 +24,8 @@
     return hp;
   };
   var textOf = function (r) {
-    if (r.__t == null) r.__t = [r.getAttribute('data-title'), r.textContent, r.getAttribute('data-author'),
+    // (the meta and dek opened under the hand not searched: build.js .arc-ix-more)
+    if (r.__t == null) r.__t = [r.getAttribute('data-title'), [].map.call(r.querySelectorAll(':scope > :not(.arc-ix-more)'), function (c) { return c.textContent; }).join(' '), r.getAttribute('data-author'),
       r.getAttribute('data-kicker'), r.getAttribute('data-section')].join(' ').replace(/­/g, '').replace(/[‘’]/g, "'").toLowerCase();
     return r.__t;
   };
@@ -139,6 +140,8 @@
   tagAs.forEach(function (t) {
     t.addEventListener('click', function (e) {
       e.preventDefault();
+      // (Writers in the sections' line goes to the writers' list — "Add a line above the topics in search", 2026-12-17)
+      if (t.getAttribute('data-kind') === 'who') { var wl = arc.querySelector('.arc-who'); if (wl) wl.scrollIntoView({ block: 'start' }); return; }
       var hp = readHash(), k = t.getAttribute('data-kind'), v = t.getAttribute('data-v');
       if (hp[k] === v) delete hp[k]; else hp[k] = v;
       delete hp.post; delete hp.sort;
@@ -381,8 +384,8 @@
       // and apply filer in the preview column", 2026-11-06: the names as the byline writes them, capitals and all)
       var byEl = r.querySelector('.arc-ix-by:not(.arc-ix-by--subj)');
       var names = ((byEl && byEl.textContent.trim()) || r.getAttribute('data-author') || '').split(/\s*(?:,|&|\band\b)\s*/).filter(Boolean);
-      peekHead.innerHTML = names.map(function (n) { return '<button type="button" class="arc-peek__by" data-name="' + esc(n).replace(/"/g, '&quot;') + '">' + esc(n) + '</button>'; }).join('') + '<span class="arc-peek__on">' + esc(txt('.arc-ix-on')) + '</span>'
-        + (d.d ? '<span class="arc-peek__dek">' + d.d + '</span>' : '');
+      // (no dek over the opening since — it opens under the title in the middle column: "No dek in body text column", 2026-12-17)
+      peekHead.innerHTML = names.map(function (n) { return '<button type="button" class="arc-peek__by" data-name="' + esc(n).replace(/"/g, '&quot;') + '">' + esc(n) + '</button>'; }).join('') + '<span class="arc-peek__on">' + esc(txt('.arc-ix-on')) + '</span>';
       peekBody.innerHTML = (d.p || d).map(function (h) { return '<p class="arc-peek__p">' + h + '</p>'; }).join('');
       peek.classList.add('is-on');
       // (fitted once, to the room the window shows under the head as it is shown — the column less 54 over and under,

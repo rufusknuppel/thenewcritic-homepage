@@ -6442,7 +6442,8 @@ const LEDGER_FEATURE_SLUGS = {
 // a category pressed keeps the posts whose kicker names it (src/archive.js, #topic=). Only those some post carries
 // are shown, so one joins the list the day a post is given it.
 // (A to Z since — "Order themes alphabetically, group like meta on homepage", 2026-12-17)
-const ARC_CATEGORIES = ['AI', 'Arts', 'Culture', 'Editors’ Notes', 'Encounters', 'Ideas', 'Letters', 'Love', 'Politics', 'School', 'Sex', 'Sports', 'Technology', 'The Internet'];
+// (Editors' Notes out of the topics since, into the sections' line over them — "From the list of topics to the list of sections", 2026-12-17)
+const ARC_CATEGORIES = ['AI', 'Arts', 'Culture', 'Encounters', 'Ideas', 'Letters', 'Love', 'Politics', 'School', 'Sex', 'Sports', 'Technology', 'The Internet'];
 const kickerCategories = (k) => (k || '').split(/\s*&\s*/).map((c) => c.trim().toLowerCase()).filter(Boolean);
 const ARC_SECTIONS = [['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['editors', 'Editors’ Notes']];
 // THE FRONT PAGE'S HEAD ON A PAGE OF ITS OWN (2026-10-22 — the archive's first, then About's, "Redesign the about page in
@@ -6527,6 +6528,11 @@ function arcIndexRest(key, p) {
   if (key === 'contra' && /^contra\s+\S/i.test(p.subtitle || '')) return contraWorkDek(p.subtitle.replace(/^contra\s+/i, ''));
   return '';
 }
+// a post's dek as the front page's cards set it, a contra's the work it answers
+function arcDek(p) {
+  const sub = (p.subtitle || '').trim();
+  return !sub ? '' : arcIndexSection(p) === 'contra' ? contraWorkDek(capDek(sub)) : escapeHtml(capDek(sub));
+}
 function renderArchiveIndexSection(key, label, posts) {
   // (no letters and no A to Z since — "Remove the alphabetical", 2026-10-23: the titles newest first, as the feed has them)
   const mine = posts.filter((p) => arcIndexSection(p) === key);
@@ -6549,7 +6555,11 @@ function renderArchiveIndexSection(key, label, posts) {
       + (subj ? `<span class="arc-ix-by arc-ix-by--subj">${subj}</span>` : '')
       + `<span class="arc-ix-by${subj ? ' arc-ix-by--writer' : ''}">${escapeHtml(p.author || '')}</span>`
       + `<span class="arc-ix-title">${rest && !subj ? `<span class="arc-ix-subj">${rest}</span><span class="arc-ix-ttl">${escapeHtml(p.title)}</span>` : escapeHtml(p.title)}</span>`
-      + `<span class="arc-ix-on"${tsAttr(p)}>${arcIndexDate(p)}</span></a>`;
+      + `<span class="arc-ix-on"${tsAttr(p)}>${arcIndexDate(p)}</span>`
+      // (its meta and dek opened under the title under the hand — "Hovering a post in the archive middle column should
+      // expand to show its meta and dek. No dek in body text column", 2026-12-17)
+      + `<span class="arc-ix-more" aria-hidden="true"><span class="arc-ix-meta">${escapeHtml(p.author || '')}${p.author ? ' <span class="meta-dot">&middot;</span> ' : ''}<span class="arc-ix-meta__on"${tsAttr(p)}>${arcIndexDate(p)}</span></span>`
+      + `${arcDek(p) ? `<span class="arc-ix-dek">${arcDek(p)}</span>` : ''}</span></a>`;
   };
   return `<section class="arc-ix-sec arc-ix-sec--${key}" data-section="${key}" aria-label="${label}">
       <h2 class="arc-ix-sec__name">${label}</h2>
@@ -6574,9 +6584,8 @@ function archivePeekJson(posts) {
     // body text to show like body text on homepage", 2026-12-15: triLeadCaps)
     for (const t of paras) { if (n >= 4000) break; keep.push(keep.length ? emHtml(t) : triLeadCaps(t)); n += t.length; }
     // (and its dek, as the front page's cards set it, under the author and date — "Add the dek under the meta too", 2026-11-06)
-    const sub = (p.subtitle || '').trim();
-    const dek = !sub ? '' : arcIndexSection(p) === 'contra' ? contraWorkDek(capDek(sub)) : escapeHtml(capDek(sub));
-    peek[slugOf(p.link)] = { d: dek, p: keep };
+    // (no dek since — it opens under the title in the middle column instead: "No dek in body text column", 2026-12-17)
+    peek[slugOf(p.link)] = { p: keep };
   }
   return JSON.stringify(peek);
 }
@@ -6599,11 +6608,16 @@ function renderArchivePage(posts) {
   const writers = [...pieces.keys()];
   const surname = (n) => n.split(/\s+/).pop().toLowerCase();
   writers.sort((x, y) => pieces.get(y) - pieces.get(x) || surname(x).localeCompare(surname(y)) || x.localeCompare(y));
-  const writersHtml = `<nav class="arc-who" aria-label="The writers"><h2 class="arc-ix-sec__name arc-who__name">Writers</h2>`
+  const writersHtml = `<nav class="arc-who" id="writers" aria-label="The writers"><h2 class="arc-ix-sec__name arc-who__name">Writers</h2>`
     + `<ul class="arc-who__list">${writers.map((n) => `<li><button class="arc-who__w" type="button" data-name="${escapeHtml(n)}">${escapeHtml(n)}</button></li>`).join('')}</ul></nav>`;
   const used = new Set(posts.flatMap((p) => kickerCategories(p.kicker)));
   const cats = ARC_CATEGORIES.filter((c) => used.has(c.toLowerCase()));
   const catsHtml = !cats.length ? '' : `<nav class="arc-cats" aria-label="Categories"><ul class="arc-cats__list">${cats.map((c) => `<li><a class="arc-cat" href="#topic=${encodeURIComponent(c.toLowerCase())}" data-kind="topic" data-v="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</a></li>`).join('')}</ul></nav>`;
+  // THE SECTIONS OVER THE TOPICS (2026-12-17 — "Add a line above the topics in search that says Essays, Postscript, Contra,
+  // Editors' Notes, Writers"): each section pressed keeps that section alone, as a card's #section= link does, pressed
+  // again lets it go; Writers takes the reader to the writers' list (src/archive.js)
+  const secsHtml = `<nav class="arc-cats arc-cats--secs" aria-label="Sections"><ul class="arc-cats__list">${ARC_SECTIONS.map(([k, w]) => `<li><a class="arc-cat" href="#section=${k}" data-kind="section" data-v="${k}">${w}</a></li>`).join('')}`
+    + `<li><a class="arc-cat arc-cat--who" href="#writers" data-kind="who">Writers</a></li></ul></nav>`;
   const peekJson = archivePeekJson(posts);
   const peekV = crypto.createHash('sha1').update(peekJson).digest('hex').slice(0, 10);
   // (the page turned over, charcoal from the root down, red since — "I want the background of the archive to charcoal and
@@ -6619,6 +6633,7 @@ function renderArchivePage(posts) {
     <div class="arc-find-row">
       <label class="arc-find"><span class="arc-find__label">Search the archive</span><input class="arc-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></label>
       <button class="arc-clear" type="button" hidden>Clear</button>
+      ${secsHtml}
       ${catsHtml}
     </div>
     <p class="arc-count" aria-live="polite">${posts.length} pieces</p>
