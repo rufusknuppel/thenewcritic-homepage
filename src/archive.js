@@ -249,6 +249,17 @@
   // last whole line with an ellipsis, as the front page's previews are; it stays till another entry takes its place
   // (style.css THE POST'S OPENING IN THE RIGHT COLUMN)
   var peek = arc.querySelector('.arc-peek'), peekData = null, peekWant = null;
+  // (a writer in a title's opened meta pressed fills the search with them, as the preview's and the writers' column's names
+  // do, instead of following the title's link — "Author should hover so that writer can be selected", 2026-12-17)
+  arc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.arc-ix-meta__by');
+    if (!b || !search) return;
+    e.preventDefault(); e.stopPropagation();
+    var n = b.getAttribute('data-name');
+    search.value = search.value.trim().toLowerCase() === n.toLowerCase() ? '' : n;
+    if (target) { target.classList.remove('is-target'); target = null; }
+    applyFilter(); markWho(); toHead();
+  }, true);
   if (peek && peek.getAttribute('data-src') && window.fetch) {
     var peekBody = peek.querySelector('.arc-peek__body'), peekAt = null;
     // (the entry's author and date over its opening, a rule between — "On archive have Author/Date in a section above the

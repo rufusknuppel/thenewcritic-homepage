@@ -6556,9 +6556,10 @@ function renderArchiveIndexSection(key, label, posts) {
       + `<span class="arc-ix-by${subj ? ' arc-ix-by--writer' : ''}">${escapeHtml(p.author || '')}</span>`
       + `<span class="arc-ix-title">${rest && !subj ? `<span class="arc-ix-subj">${rest}</span><span class="arc-ix-ttl">${escapeHtml(p.title)}</span>` : escapeHtml(p.title)}</span>`
       + `<span class="arc-ix-on"${tsAttr(p)}>${arcIndexDate(p)}</span>`
-      // (its meta and dek opened under the title under the hand — "Hovering a post in the archive middle column should
+      // (its meta and dek opened under the title under the hand; each writer in it pressed filters to them — "Author should
+      // hover so that writer can be selected", 2026-12-17: src/archive.js — "Hovering a post in the archive middle column should
       // expand to show its meta and dek. No dek in body text column", 2026-12-17)
-      + `<span class="arc-ix-more" aria-hidden="true"><span class="arc-ix-meta">${escapeHtml(p.author || '')}${p.author ? ' <span class="meta-dot">&middot;</span> ' : ''}<span class="arc-ix-meta__on"${tsAttr(p)}>${arcIndexDate(p)}</span></span>`
+      + `<span class="arc-ix-more" aria-hidden="true"><span class="arc-ix-meta">${(p.author || '').split(/\s*(?:,|&|\band\b)\s*/).filter(Boolean).map((n) => `<span class="arc-ix-meta__by" role="button" tabindex="-1" data-name="${escapeHtml(n)}">${escapeHtml(n)}</span>`).join(' &amp; ')}${p.author ? ' <span class="meta-dot">&middot;</span> ' : ''}<span class="arc-ix-meta__on"${tsAttr(p)}>${arcIndexDate(p)}</span></span>`
       + `${arcDek(p) ? `<span class="arc-ix-dek">${arcDek(p)}</span>` : ''}</span></a>`;
   };
   return `<section class="arc-ix-sec arc-ix-sec--${key}" data-section="${key}" aria-label="${label}">
