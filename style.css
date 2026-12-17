@@ -37552,3 +37552,5 @@ html body:is(.archive-page, .about-page) > footer.nc-foot > a.nc-foot__name.nc-f
     background: linear-gradient(#2B4A5C, #2B4A5C) 13.5px 0 / calc(100% - 27px) 100% no-repeat !important;
   }
 }
+/* (the colophon's line as far over the band as under the columns — "Should be equal space above and below", 2026-12-17: the 27 under it was the name's, gone on these pages; 3.5 kept, measured off the letters' ink, 27.5 from the columns' foot to the line's tops and 27.5 from its descenders to the band) */
+html body:is(.archive-page, .about-page) > footer.nc-foot.nc-foot:not(#nc-es0):not(#nc-es1):not(#nc-es2):not(#nc-es3){ padding-bottom: 3.5px !important; }
