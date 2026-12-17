@@ -268,14 +268,14 @@
       clearTimeout(openT);
       if (!r.classList.contains('is-open')) return;
       r.classList.remove('is-open'); r.classList.add('is-closing');
-      shutT = setTimeout(function () { r.classList.remove('is-closing'); }, 240);
+      shutT = setTimeout(function () { r.classList.remove('is-closing'); }, 320);
     };
     // (the second counted from the hand's own moving on the title, not from its coming under a still hand: a title closing
     // above draws the list up under the hand, and each title it then lands on had opened in turn, a cascade down the list
     // — so a title the list slides under the hand waits for the hand to move, 2026-12-17)
-    // (600ms since — "The meta/dek reveal happens too slowly", 2026-12-17)
+    // (300ms since — "The meta/dek reveal happens too slowly", then "I'd like it to hapeen after .3 seconds", 2026-12-17)
     var waiting = false;
-    r.addEventListener('mousemove', function () { if (!waiting && !r.classList.contains('is-open')) { waiting = true; open(600); } });
+    r.addEventListener('mousemove', function () { if (!waiting && !r.classList.contains('is-open')) { waiting = true; open(300); } });
     r.addEventListener('mouseleave', function () { waiting = false; shut(); });
     r.addEventListener('focus', function () { open(0); });
     r.addEventListener('blur', shut);
