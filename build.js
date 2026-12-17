@@ -6283,6 +6283,10 @@ const ADDITIONAL_PEOPLE_PHOTOS = {
     src: 'assets/people/kit-knuppel.jpg',
     href: 'https://substack.com/@kitknuppel1',
   },
+  // (no photo; "https://substack.com/@julibyrne?utm_source=about-page Here is Julia Byrne", 2026-12-17)
+  'Julia Byrne': {
+    href: 'https://substack.com/@julibyrne',
+  },
 };
 
 // The About page: a head cut like the contra page's (same classes, same
