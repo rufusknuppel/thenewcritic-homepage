@@ -37346,3 +37346,16 @@ html:not(#nc-pal0):not(#nc-pal1):not(#nc-pal2):not(#nc-pal3):not(#nc-pal4):not(#
 /* 2026-12-17 — THE ARCHIVE AND ABOUT BACK ON THE FRONT PAGE'S COLOURS ("Revert to homepage color scheme on both"): the
    teal, ink-blue, white and charcoal grounds of 12-16 and 12-17 taken out; the categories at rest in the titles'
    charcoal, teal under the hand or pressed, as the titles are. */
+
+/* 2026-12-17 — ABOUT WITHOUT ITS FLOATING BIRD ("Remove the floating bird from about"): the big bird between the opening
+   lines and Subscribe gone; the band's and colophon's medallions stay. */
+html body section.abo > div.abo-bird{ display: none !important; }
+
+/* 2026-12-17 — ABOUT'S MASTHEAD A COLUMN ON THE RIGHT ("Make the masthead a column that sits on the right of the page"):
+   from 1280 up the Masthead card leaves the centred column and stands at the page's right, the front page's right-hand
+   column's width (333px) 27px in from the edge, its top on the opening lines' (the section's top padding, --arc-top, and the opening lines' own 72); Subscribe and Contact close up in the
+   middle. Under 1280, where the opening lines would run into it, it stays in the column. */
+@media (min-width: 1280px){
+  html body section.abo{ position: relative !important; }
+  html body section.abo section.abo-card#masthead{ position: absolute !important; right: 27px !important; top: calc(var(--arc-top, 0px) + 72px) !important; width: 333px !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+}
