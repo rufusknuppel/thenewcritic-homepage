@@ -263,8 +263,31 @@
     clearTimeout(r.__shutT);
     r.__shutT = setTimeout(function () { r.classList.remove('is-closing'); }, 440);
   };
-  var openNow = function (r) {
-    if (openItem && openItem !== r) shutItem(openItem);
+  // (no cascade as a title over the hand shuts — "Cascade effects happens when selecting the next post below, because then
+  // mouse hovers over the following post", 2026-12-17: the page scrolled up as the room above closes, so the title opened
+  // stays under the hand; where the page can't scroll up that far, the next title waits till the hand has moved 10px
+  // from where it stood when this one opened)
+  var px = -1, py = -1, lockX = -1, lockY = -1;
+  document.addEventListener('mousemove', function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
+  var hold = function (r) {
+    var top0 = r.getBoundingClientRect().top, t0 = performance.now();
+    var step = function () {
+      var d = r.getBoundingClientRect().top - top0;
+      if (Math.abs(d) >= 0.5) {
+        var y = Math.max(0, (window.pageYOffset || 0) + d);
+        window.scrollTo({ top: y, behavior: 'instant' });
+      }
+      if (performance.now() - t0 < 520) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  var openNow = function (r, byHand) {
+    var prev = openItem;
+    if (prev && prev !== r) {
+      shutItem(prev);
+      if (byHand && (prev.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING)) hold(r);
+    }
+    if (byHand) { lockX = px; lockY = py; }
     openItem = r;
     if (r.classList.contains('is-open')) return;
     clearTimeout(r.__shutT);
@@ -275,7 +298,7 @@
     var open = function (wait) {
       clearTimeout(openT);
       openT = setTimeout(function () {
-        openNow(r);
+        openNow(r, true);
         onOpen.forEach(function (f) { f(r); });
       }, wait);
     };
@@ -284,7 +307,10 @@
     // — so a title the list slides under the hand waits for the hand to move, 2026-12-17)
     // (300ms since — "The meta/dek reveal happens too slowly", then "I'd like it to hapeen after .3 seconds", 2026-12-17)
     var waiting = false;
-    r.addEventListener('mousemove', function () { if (!waiting && openItem !== r) { waiting = true; open(300); } });
+    r.addEventListener('mousemove', function (e) {
+      if (lockX >= 0) { if (Math.abs(e.clientX - lockX) + Math.abs(e.clientY - lockY) < 10) return; lockX = lockY = -1; }
+      if (!waiting && openItem !== r) { waiting = true; open(300); }
+    });
     r.addEventListener('mouseleave', function () { waiting = false; clearTimeout(openT); });
     r.addEventListener('focus', function () { open(0); });
   });
