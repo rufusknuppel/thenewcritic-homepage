@@ -6291,6 +6291,10 @@ const ADDITIONAL_PEOPLE_PHOTOS = {
   'Overlocked': {
     href: 'https://substack.com/@overlocked',
   },
+  // (no photo; "https://substack.com/@bensamuels1 Ben Samuels", 2026-12-17)
+  'Ben Samuels': {
+    href: 'https://substack.com/@bensamuels1',
+  },
 };
 
 // The About page: a head cut like the contra page's (same classes, same
