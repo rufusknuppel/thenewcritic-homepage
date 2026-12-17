@@ -249,6 +249,26 @@
   // last whole line with an ellipsis, as the front page's previews are; it stays till another entry takes its place
   // (style.css THE POST'S OPENING IN THE RIGHT COLUMN)
   var peek = arc.querySelector('.arc-peek'), peekData = null, peekWant = null;
+  // THE TITLE OPENED AFTER A MOMENT (2026-12-17 — "Make the hover movement gentler on archive only, waiting for a second
+  // before expanding list to show meta/dek"): a title held under the hand a second opens its meta and dek (is-open, style.css
+  // THE POST OPENED UNDER THE HAND), a hand passing over opens nothing, and leaving closes it gently (is-closing)
+  items.forEach(function (r) {
+    var openT = 0, shutT = 0;
+    var open = function (wait) {
+      clearTimeout(openT); clearTimeout(shutT);
+      openT = setTimeout(function () { r.classList.remove('is-closing'); r.classList.add('is-open'); }, wait);
+    };
+    var shut = function () {
+      clearTimeout(openT);
+      if (!r.classList.contains('is-open')) return;
+      r.classList.remove('is-open'); r.classList.add('is-closing');
+      shutT = setTimeout(function () { r.classList.remove('is-closing'); }, 450);
+    };
+    r.addEventListener('mouseenter', function () { open(1000); });
+    r.addEventListener('mouseleave', shut);
+    r.addEventListener('focus', function () { open(0); });
+    r.addEventListener('blur', shut);
+  });
   // (a writer in a title's opened meta pressed fills the search with them, as the preview's and the writers' column's names
   // do, instead of following the title's link — "Author should hover so that writer can be selected", 2026-12-17)
   arc.addEventListener('click', function (e) {
@@ -427,9 +447,18 @@
       r.classList.add('is-target');
       lit = r;
     };
+    // (the opening faded out and the next faded in as the hand moves between titles — "Make the hover movement gentler on
+    // archive only … fading in/out the body text", 2026-12-17; the last title the hand came onto wins)
+    var fadeT = 0;
+    var peekTo = function (r) {
+      if (!peekData || peekAt === r || !peekBody) { showPeek(r); return; }
+      clearTimeout(fadeT);
+      peekBody.classList.add('is-fading');
+      fadeT = setTimeout(function () { showPeek(r); peekBody.classList.remove('is-fading'); }, 220);
+    };
     items.forEach(function (r) {
-      r.addEventListener('mouseenter', function () { light(r); showPeek(r); });
-      r.addEventListener('focus', function () { light(r); showPeek(r); });
+      r.addEventListener('mouseenter', function () { light(r); peekTo(r); });
+      r.addEventListener('focus', function () { light(r); peekTo(r); });
     });
     // (the openings fetched once the page is in — archive-peek.json, beside the page — and the entry under the hand
     // meanwhile shown when they come)
