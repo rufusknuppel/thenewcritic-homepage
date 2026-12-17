@@ -358,7 +358,8 @@
       if (!firstP) return;
       // (the head's writer only where the head is shown — it is not since "Want the body text to be the only thing in that
       // side column", 2026-12-15, and a hidden one measured at the window's top had sent the opening down the column)
-      var by = peekHead.getClientRects().length ? peekHead.firstElementChild : null;
+      // (its first shown part — the dek alone since "Add left aligned deks to the top of the body column on archive", 2026-12-17)
+      var by = peekHead.getClientRects().length ? ([].filter.call(peekHead.children, function (c) { return c.getClientRects().length; })[0] || null) : null;
       // (from the opening's first line's tallest letters to its last line's deepest — the title, that stood over it,
       // gone: "remove title from the body preview", 2026-10-24; Read on, under it, before)
       var top = by ? baseOf(by, false) - inkOf(by, by.textContent.toUpperCase()).actualBoundingBoxAscent
