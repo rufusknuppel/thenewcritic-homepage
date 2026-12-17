@@ -456,6 +456,8 @@ function siteFooter() {
   const socials = [
     ['https://www.thenewcritic.com', 'Substack'],
     ['https://www.instagram.com/the_newcritic/', 'Instagram'],
+    // (X after Instagram — "https://x.com/the_newcritic add this as an X link in the colophon", 2026-12-17)
+    ['https://x.com/the_newcritic', 'X'],
     ['mailto:editors@thenewcritic.com', 'Email'],
   ].map(([href, label]) => `<a class="nc-foot__a" href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${label}</a>`).join(', ');
   return `<i class="nc-vr" aria-hidden="true"></i><i class="nc-vr nc-vr--2" aria-hidden="true"></i><footer class="nc-foot" aria-label="Colophon">`
