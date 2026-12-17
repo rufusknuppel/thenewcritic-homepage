@@ -6242,6 +6242,8 @@ const ABOUT_PEOPLE = [
   { name: 'Tessa Augsberger', role: 'Founding Editor' },
   { name: 'Elan Kluger', role: 'Founding Editor' },
   { name: 'Rufus Knuppel', role: 'Founding Editor' },
+  // (the Art Director above the Contributing Editors — "Move art director above contributing editors", 2026-12-17)
+  { name: 'Kit Knuppel', role: 'Art Director' },
   // (Contributing Editors, were Assistant Editors, with Overlocked, Julia Byrne and Ben Samuels — "Turn Assistant Editors
   // into Contributing Editors, add Overlocked, Julia Byrne, and Ben Samuels to the list", 2026-12-17; sorted by surname)
   { name: 'Will Diana', role: 'Contributing Editor' },
@@ -6251,7 +6253,6 @@ const ABOUT_PEOPLE = [
   { name: 'Overlocked', role: 'Contributing Editor' },
   { name: 'Julia Byrne', role: 'Contributing Editor' },
   { name: 'Ben Samuels', role: 'Contributing Editor' },
-  { name: 'Kit Knuppel', role: 'Art Director' },
   { name: 'Milla Ben-Ezra', role: 'Founder' },
 ];
 
