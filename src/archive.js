@@ -254,31 +254,39 @@
   // THE POST OPENED UNDER THE HAND), a hand passing over opens nothing, and leaving closes it gently (is-closing)
   // (the right column's opening changed in the same moment, in the same motion — "have body and expansion appear together
   // all in one motion", 2026-12-17: onOpen, below)
-  var onOpen = [];
+  // (open while its opening stands in the right column, shut only as another takes its place — "Should stay unfurled while
+  // body text is there", 2026-12-17: openNow, which the right column's own changes call too, showTop below)
+  var onOpen = [], openItem = null;
+  var shutItem = function (r) {
+    if (!r.classList.contains('is-open')) return;
+    r.classList.remove('is-open'); r.classList.add('is-closing');
+    clearTimeout(r.__shutT);
+    r.__shutT = setTimeout(function () { r.classList.remove('is-closing'); }, 320);
+  };
+  var openNow = function (r) {
+    if (openItem && openItem !== r) shutItem(openItem);
+    openItem = r;
+    if (r.classList.contains('is-open')) return;
+    clearTimeout(r.__shutT);
+    r.classList.remove('is-closing'); r.classList.add('is-open');
+  };
   items.forEach(function (r) {
-    var openT = 0, shutT = 0;
+    var openT = 0;
     var open = function (wait) {
-      clearTimeout(openT); clearTimeout(shutT);
+      clearTimeout(openT);
       openT = setTimeout(function () {
-        r.classList.remove('is-closing'); r.classList.add('is-open');
+        openNow(r);
         onOpen.forEach(function (f) { f(r); });
       }, wait);
-    };
-    var shut = function () {
-      clearTimeout(openT);
-      if (!r.classList.contains('is-open')) return;
-      r.classList.remove('is-open'); r.classList.add('is-closing');
-      shutT = setTimeout(function () { r.classList.remove('is-closing'); }, 320);
     };
     // (the second counted from the hand's own moving on the title, not from its coming under a still hand: a title closing
     // above draws the list up under the hand, and each title it then lands on had opened in turn, a cascade down the list
     // — so a title the list slides under the hand waits for the hand to move, 2026-12-17)
     // (300ms since — "The meta/dek reveal happens too slowly", then "I'd like it to hapeen after .3 seconds", 2026-12-17)
     var waiting = false;
-    r.addEventListener('mousemove', function () { if (!waiting && !r.classList.contains('is-open')) { waiting = true; open(300); } });
-    r.addEventListener('mouseleave', function () { waiting = false; shut(); });
+    r.addEventListener('mousemove', function () { if (!waiting && openItem !== r) { waiting = true; open(300); } });
+    r.addEventListener('mouseleave', function () { waiting = false; clearTimeout(openT); });
     r.addEventListener('focus', function () { open(0); });
-    r.addEventListener('blur', shut);
   });
   // (a writer in a title's opened meta pressed fills the search with them, as the preview's and the writers' column's names
   // do, instead of following the title's link — "Author should hover so that writer can be selected", 2026-12-17)
@@ -487,9 +495,10 @@
     // (and lit, as the hand lights one, since its opening is the one showing — "When archive page opens, I want top post
     // to be hovered because preview text is showing", 2026-10-24)
     // (the landed entry's opening instead where there is one, and it lit alone — the date's link, 2026-11-04)
+    // (and opened, its opening being the one in the right column — "Should stay unfurled while body text is there", 2026-12-17)
     var showTop = function () {
-      if (target && !target.hidden) { light(target); showPeek(target); return; }
-      for (var i = 0; i < items.length; i++) if (!items[i].hidden) { light(items[i]); showPeek(items[i]); return; }
+      if (target && !target.hidden) { light(target); showPeek(target); openNow(target); return; }
+      for (var i = 0; i < items.length; i++) if (!items[i].hidden) { light(items[i]); showPeek(items[i]); openNow(items[i]); return; }
     };
     afterFilter.push(showTop);
     showTop();
