@@ -38,19 +38,19 @@
 module.exports = {
   'how-should-a-brown-woman-writer-be': {
     // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
-    kicker: 'Identity Arts',
+    kicker: 'Arts & Letters',
   },
   'good-game-well-played': {
     // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
-    kicker: 'Legends of League',
+    kicker: 'Sports',
   },
   'coxon-day': {
     // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
-    kicker: 'Doomer Paradise',
+    kicker: 'AI',
   },
   'big-time-college-football': {
     // ("Use 'Sporting Memories' for kicker of College football post", 2026-12-02)
-    kicker: 'Field of Dreams',
+    kicker: 'Sports',
   },
   // (the paper above and below the drawing cropped out of the frame —
   // "Zoom to remove white border from most recent post", 2026-10-28: the
@@ -58,7 +58,7 @@ module.exports = {
   // clears both edges by ~2% of the box)
   'city-of-magnificent-intentions': {
     // ("Use 'Train the Swamp' as the kicker for The City of Magnificent intentions", 2026-10-28)
-    kicker: 'Running Up That Hill',
+    kicker: 'Politics',
     boxZoom: 1.18,
     boxPos: '50% 47%',
   },
@@ -76,7 +76,7 @@ module.exports = {
   // 2026-11-04: the drawing stands from rows 34 to 564 of the scan's 608)
   'the-puri-teens': {
     // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
-    kicker: 'The Virgin Generation',
+    kicker: 'Sex',
     // (THE over PURI-TEENS, the hyphenated word kept whole on its own line — "I want the puriteens to be The/Puri-Teens", 2026-12-13)
     title: 'The\nPuri-Teens',
     boxZoom: 1.16,
@@ -94,10 +94,10 @@ module.exports = {
   // Middle School' ... I like the current MrBeast 'Becoming a Journalist'
   // 'The Law School Elite'")
   'safe-at-slutcon': {
-    kicker: 'Flirt Camp',
+    kicker: 'Sex',
   },
   'long-covid': {
-    kicker: 'The Permanent Pandemic',
+    kicker: 'Culture',
     // (the paper above and below the drawing cropped out of the frame, as
     // McNally's — "Do the same with Long Covid", 2026-10-14: the drawing
     // stands from rows 58 to 830 of the scan's 898)
@@ -105,17 +105,17 @@ module.exports = {
     boxPos: '50% 46%',
   },
   'high-school-or-claude': {
-    kicker: '8th Grade Inference',
+    kicker: 'AI & School',
     // the dek reads "Postscript No. 24 | 14-year-old Eli Goldfine on
     // self-educating through AI"; the card says the name alone
     byline: 'Eli Goldfine',
     psName: 'Eli Goldfine',
   },
   'manifest-man': {
-    kicker: 'Market Makers',
+    kicker: 'Ideas & Technology',
   },
   'change-my-mind': {
-    kicker: 'Political Betrayal',
+    kicker: 'Politics & School',
     head: [0.47, 0.43],
     zoom: 1,
     author: 'Shabbos Kestenbaum',
@@ -125,7 +125,7 @@ module.exports = {
     author: 'Theodore Gary',
   },
   'the-commodification-of-freya-india': {
-    kicker: 'Girlhood',
+    kicker: 'Culture & Letters',
     head: [0.49, 0.42],
     author: 'Freya India',
     preview: [
@@ -136,11 +136,11 @@ module.exports = {
     ],
   },
   'luddite-club': {
-    kicker: 'To Phone or Not?',
+    kicker: 'Technology & Culture',
     author: 'Madeline Posner',
   },
   'changing-of-the-guard': {
-    kicker: 'Who Is The New Critic?',
+    kicker: 'Editors’ Notes',
     author: 'The New Critic',
   },
   'you-seem-pretty-tame-for-a-girl-in': {
@@ -148,7 +148,7 @@ module.exports = {
     author: 'Tessa Augsberger',
   },
   'the-blackpill': {
-    kicker: 'Internet Terrorists',
+    kicker: 'The Internet',
     author: 'Jacob Zucker',
   },
   'terms-of-service': {
@@ -172,11 +172,11 @@ module.exports = {
     author: 'Elan Kluger',
   },
   'contra': {
-    kicker: 'The New Critic’s Criticism',
+    kicker: 'Editors’ Notes',
     author: 'The New Critic',
   },
   'last-girl-at-the-beginning-of-history': {
-    kicker: 'New Right Whisperer',
+    kicker: 'Ideas',
     author: 'Mana Afsari',
     head: [0.55, 0.49],
   },
@@ -458,18 +458,18 @@ module.exports = {
     author: 'Rufus Knuppel',
   },
   'the-striver-class': {
-    kicker: 'Lawyer Up',
+    kicker: 'School',
   },
   'mrbeast-slop-auteur': {
-    kicker: 'The Art of YouTube',
+    kicker: 'Arts & The Internet',
   },
   'present-at-the-creation': {
-    kicker: 'Monitoring the Situation',
+    kicker: 'AI',
     head: [0.485, 0.385],
     zoom: 1.05,
   },
   'jasmine-suns-project-of-self-transformation': {
-    kicker: 'Founder Mindset',
+    kicker: 'Technology & Letters',
     // (her name, not the dek's "The tech reporter" — "have the tech reporter say Jasmine Sun on the homepage", 2026-10-24)
     psName: 'Jasmine Sun',
     byline: 'Jasmine Sun',
@@ -486,7 +486,7 @@ module.exports = {
     kicker: 'Theater',
   },
   'the-new-statesman': {
-    kicker: 'Stylish Literature',
+    kicker: 'Letters',
     head: [0.53, 0.50],
   },
 };

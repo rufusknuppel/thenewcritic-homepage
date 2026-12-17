@@ -6416,6 +6416,13 @@ const LEDGER_FEATURE_SLUGS = {
 // a gray rule, and an italic line saying what the ledger holds. The
 // column head sorts by its words.
 // (the Editors' section named Editors' Notes — "Have the editors section say Editors' Notes", 2026-10-24)
+// THE CATEGORIES UNDER THE SEARCH (2026-12-17 — "I changed my approach for the kickers. There is a list of categories at
+// the top of the document", "I would like on the archive under search, for someone to be able to select from those
+// categories"): the kickers doc's list, in its order. A kicker is one category or two joined by & ("Arts & Letters");
+// a category pressed keeps the posts whose kicker names it (src/archive.js, #topic=). Only those some post carries
+// are shown, so one joins the list the day a post is given it.
+const ARC_CATEGORIES = ['Sex', 'Love', 'Sports', 'School', 'Culture', 'Arts', 'Letters', 'Technology', 'AI', 'Politics', 'Ideas', 'The Internet', 'Encounters', 'Editors’ Notes'];
+const kickerCategories = (k) => (k || '').split(/\s*&\s*/).map((c) => c.trim().toLowerCase()).filter(Boolean);
 const ARC_SECTIONS = [['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['editors', 'Editors’ Notes']];
 // THE FRONT PAGE'S HEAD ON A PAGE OF ITS OWN (2026-10-22 — the archive's first, then About's, "Redesign the about page in
 // the same was as the archive redesign", "have white background and keep current features, but update with new
@@ -6484,7 +6491,8 @@ function renderLocalDatesScript() {
 const SECTION_BY_LINK = new Map();
 const ARC_TAGS = { 'depleted-shells': 'Art', 'mcnally-the-younger': 'Food' };
 function arcIndexSection(p) {
-  if (/new critic.s criticism/i.test(p.kicker || '')) return 'editors';
+  // (or the kickers doc's Editors’ Notes category — "There is a list of categories at the top of the document", 2026-12-17)
+  if (/new critic.s criticism|^editors.?\s*notes$/i.test(p.kicker || '')) return 'editors';
   return (p.sectionLabel || '').toLowerCase();
 }
 // (what an entry shows at rest where it isn't its title, as markup: a postscript its subject — "In postscript section, use
@@ -6572,6 +6580,9 @@ function renderArchivePage(posts) {
   writers.sort((x, y) => pieces.get(y) - pieces.get(x) || surname(x).localeCompare(surname(y)) || x.localeCompare(y));
   const writersHtml = `<nav class="arc-who" aria-label="The writers"><h2 class="arc-ix-sec__name arc-who__name">Writers</h2>`
     + `<ul class="arc-who__list">${writers.map((n) => `<li><button class="arc-who__w" type="button" data-name="${escapeHtml(n)}">${escapeHtml(n)}</button></li>`).join('')}</ul></nav>`;
+  const used = new Set(posts.flatMap((p) => kickerCategories(p.kicker)));
+  const cats = ARC_CATEGORIES.filter((c) => used.has(c.toLowerCase()));
+  const catsHtml = !cats.length ? '' : `<nav class="arc-cats" aria-label="Categories"><ul class="arc-cats__list">${cats.map((c) => `<li><a class="arc-cat" href="#topic=${encodeURIComponent(c.toLowerCase())}" data-kind="topic" data-v="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</a></li>`).join('')}</ul></nav>`;
   const peekJson = archivePeekJson(posts);
   const peekV = crypto.createHash('sha1').update(peekJson).digest('hex').slice(0, 10);
   // (the page turned over, charcoal from the root down, red since — "I want the background of the archive to charcoal and
@@ -6587,6 +6598,7 @@ function renderArchivePage(posts) {
     <div class="arc-find-row">
       <label class="arc-find"><span class="arc-find__label">Search the archive</span><input class="arc-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></label>
       <button class="arc-clear" type="button" hidden>Clear</button>
+      ${catsHtml}
     </div>
     <p class="arc-count" aria-live="polite">${posts.length} pieces</p>
     <div class="arc-ix">

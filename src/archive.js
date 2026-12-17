@@ -14,7 +14,7 @@
   var none = arc.querySelector('.arc-none');
   var search = arc.querySelector('.arc-search'), clear = arc.querySelector('.arc-clear');
   var count = arc.querySelector('.arc-count');
-  var tagAs = [].slice.call(arc.querySelectorAll('.arc-ix-tag'));
+  var tagAs = [].slice.call(arc.querySelectorAll('.arc-ix-tag, .arc-cat'));
   var readHash = function () {
     var hp = {};
     location.hash.slice(1).split('&').forEach(function (kv) {
@@ -53,7 +53,10 @@
     var who = writerNames[typed.toLowerCase()] ? typed.toLowerCase() : '';
     var shown = 0;
     items.forEach(function (r) {
-      var on = (!sec || r.getAttribute('data-section') === sec) && (!topic || r.getAttribute('data-kicker') === topic);
+      // (a category keeps the posts whose kicker names it, alone or joined by & — "Arts & Letters" under Arts and under
+      // Letters; a card's whole kicker still keeps its own: build.js THE CATEGORIES UNDER THE SEARCH)
+      var k = r.getAttribute('data-kicker') || '';
+      var on = (!sec || r.getAttribute('data-section') === sec) && (!topic || k === topic || k.split(/\s*&\s*/).indexOf(topic) > -1);
       if (on && who) on = /^(essays|contra)$/.test(r.getAttribute('data-section'))
         && (r.getAttribute('data-author') || '').split(/\s*(?:&|,|\band\b)\s*/).some(function (n) { return n.trim() === who; });
       else if (on) for (var w = 0; w < words.length; w++) if (textOf(r).indexOf(words[w]) < 0) { on = false; break; }
