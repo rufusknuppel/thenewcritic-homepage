@@ -6242,10 +6242,15 @@ const ABOUT_PEOPLE = [
   { name: 'Tessa Augsberger', role: 'Founding Editor' },
   { name: 'Elan Kluger', role: 'Founding Editor' },
   { name: 'Rufus Knuppel', role: 'Founding Editor' },
-  { name: 'Will Diana', role: 'Assistant Editor' },
-  { name: 'Theodore Gary', role: 'Assistant Editor' },
-  { name: 'Isabel Mehta', role: 'Assistant Editor' },
-  { name: 'Owen Yingling', role: 'Assistant Editor' },
+  // (Contributing Editors, were Assistant Editors, with Overlocked, Julia Byrne and Ben Samuels — "Turn Assistant Editors
+  // into Contributing Editors, add Overlocked, Julia Byrne, and Ben Samuels to the list", 2026-12-17; sorted by surname)
+  { name: 'Will Diana', role: 'Contributing Editor' },
+  { name: 'Theodore Gary', role: 'Contributing Editor' },
+  { name: 'Isabel Mehta', role: 'Contributing Editor' },
+  { name: 'Owen Yingling', role: 'Contributing Editor' },
+  { name: 'Overlocked', role: 'Contributing Editor' },
+  { name: 'Julia Byrne', role: 'Contributing Editor' },
+  { name: 'Ben Samuels', role: 'Contributing Editor' },
   { name: 'Kit Knuppel', role: 'Art Director' },
   { name: 'Milla Ben-Ezra', role: 'Founder' },
 ];
