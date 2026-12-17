@@ -6450,8 +6450,8 @@ const LEDGER_FEATURE_SLUGS = {
 // a category pressed keeps the posts whose kicker names it (src/archive.js, #topic=). Only those some post carries
 // are shown, so one joins the list the day a post is given it.
 // (A to Z since — "Order themes alphabetically, group like meta on homepage", 2026-12-17)
-// (Editors' Notes out of the topics since, into the sections' line over them — "From the list of topics to the list of sections", 2026-12-17)
-const ARC_CATEGORIES = ['AI', 'Arts', 'Culture', 'Encounters', 'Ideas', 'Letters', 'Love', 'Politics', 'School', 'Sex', 'Sports', 'Technology', 'The Internet'];
+// (Editors' Notes out of the topics for an hour, into a line of sections over them, and back since that line went — 2026-12-17)
+const ARC_CATEGORIES = ['AI', 'Arts', 'Culture', 'Editors’ Notes', 'Encounters', 'Ideas', 'Letters', 'Love', 'Politics', 'School', 'Sex', 'Sports', 'Technology', 'The Internet'];
 const kickerCategories = (k) => (k || '').split(/\s*&\s*/).map((c) => c.trim().toLowerCase()).filter(Boolean);
 const ARC_SECTIONS = [['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['editors', 'Editors’ Notes']];
 // THE FRONT PAGE'S HEAD ON A PAGE OF ITS OWN (2026-10-22 — the archive's first, then About's, "Redesign the about page in
@@ -6622,11 +6622,8 @@ function renderArchivePage(posts) {
   const used = new Set(posts.flatMap((p) => kickerCategories(p.kicker)));
   const cats = ARC_CATEGORIES.filter((c) => used.has(c.toLowerCase()));
   const catsHtml = !cats.length ? '' : `<nav class="arc-cats" aria-label="Categories"><ul class="arc-cats__list">${cats.map((c) => `<li><a class="arc-cat" href="#topic=${encodeURIComponent(c.toLowerCase())}" data-kind="topic" data-v="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</a></li>`).join('')}</ul></nav>`;
-  // THE SECTIONS OVER THE TOPICS (2026-12-17 — "Add a line above the topics in search that says Essays, Postscript, Contra,
-  // Editors' Notes, Writers"): each section pressed keeps that section alone, as a card's #section= link does, pressed
-  // again lets it go; Writers takes the reader to the writers' list (src/archive.js)
-  const secsHtml = `<nav class="arc-cats arc-cats--secs" aria-label="Sections"><ul class="arc-cats__list">${ARC_SECTIONS.map(([k, w]) => `<li><a class="arc-cat" href="#section=${k}" data-kind="section" data-v="${k}">${w}</a></li>`).join('')}`
-    + `<li><a class="arc-cat arc-cat--who" href="#writers" data-kind="who">Writers</a></li></ul></nav>`;
+  // (a line of the sections over the topics for an hour — "Add a line above the topics in search", then "Remove essays,
+  // postscript, section from under search", 2026-12-17)
   const peekJson = archivePeekJson(posts);
   const peekV = crypto.createHash('sha1').update(peekJson).digest('hex').slice(0, 10);
   // (the page turned over, charcoal from the root down, red since — "I want the background of the archive to charcoal and
@@ -6642,7 +6639,6 @@ function renderArchivePage(posts) {
     <div class="arc-find-row">
       <label class="arc-find"><span class="arc-find__label">Search the archive</span><input class="arc-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></label>
       <button class="arc-clear" type="button" hidden>Clear</button>
-      ${secsHtml}
       ${catsHtml}
     </div>
     <p class="arc-count" aria-live="polite">${posts.length} pieces</p>
