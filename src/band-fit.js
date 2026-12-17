@@ -88,7 +88,9 @@
     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     if (nav && nav.type === 'back_forward') return;
     var s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--op-s')) || 0;
-    if (s > 0 && (window.pageYOffset || 0) < s) scrollTo(0, s);
+    // (at once, not by the sheet's smooth scroll-behavior, which glided it there in sight — "When I click on archive, the
+    // page kind of scrolls up to hide the wordmark momentarily on initial load", 2026-12-17)
+    if (s > 0 && (window.pageYOffset || 0) < s) scrollTo({ top: s, behavior: 'instant' });
   };
   var moved = false, still = function () { moved = true; };
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { addEventListener(e, still, { once: true, passive: true }); });
