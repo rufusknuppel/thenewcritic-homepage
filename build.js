@@ -6418,10 +6418,11 @@ const LEDGER_FEATURE_SLUGS = {
 // (the Editors' section named Editors' Notes — "Have the editors section say Editors' Notes", 2026-10-24)
 // THE CATEGORIES UNDER THE SEARCH (2026-12-17 — "I changed my approach for the kickers. There is a list of categories at
 // the top of the document", "I would like on the archive under search, for someone to be able to select from those
-// categories"): the kickers doc's list, in its order. A kicker is one category or two joined by & ("Arts & Letters");
+// categories"): the kickers doc's list, A to Z. A kicker is one category or two joined by & ("Arts & Letters");
 // a category pressed keeps the posts whose kicker names it (src/archive.js, #topic=). Only those some post carries
 // are shown, so one joins the list the day a post is given it.
-const ARC_CATEGORIES = ['Sex', 'Love', 'Sports', 'School', 'Culture', 'Arts', 'Letters', 'Technology', 'AI', 'Politics', 'Ideas', 'The Internet', 'Encounters', 'Editors’ Notes'];
+// (A to Z since — "Order themes alphabetically, group like meta on homepage", 2026-12-17)
+const ARC_CATEGORIES = ['AI', 'Arts', 'Culture', 'Editors’ Notes', 'Encounters', 'Ideas', 'Letters', 'Love', 'Politics', 'School', 'Sex', 'Sports', 'Technology', 'The Internet'];
 const kickerCategories = (k) => (k || '').split(/\s*&\s*/).map((c) => c.trim().toLowerCase()).filter(Boolean);
 const ARC_SECTIONS = [['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['editors', 'Editors’ Notes']];
 // THE FRONT PAGE'S HEAD ON A PAGE OF ITS OWN (2026-10-22 — the archive's first, then About's, "Redesign the about page in
