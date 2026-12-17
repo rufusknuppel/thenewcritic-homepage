@@ -252,11 +252,17 @@
   // THE TITLE OPENED AFTER A MOMENT (2026-12-17 — "Make the hover movement gentler on archive only, waiting for a second
   // before expanding list to show meta/dek"): a title held under the hand a second opens its meta and dek (is-open, style.css
   // THE POST OPENED UNDER THE HAND), a hand passing over opens nothing, and leaving closes it gently (is-closing)
+  // (the right column's opening changed in the same moment, in the same motion — "have body and expansion appear together
+  // all in one motion", 2026-12-17: onOpen, below)
+  var onOpen = [];
   items.forEach(function (r) {
     var openT = 0, shutT = 0;
     var open = function (wait) {
       clearTimeout(openT); clearTimeout(shutT);
-      openT = setTimeout(function () { r.classList.remove('is-closing'); r.classList.add('is-open'); }, wait);
+      openT = setTimeout(function () {
+        r.classList.remove('is-closing'); r.classList.add('is-open');
+        onOpen.forEach(function (f) { f(r); });
+      }, wait);
     };
     var shut = function () {
       clearTimeout(openT);
@@ -447,19 +453,16 @@
       r.classList.add('is-target');
       lit = r;
     };
-    // (the opening faded out and the next faded in as the hand moves between titles — "Make the hover movement gentler on
-    // archive only … fading in/out the body text", 2026-12-17; the last title the hand came onto wins)
-    var fadeT = 0;
+    // (the next opening faded in as its title opens, over the same 450ms — "fading in/out the body text", then "have body
+    // and expansion appear together all in one motion", 2026-12-17: a title the hand only passes over changes nothing)
     var peekTo = function (r) {
       if (!peekData || peekAt === r || !peekBody) { showPeek(r); return; }
-      clearTimeout(fadeT);
       peekBody.classList.add('is-fading');
-      fadeT = setTimeout(function () { showPeek(r); peekBody.classList.remove('is-fading'); }, 220);
+      showPeek(r);
+      void peekBody.offsetWidth;
+      peekBody.classList.remove('is-fading');
     };
-    items.forEach(function (r) {
-      r.addEventListener('mouseenter', function () { light(r); peekTo(r); });
-      r.addEventListener('focus', function () { light(r); peekTo(r); });
-    });
+    onOpen.push(function (r) { light(r); peekTo(r); });
     // (the openings fetched once the page is in — archive-peek.json, beside the page — and the entry under the hand
     // meanwhile shown when they come)
     var loadPeek = function () {
