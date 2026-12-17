@@ -6287,6 +6287,10 @@ const ADDITIONAL_PEOPLE_PHOTOS = {
   'Julia Byrne': {
     href: 'https://substack.com/@julibyrne',
   },
+  // (no photo; "https://substack.com/@overlocked?utm_source=global-search overlocked", 2026-12-17)
+  'Overlocked': {
+    href: 'https://substack.com/@overlocked',
+  },
 };
 
 // The About page: a head cut like the contra page's (same classes, same
