@@ -270,8 +270,12 @@
       r.classList.remove('is-open'); r.classList.add('is-closing');
       shutT = setTimeout(function () { r.classList.remove('is-closing'); }, 450);
     };
-    r.addEventListener('mouseenter', function () { open(1000); });
-    r.addEventListener('mouseleave', shut);
+    // (the second counted from the hand's own moving on the title, not from its coming under a still hand: a title closing
+    // above draws the list up under the hand, and each title it then lands on had opened in turn, a cascade down the list
+    // — so a title the list slides under the hand waits for the hand to move, 2026-12-17)
+    var waiting = false;
+    r.addEventListener('mousemove', function () { if (!waiting && !r.classList.contains('is-open')) { waiting = true; open(1000); } });
+    r.addEventListener('mouseleave', function () { waiting = false; shut(); });
     r.addEventListener('focus', function () { open(0); });
     r.addEventListener('blur', shut);
   });
@@ -411,7 +415,9 @@
     var showPeek = function (r) {
       if (!peekData) { peekWant = r; return; }
       var d = peekData[r.getAttribute('data-slug')];
-      if (!d) return;
+      // (a post with no opening to show — one kept off Substack, as the asteriskmag piece — leaves the last one standing
+      // rather than an empty column, 2026-12-17)
+      if (!d || !(d.p || d).length) return;
       peekAt = r;
       var txt = function (sel) { var e = r.querySelector(sel); return e ? e.textContent.trim() : ''; };
       var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
@@ -457,6 +463,8 @@
     // and expansion appear together all in one motion", 2026-12-17: a title the hand only passes over changes nothing)
     var peekTo = function (r) {
       if (!peekData || peekAt === r || !peekBody) { showPeek(r); return; }
+      var d = peekData[r.getAttribute('data-slug')];
+      if (!d || !(d.p || d).length) return;
       peekBody.classList.add('is-fading');
       showPeek(r);
       void peekBody.offsetWidth;
