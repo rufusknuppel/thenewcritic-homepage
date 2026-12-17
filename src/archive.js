@@ -439,6 +439,10 @@
     afterFilter.push(showTop);
     showTop();
     addEventListener('resize', function () { if (peekAt) showPeek(peekAt); });
+    // (and again once the faces are in: the dek's Garamond, come late, can take a line more than the fallback it was fitted
+    // in, and the opening under it then ran under the bottom band — "Add left aligned deks to the top of the body column",
+    // 2026-12-17)
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { if (peekAt) showPeek(peekAt); });
   }
 
   // (the marks lit under the hand, as on the front page — "Highlight should work on wordmark on archive", 2026-10-23:
