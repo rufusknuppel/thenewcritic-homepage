@@ -6284,18 +6284,25 @@ const ADDITIONAL_PEOPLE_PHOTOS = {
     src: 'assets/people/kit-knuppel.jpg',
     href: 'https://substack.com/@kitknuppel1',
   },
-  // (no photo; "https://substack.com/@julibyrne?utm_source=about-page Here is Julia Byrne", 2026-12-17)
+  // ("https://substack.com/@julibyrne?utm_source=about-page Here is Julia Byrne", 2026-12-17)
   'Julia Byrne': {
+    src: 'assets/people/julia-byrne.jpg',
     href: 'https://substack.com/@julibyrne',
   },
-  // (no photo; "https://substack.com/@overlocked?utm_source=global-search overlocked", 2026-12-17)
+  // ("https://substack.com/@overlocked?utm_source=global-search overlocked", 2026-12-17)
   'Overlocked': {
+    src: 'assets/people/overlocked.jpg',
     href: 'https://substack.com/@overlocked',
   },
-  // (no photo; "https://substack.com/@bensamuels1 Ben Samuels", 2026-12-17)
+  // ("https://substack.com/@bensamuels1 Ben Samuels", 2026-12-17)
   'Ben Samuels': {
+    src: 'assets/people/ben-samuels.jpg',
     href: 'https://substack.com/@bensamuels1',
   },
+  // (the founders' Substack photos; their links still come from give.html)
+  'Tessa Augsberger': { src: 'assets/people/tessa-augsberger.jpg' },
+  'Elan Kluger': { src: 'assets/people/elan-kluger.jpg' },
+  'Rufus Knuppel': { src: 'assets/people/rufus-knuppel.jpg' },
 };
 
 // The About page: a head cut like the contra page's (same classes, same
@@ -6331,7 +6338,8 @@ function renderAboutPage(founders = []) {
     .map((p) => {
       const extra = ADDITIONAL_PEOPLE_PHOTOS[p.name];
       const founder = founderLookup.get(p.name);
-      const photo = founder?.photo || (extra?.src ? copyPersonPhoto(extra.src) : undefined);
+      // (Substack profile photos first — "Can you use there substack profile photos?", "Do the same for all the other editor profiles too", 2026-12-17)
+      const photo = (extra?.src ? copyPersonPhoto(extra.src) : undefined) || founder?.photo;
       const href = founder?.href || extra?.href;
       return { ...p, photo, href };
     });
