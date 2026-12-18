@@ -448,6 +448,10 @@
         if (!cutPara(paras[i], foot)) peekBody.removeChild(paras[i]);
         break;
       }
+      // (no paragraph of one or two lines to end on, cut or whole: it goes, and the one over it ends the opening —
+      // "Don't allow for orphans or two line paragraphs at the end of body text preview on archive", 2026-12-18)
+      var lines = function (p) { var lh = parseFloat(getComputedStyle(p).lineHeight) || 19; return Math.round(p.getBoundingClientRect().height / lh); };
+      while (peekBody.children.length > 1 && lines(peekBody.lastElementChild) < 3) peekBody.removeChild(peekBody.lastElementChild);
       var last = peekBody.lastElementChild;
       if (last && !last.querySelector('.cut-mark') && !/…\s*$/.test(last.textContent)) {
         var tw = document.createTreeWalker(last, NodeFilter.SHOW_TEXT), tn = null, n;
