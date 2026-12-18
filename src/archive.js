@@ -452,24 +452,38 @@
     duoSvg.setAttribute('aria-hidden', 'true'); duoSvg.setAttribute('width', '0'); duoSvg.setAttribute('height', '0');
     duoSvg.style.position = 'absolute';
     duoSvg.innerHTML = '<filter id="arc-duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/>'
-      + '<feComponentTransfer><feFuncR type="table" tableValues="0.0471 0.3725"/><feFuncG type="table" tableValues="0.0902 0.4941"/><feFuncB type="table" tableValues="0.1176 0.5765"/></feComponentTransfer></filter>';
+      + '<feComponentTransfer><feFuncR type="table" tableValues="0.0471 0.2431"/><feFuncG type="table" tableValues="0.0902 0.3529"/><feFuncB type="table" tableValues="0.1176 0.4235"/></feComponentTransfer></filter>';
     document.body.appendChild(duoSvg);
     // (one cover across both side boxes, the search's and the opening's, as if seen through them — the middle column over
     // its middle: "Split it across search and body preview", 2026-12-18; each box's layer sized and placed by the span from
     // the search box's left to the opening box's right, so the two halves meet as one picture)
     var findRow = arc.querySelector('.arc-find-row');
-    var boxes = [peek].concat(findRow ? [findRow] : []);
-    var mk = function (box) { var e = document.createElement('span'); e.className = 'arc-peek__duo'; e.setAttribute('aria-hidden', 'true'); box.insertBefore(e, box.firstChild); return e; };
+    // (and the middle column's boxes the same picture in teal, light under the list — "Have the center column be teal
+    // duotone", 2026-12-18: those boxes scroll with the page, so their layer's picture is fixed to the window, where the
+    // side boxes stand, and lines up with theirs; style.css THE MIDDLE COLUMN IN TEAL)
+    var sides = [peek].concat(findRow ? [findRow] : []);
+    var mids = [].slice.call(arc.querySelectorAll('.arc-main > .arc-ix, .arc-main > .arc-who'));
+    var boxes = sides.concat(mids);
+    var mk = function (box) { var e = document.createElement('span'); e.className = 'arc-peek__duo' + (mids.indexOf(box) > -1 ? ' arc-peek__duo--mid' : ''); e.setAttribute('aria-hidden', 'true'); box.insertBefore(e, box.firstChild); return e; };
     var duoSets = [boxes.map(mk), boxes.map(mk)], duoOn = -1, duoSrc = '', duoDim = null;
+    // (each layer over its box's cream only, not the gutters the cream leaves at its sides: the box's ground is a gradient
+    // drawn calc(100% - n) wide from an x offset, so the layer takes that offset on its left and the rest of n on its right)
+    var duoFit = function (e) {
+      var c = getComputedStyle(e.parentNode), l = parseFloat(c.backgroundPositionX) || 0;
+      var m = /calc\(100% - ([\d.]+)px\)/.exec(c.backgroundSize || '');
+      e.style.left = l + 'px'; e.style.right = (m ? Math.max(0, parseFloat(m[1]) - l) : 0) + 'px';
+    };
     var duoPlace = function (set) {
       if (!duoDim) return;
-      var rs = boxes.map(function (bx) { return bx.getBoundingClientRect(); });
+      set.forEach(duoFit);
+      var rs = set.slice(0, sides.length).map(function (e) { return e.getBoundingClientRect(); });
       var L = Math.min.apply(null, rs.map(function (r) { return r.left; })), R = Math.max.apply(null, rs.map(function (r) { return r.right; }));
       var T = Math.min.apply(null, rs.map(function (r) { return r.top; })), B = Math.max.apply(null, rs.map(function (r) { return r.bottom; }));
       var k = Math.max((R - L) / duoDim[0], (B - T) / duoDim[1]), w = duoDim[0] * k, h = duoDim[1] * k;
       set.forEach(function (e, i) {
+        var o = i < sides.length ? rs[i] : { left: 0, top: 0 };
         e.style.backgroundSize = w.toFixed(1) + 'px ' + h.toFixed(1) + 'px';
-        e.style.backgroundPosition = (L + (R - L - w) / 2 - rs[i].left).toFixed(1) + 'px ' + (T + (B - T - h) / 2 - rs[i].top).toFixed(1) + 'px';
+        e.style.backgroundPosition = (L + (R - L - w) / 2 - o.left).toFixed(1) + 'px ' + (T + (B - T - h) / 2 - o.top).toFixed(1) + 'px';
       });
     };
     addEventListener('resize', function () { if (duoOn >= 0) duoPlace(duoSets[duoOn]); });
@@ -477,18 +491,18 @@
       if ((src || '') === duoSrc) return;
       duoSrc = src || '';
       var front = duoOn >= 0 ? duoSets[duoOn] : null;
-      if (!src) { if (front) front.forEach(function (e) { e.classList.remove('is-on'); }); duoOn = -1; boxes.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
+      if (!src) { if (front) front.forEach(function (e) { e.classList.remove('is-on'); }); duoOn = -1; sides.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
       var im = new Image();
       im.onload = function () {
         if (duoSrc !== src) return;
         var nb = duoOn === 0 ? 1 : 0, back = duoSets[nb];
         duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
-        back.forEach(function (e) { e.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; });
+        back.forEach(function (e) { var u = 'url("' + src.replace(/"/g, '%22') + '")'; e.style.backgroundImage = e.classList.contains('arc-peek__duo--mid') ? 'linear-gradient(#5F9EA0, #5F9EA0), ' + u : u; });
         duoPlace(back);
         back.forEach(function (e) { e.classList.add('is-on'); });
         if (front) front.forEach(function (e) { e.classList.remove('is-on'); });
         duoOn = nb;
-        boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
+        sides.forEach(function (bx) { bx.classList.add('has-duo'); });
       };
       im.src = src;
     };
