@@ -7214,6 +7214,9 @@ async function main() {
   // After the overrides, so a hand-written dek gets the same treatment as
   // a fetched one (and so an override can opt out by not matching).
   applyDekBylines(allPosts);
+  // (a dek written as it must read, set after the dek parser so a postscript keeps its number and its byline from the
+  // feed's dek while the card says what's written here — content-overrides.js dekAsIs)
+  for (const p of allPosts) { const o = CONTENT_OVERRIDES[slugOf(p.link)]; if (o && o.dekAsIs) p.subtitle = o.dekAsIs; }
   applyTitleHyphenation(allPosts);
 
   const html = renderHomepage({ essays: homeEssays, postscripts: homePostscripts, contras: homeContras, archives: heroArchive, pool: allPosts });

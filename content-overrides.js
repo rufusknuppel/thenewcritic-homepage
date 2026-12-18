@@ -12,6 +12,9 @@
 //             and the topic the kicker filters the ledger by)
 //   title   — the card headline
 //   dek     — subheading under the title (Substack's subtitle)
+//   dekAsIs — the dek exactly as the cards print it, set after the postscript
+//             dek parser (which keeps the issue number and the subject's
+//             name from the feed's dek and rewrites the rest as "On …")
 //   author  — byline in the meta line, shown uppercase (the post's author
 //             field; a postscript's card shows its dek's subject instead —
 //             see byline)
@@ -118,6 +121,8 @@ module.exports = {
     // self-educating through AI"; the card says the name alone
     byline: 'Eli Goldfine',
     psName: 'Eli Goldfine',
+    // ("Just The 14-year-old on", 2026-12-18)
+    dekAsIs: 'The 14-year-old on self-educating through AI',
   },
   'manifest-man': {
     kicker: 'Ideas & Technology',
