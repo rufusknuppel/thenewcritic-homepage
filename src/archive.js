@@ -589,10 +589,29 @@
       else { cx = 0.5; cy = 0.5; }
       var x0 = Math.min(Math.max(cx * iw - vw / 2, b[0] * iw), b[2] * iw - vw), y0 = Math.min(Math.max(cy * ih - vh / 2, b[1] * ih), b[3] * ih - vh);
       var w = iw * k, h = ih * k, run = 0;
-      ord.forEach(function (i) {
+      // (each box its own part of the cover since, not one window cut down the middle — "Don't have the slivers overlap at
+      // all on archive", then "One face split across both boxes", 2026-12-18: the subject, the hand pick's or the found
+      // one's centre, whole in the box on its side, and the other box as far from it as the cover goes, so no face or thing
+      // is cut between the two; the one scale still, so they read as one picture's parts)
+      var xs = null;
+      if (ord.length === 2) {
+        var lo = b[0] * iw, hi = b[2] * iw, wl = rs[ord[0]].width / k, wr = rs[ord[1]].width / k, sx = cx * iw;
+        var clampX = function (x, ww) { return Math.min(Math.max(x, lo), hi - ww); };
+        if (sx >= (lo + hi) / 2) {
+          var xr = clampX(sx - wr / 2, wr), xl = lo;
+          if (xl + wl > xr) { xr = Math.min(hi - wr, Math.max(xr, lo + wl)); xl = Math.max(lo, xr - wl); }
+          xs = [xl, xr];
+        } else {
+          var xl2 = clampX(sx - wl / 2, wl), xr2 = hi - wr;
+          if (xl2 + wl > xr2) { xl2 = Math.max(lo, Math.min(xl2, hi - wr - wl)); xr2 = Math.min(hi - wr, xl2 + wl); }
+          xs = [xl2, xr2];
+        }
+      }
+      ord.forEach(function (i, n) {
         var r = rs[i], e = set[i];
+        var xp = xs ? xs[n] * k : x0 * k + run;
         e.style.backgroundSize = w.toFixed(1) + 'px ' + h.toFixed(1) + 'px';
-        e.style.backgroundPosition = (-(x0 * k + run)).toFixed(1) + 'px ' + (-(y0 * k + (r.top - top))).toFixed(1) + 'px';
+        e.style.backgroundPosition = (-xp).toFixed(1) + 'px ' + (-(y0 * k + (r.top - top))).toFixed(1) + 'px';
         run += r.width;
       });
     };
