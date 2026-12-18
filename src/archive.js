@@ -454,9 +454,8 @@
     duoSvg.innerHTML = '<filter id="arc-duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/>'
       + '<feComponentTransfer><feFuncR type="table" tableValues="0.0471 0.2431"/><feFuncG type="table" tableValues="0.0902 0.3529"/><feFuncB type="table" tableValues="0.1176 0.4235"/></feComponentTransfer></filter>';
     document.body.appendChild(duoSvg);
-    // (one cover across both side boxes, the search's and the opening's, as if seen through them — the middle column over
-    // its middle: "Split it across search and body preview", 2026-12-18; each box's layer sized and placed by the span from
-    // the search box's left to the opening box's right, so the two halves meet as one picture)
+    // (the cover across both side boxes, the search's and the opening's — "Split it across search and body preview",
+    // 2026-12-18; as one picture at first, each its own sliver since: duoPlace)
     var findRow = arc.querySelector('.arc-find-row');
     var sides = [peek].concat(findRow ? [findRow] : []);
     // (the middle column kept to its own cream and charcoal — it had the cover in teal for a while: "Have the center column be
@@ -471,20 +470,69 @@
       var m = /calc\(100% - ([\d.]+)px\)/.exec(c.backgroundSize || '');
       e.style.left = l + 'px'; e.style.right = (m ? Math.max(0, parseFloat(m[1]) - l) : 0) + 'px';
     };
+    // (each side box its own sliver of the cover, the liveliest two the picture has, rather than one picture split across
+    // both with its middle under the list — "Choose interesting parts of the image for the two columns", "Slivers",
+    // 2026-12-18: the cover read small on a canvas, its busiest strips the box's shape found by their edges, the two best
+    // that don't overlap much, the left one to the left box; a cover the canvas can't read (no CORS) cut at a third in
+    // from either side)
+    var duoCut = null;
+    var duoPick = function (src, done) {
+      var im = new Image(), out = null;
+      im.crossOrigin = 'anonymous';
+      im.onload = function () {
+        try {
+          var W = 96, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth));
+          var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+          var cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, W, H);
+          var px = cx.getImageData(0, 0, W, H).data, lum = new Float32Array(W * H), col = new Float32Array(W), row = new Float32Array(H);
+          for (var i = 0; i < W * H; i++) lum[i] = 0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2];
+          for (var y = 1; y < H - 1; y++) for (var x = 1; x < W - 1; x++) {
+            var g = Math.abs(lum[y * W + x + 1] - lum[y * W + x - 1]) + Math.abs(lum[(y + 1) * W + x] - lum[(y - 1) * W + x]);
+            col[x] += g; row[y] += g;
+          }
+          out = { col: col, row: row };
+        } catch (er) { out = null; }
+        done(out);
+      };
+      im.onerror = function () { done(null); };
+      im.src = src;
+    };
+    // (the best window of n along a profile p, as a fraction of its length, its start)
+    var duoBest = function (p, n, avoid) {
+      var len = p.length, best = -1, at = 0;
+      n = Math.max(1, Math.min(len, Math.round(n)));
+      for (var st = 0; st + n <= len; st++) {
+        var sum = 0; for (var q = st; q < st + n; q++) sum += p[q];
+        if (avoid != null) { var ov = Math.max(0, Math.min(st + n, avoid + n) - Math.max(st, avoid)) / n; sum *= 1 - 0.85 * ov; }
+        if (sum > best) { best = sum; at = st; }
+      }
+      return len > n ? at / (len - n) : 0.5;
+    };
     var duoPlace = function (set) {
       if (!duoDim) return;
       set.forEach(duoFit);
-      var rs = set.slice(0, sides.length).map(function (e) { return e.getBoundingClientRect(); });
-      var L = Math.min.apply(null, rs.map(function (r) { return r.left; })), R = Math.max.apply(null, rs.map(function (r) { return r.right; }));
-      var T = Math.min.apply(null, rs.map(function (r) { return r.top; })), B = Math.max.apply(null, rs.map(function (r) { return r.bottom; }));
-      var k = Math.max((R - L) / duoDim[0], (B - T) / duoDim[1]), w = duoDim[0] * k, h = duoDim[1] * k;
+      var rs = set.map(function (e) { return e.getBoundingClientRect(); });
+      var iw = duoDim[0], ih = duoDim[1];
+      // (each box's picture covers it; the room left along the long side is where the sliver can slide)
+      var fr = rs.map(function (r) { var k = Math.max(r.width / iw, r.height / ih); return { k: k, w: iw * k, h: ih * k, r: r }; });
+      var f0 = fr[0], wide = f0.w - f0.r.width > f0.h - f0.r.height;
+      var pos;
+      if (duoCut) {
+        var p = wide ? duoCut.col : duoCut.row, frac = wide ? f0.r.width / f0.w : f0.r.height / f0.h;
+        var n = p.length * frac, a0 = duoBest(p, n, null), st0 = Math.round(a0 * (p.length - Math.round(n)));
+        var a1 = duoBest(p, n, st0);
+        pos = [a0, a1];
+      } else pos = [1 / 3, 2 / 3];
+      // (the left box takes the sliver further left; sides is [opening, search], so the search box, at the left, gets the lesser)
+      var lo = Math.min(pos[0], pos[1]), hi = Math.max(pos[0], pos[1]);
       set.forEach(function (e, i) {
-        var o = rs[i];
-        e.style.backgroundSize = w.toFixed(1) + 'px ' + h.toFixed(1) + 'px';
-        e.style.backgroundPosition = (L + (R - L - w) / 2 - o.left).toFixed(1) + 'px ' + (T + (B - T - h) / 2 - o.top).toFixed(1) + 'px';
+        var f = fr[i], t = rs.length > 1 && rs[i].left < rs[1 - i].left ? lo : hi;
+        e.style.backgroundSize = f.w.toFixed(1) + 'px ' + f.h.toFixed(1) + 'px';
+        e.style.backgroundPosition = wide
+          ? (-(f.w - f.r.width) * t).toFixed(1) + 'px ' + ((f.r.height - f.h) / 2).toFixed(1) + 'px'
+          : ((f.r.width - f.w) / 2).toFixed(1) + 'px ' + (-(f.h - f.r.height) * t).toFixed(1) + 'px';
       });
     };
-    addEventListener('resize', function () { if (duoOn >= 0) duoPlace(duoSets[duoOn]); });
     var duoPeek = function (src) {
       if ((src || '') === duoSrc) return;
       duoSrc = src || '';
@@ -494,13 +542,17 @@
       im.onload = function () {
         if (duoSrc !== src) return;
         var nb = duoOn === 0 ? 1 : 0, back = duoSets[nb];
-        duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
-        back.forEach(function (e) { var u = 'url("' + src.replace(/"/g, '%22') + '")'; e.style.backgroundImage = u; });
-        duoPlace(back);
-        back.forEach(function (e) { e.classList.add('is-on'); });
-        if (front) front.forEach(function (e) { e.classList.remove('is-on'); });
-        duoOn = nb;
-        boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
+        duoPick(src, function (cut) {
+          if (duoSrc !== src) return;
+          duoCut = cut;
+          duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
+          back.forEach(function (e) { var u = 'url("' + src.replace(/"/g, '%22') + '")'; e.style.backgroundImage = u; });
+          duoPlace(back);
+          back.forEach(function (e) { e.classList.add('is-on'); });
+          if (front) front.forEach(function (e) { e.classList.remove('is-on'); });
+          duoOn = nb;
+          boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
+        });
       };
       im.src = src;
     };
