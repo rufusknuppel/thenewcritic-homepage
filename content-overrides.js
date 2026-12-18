@@ -323,7 +323,8 @@ module.exports = {
     author: 'Will Diana',
   },
   'pdoom': {
-    kicker: 'Ideas & Culture',
+    // ("p(doom) Ideas & Technology", 2026-12-18)
+    kicker: 'Ideas & Technology',
     author: 'Rufus Knuppel',
   },
   'a-cruel-joke-is-still-a-joke': {
