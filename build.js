@@ -6570,6 +6570,12 @@ function renderArchiveIndexSection(key, label, posts) {
   const item = (p) => {
     const rest = arcIndexRest(key, p);
     const subj = key === 'postscript' && rest;
+    // (the meta as the front page prints it under a title: the writer in capitals, the kicker under, then the section and
+    // the date, a dot between — "Print the metas in the same way they are printed on the homepage", 2026-12-18; build's
+    // .tri-by, .tri-by--kick, .tri-by--sec)
+    const kick = (p.kicker || '').trim();
+    const sec = SECTION_BY_LINK.get(p.link) || label;
+    const on = arcIndexDate(p);
     return `<a class="arc-ix-item" href="${escapeHtml(p.link)}" rel="noopener"`
       + ` data-title="${escapeHtml(arcIndexKey(p.title))}" data-author="${escapeHtml((p.author || '').toLowerCase())}"`
       + ` data-kicker="${escapeHtml((p.kicker || ARC_TAGS[slugOf(p.link)] || '').toLowerCase())}" data-section="${key}" data-slug="${escapeHtml(slugOf(p.link))}">`
@@ -6580,7 +6586,7 @@ function renderArchiveIndexSection(key, label, posts) {
       // (its meta and dek opened under the title under the hand; each writer in it pressed filters to them — "Author should
       // hover so that writer can be selected", 2026-12-17: src/archive.js — "Hovering a post in the archive middle column should
       // expand to show its meta and dek. No dek in body text column", 2026-12-17)
-      + `<span class="arc-ix-more" aria-hidden="true"><span class="arc-ix-more__in"><span class="arc-ix-more__slide"><span class="arc-ix-meta">${(p.author || '').split(/\s*(?:,|&|\band\b)\s*/).filter(Boolean).map((n) => `<span class="arc-ix-meta__by" role="button" tabindex="-1" data-name="${escapeHtml(n)}">${escapeHtml(n)}</span>`).join(' &amp; ')}${p.author ? ' <span class="meta-dot">&middot;</span> ' : ''}<span class="arc-ix-meta__on"${tsAttr(p)}>${arcIndexDate(p)}</span></span>`
+      + `<span class="arc-ix-more" aria-hidden="true"><span class="arc-ix-more__in"><span class="arc-ix-more__slide"><span class="arc-ix-meta">${p.author ? `<span class="arc-ix-meta__l arc-ix-meta__l--by">${p.author.split(/\s*(?:,|&|\band\b)\s*/).filter(Boolean).map((n) => `<span class="arc-ix-meta__by" role="button" tabindex="-1" data-name="${escapeHtml(n)}">${escapeHtml(n)}</span>`).join(' &amp; ')}</span>` : ''}${kick ? `<span class="arc-ix-meta__l arc-ix-meta__l--kick">${escapeHtml(kick)}</span>` : ''}<span class="arc-ix-meta__l arc-ix-meta__l--sec">${escapeHtml(sec)}${sec && on ? '<span class="meta-dot"> &middot; </span>' : ''}<span class="arc-ix-meta__on"${tsAttr(p)}>${on}</span></span></span>`
       + `${arcDek(p) ? `<span class="arc-ix-dek">${arcDek(p)}</span>` : ''}</span></span></span></a>`;
   };
   return `<section class="arc-ix-sec arc-ix-sec--${key}" data-section="${key}" aria-label="${label}">
@@ -6635,12 +6641,14 @@ function renderArchivePage(posts) {
   const used = new Set(posts.flatMap((p) => kickerCategories(p.kicker)));
   // (Editors' Notes left out of the search's topics — "Remove editor's notes from the search list", 2026-12-18; its posts
   // stay in their own section)
+  // (each topic written in sentence case, AI kept whole — "Make the topics in the search sentence case", 2026-12-18; style.css
+  // THE SEARCH'S TOPICS IN SENTENCE CASE lets the letters stand as written)
   const cats = ARC_CATEGORIES.filter((c) => used.has(c.toLowerCase()) && !/^editors/i.test(c));
   const catsHtml = !cats.length ? '' : `<nav class="arc-cats" aria-label="Categories"><ul class="arc-cats__list">${cats.map((c) => /^editors/i.test(c)
     // (Editors' Notes among the topics keeps the whole Editors' Notes section, not only the posts its kicker names — six,
     // not two, 2026-12-17)
     ? `<li><a class="arc-cat" href="#section=editors" data-kind="section" data-v="editors">${escapeHtml(c)}</a></li>`
-    : `<li><a class="arc-cat" href="#topic=${encodeURIComponent(c.toLowerCase())}" data-kind="topic" data-v="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</a></li>`).join('')}</ul></nav>`;
+    : `<li><a class="arc-cat" href="#topic=${encodeURIComponent(c.toLowerCase())}" data-kind="topic" data-v="${escapeHtml(c.toLowerCase())}">${escapeHtml(/^[A-Z]+$/.test(c) ? c : c.charAt(0) + c.slice(1).toLowerCase())}</a></li>`).join('')}</ul></nav>`;
   // (a line of the sections over the topics for an hour — "Add a line above the topics in search", then "Remove essays,
   // postscript, section from under search", 2026-12-17)
   const peekJson = archivePeekJson(posts);
