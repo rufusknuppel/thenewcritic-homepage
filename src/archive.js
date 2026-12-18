@@ -340,7 +340,10 @@
     if (swap) {
       var a = prev.querySelector('.arc-ix-more'), b = r.querySelector('.arc-ix-more');
       if (a && b) {
-        var ha = a.getBoundingClientRect().height, hb = b.scrollHeight;
+        // (the opening room's height measured to the fraction, not scrollHeight's whole pixel, so the list under the two
+        // rooms doesn't wobble the odd part-pixel as it settles — "Still seeing a tiny wobble sometimes on lower posts on
+        // archive hovers", 2026-12-18)
+        var ha = a.getBoundingClientRect().height, hb = b.getBoundingClientRect().height;
         [a, b].forEach(function (m) { m.style.transition = 'none'; m.style.overflow = 'hidden'; });
         a.style.height = ha + 'px'; b.style.height = '0px';
         prev.classList.add('is-swap-out');
