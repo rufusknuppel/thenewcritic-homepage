@@ -57,7 +57,11 @@
       // (a category keeps the posts whose kicker names it, alone or joined by & — "Arts & Letters" under Arts and under
       // Letters; a card's whole kicker still keeps its own: build.js THE CATEGORIES UNDER THE SEARCH)
       var k = r.getAttribute('data-kicker') || '';
-      var on = (!sec || r.getAttribute('data-section') === sec) && (!topic || k === topic || k.split(/\s*&\s*/).indexOf(topic) > -1);
+      // (every contra filed under Arts and under Culture as well, its own kicker — Music, Books… — kept: "File all the
+      // contras under arts & culture", 2026-12-18)
+      var cats = k.split(/\s*&\s*/);
+      if (r.getAttribute('data-section') === 'contra') cats.push('arts', 'culture');
+      var on = (!sec || r.getAttribute('data-section') === sec) && (!topic || k === topic || cats.indexOf(topic) > -1);
       if (on && who) on = /^(essays|contra)$/.test(r.getAttribute('data-section'))
         && (r.getAttribute('data-author') || '').split(/\s*(?:&|,|\band\b)\s*/).some(function (n) { return n.trim() === who; });
       else if (on) for (var w = 0; w < words.length; w++) if (textOf(r).indexOf(words[w]) < 0) { on = false; break; }
