@@ -489,24 +489,47 @@
           var cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, W, H);
           var px = cx.getImageData(0, 0, W, H).data, lum = new Float32Array(W * H), sat = new Float64Array((W + 1) * (H + 1));
           for (var i = 0; i < W * H; i++) lum[i] = 0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2];
-          // (each cell's edge strength, summed into a table so any window's total is four reads)
+          // (a blank border round the cover — white, black or a flat colour, a strip on one side or a frame on all four —
+          // found and left out: a line of the grid is border while every cell in it is within a little of the colour of the
+          // cover's outermost line, and the line just inside it goes too, the seam the shrinking blurred; never more than a
+          // fifth off any side — "Don't include borders", 2026-12-18)
+          var flat = function (a0, step, n, ref) {
+            for (var j = 0; j < n; j++) { var q = (a0 + j * step) * 4; if (Math.abs(px[q] - ref[0]) > 22 || Math.abs(px[q + 1] - ref[1]) > 22 || Math.abs(px[q + 2] - ref[2]) > 22) return false; }
+            return true;
+          };
+          var mean = function (a0, step, n) {
+            var m = [0, 0, 0];
+            for (var j = 0; j < n; j++) { var q = (a0 + j * step) * 4; m[0] += px[q]; m[1] += px[q + 1]; m[2] += px[q + 2]; }
+            return [m[0] / n, m[1] / n, m[2] / n];
+          };
+          var trim = function (line, n, lim) { // line(t) -> [start, step, count] of the t-th line in from that side
+            var L = line(0), ref = mean(L[0], L[1], L[2]), t = 0;
+            while (t < lim) { L = line(t); if (!flat(L[0], L[1], L[2], ref)) break; t++; }
+            return t ? Math.min(lim, t + 1) : 0;
+          };
+          var mx = Math.floor(W / 5), my = Math.floor(H / 5);
+          var gy0 = trim(function (t) { return [t * W, 1, W]; }, W, my);
+          var gy1 = H - trim(function (t) { return [(H - 1 - t) * W, 1, W]; }, W, my);
+          var gx0 = trim(function (t) { return [t, W, H]; }, H, mx);
+          var gx1 = W - trim(function (t) { return [W - 1 - t, W, H]; }, H, mx);
+          // (each cell's edge strength, inside the picture only, summed into a table so any window's total is four reads)
           for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-            var g = (x > 0 && x < W - 1 && y > 0 && y < H - 1) ? Math.abs(lum[y * W + x + 1] - lum[y * W + x - 1]) + Math.abs(lum[(y + 1) * W + x] - lum[(y - 1) * W + x]) : 0;
+            var g = (x > gx0 && x < gx1 - 1 && y > gy0 && y < gy1 - 1) ? Math.abs(lum[y * W + x + 1] - lum[y * W + x - 1]) + Math.abs(lum[(y + 1) * W + x] - lum[(y - 1) * W + x]) : 0;
             sat[(y + 1) * (W + 1) + x + 1] = g + sat[y * (W + 1) + x + 1] + sat[(y + 1) * (W + 1) + x] - sat[y * (W + 1) + x];
           }
-          out = { W: W, H: H, sat: sat };
+          out = { W: W, H: H, sat: sat, box: [gx0, gy0, gx1, gy1] };
         } catch (er) { out = null; }
         done(out);
       };
       im.onerror = function () { done(null); };
       im.src = src;
     };
-    // (the best window nw × nh on the grid, as fractions of the room it can slide in, x and y; a second one kept off the
-    // first: its score cut by how much of it the first covers)
+    // (the best window nw × nh on the grid inside the picture's own box, given as its middle, a fraction of the cover across
+    // and down; a second one kept off the first: its score cut by how much of it the first covers)
     var duoBest = function (c, nw, nh, avoid) {
-      var W = c.W, H = c.H, t = c.sat, best = -1, bx = 0, by = 0;
-      nw = Math.max(1, Math.min(W, Math.round(nw))); nh = Math.max(1, Math.min(H, Math.round(nh)));
-      for (var y = 0; y + nh <= H; y++) for (var x = 0; x + nw <= W; x++) {
+      var W = c.W, H = c.H, t = c.sat, b = c.box, best = -1, bx = b[0], by = b[1];
+      nw = Math.max(1, Math.min(b[2] - b[0], Math.round(nw))); nh = Math.max(1, Math.min(b[3] - b[1], Math.round(nh)));
+      for (var y = b[1]; y + nh <= b[3]; y++) for (var x = b[0]; x + nw <= b[2]; x++) {
         var v = t[(y + nh) * (W + 1) + x + nw] - t[y * (W + 1) + x + nw] - t[(y + nh) * (W + 1) + x] + t[y * (W + 1) + x];
         if (avoid) {
           var ox = Math.max(0, Math.min(x + nw, avoid.x + nw) - Math.max(x, avoid.x)), oy = Math.max(0, Math.min(y + nh, avoid.y + nh) - Math.max(y, avoid.y));
@@ -514,38 +537,49 @@
         }
         if (v > best) { best = v; bx = x; by = y; }
       }
-      return { x: bx, y: by, fx: W > nw ? bx / (W - nw) : 0.5, fy: H > nh ? by / (H - nh) : 0.5 };
+      return { x: bx, y: by, cx: (bx + nw / 2) / W, cy: (by + nh / 2) / H };
     };
+    var duoHand = null;
     var duoPlace = function (set) {
       if (!duoDim) return;
       set.forEach(duoFit);
       var rs = set.map(function (e) { return e.getBoundingClientRect(); });
       var iw = duoDim[0], ih = duoDim[1], r0 = rs[0];
       if (!r0.width || !r0.height) return;
-      // (the picture drawn a little larger than the box needs, 12%, so a blank border round a cover doesn't show; larger
-      // still for a picture close to the box's own shape, till each sliver is under half its short way and the two can
-      // differ — "Narrow covers repeat themselves")
-      var k0 = Math.max(r0.width / iw, r0.height / ih), fw0 = r0.width / (iw * k0), fh0 = r0.height / (ih * k0);
-      var z = Math.min(2.5, Math.max(1.12, Math.min(fw0, fh0) / 0.48));
+      // (the picture inside its border, as fractions of the cover)
+      var b = duoCut ? [duoCut.box[0] / duoCut.W, duoCut.box[1] / duoCut.H, duoCut.box[2] / duoCut.W, duoCut.box[3] / duoCut.H] : [0.02, 0.02, 0.98, 0.98];
+      var cw = iw * (b[2] - b[0]), ch = ih * (b[3] - b[1]);
+      // (the picture drawn just large enough to fill the box, a hair over; a little larger for a picture close to the box's
+      // own shape, so the two slivers can differ, but never past 1.35 — "don't zoom too aggressively", 2026-12-18; it
+      // went to 2.5 before)
+      var k0 = Math.max(r0.width / cw, r0.height / ch), fw0 = r0.width / (cw * k0), fh0 = r0.height / (ch * k0);
+      var z = Math.min(1.35, Math.max(1.02, Math.min(fw0, fh0) / 0.7));
       var picks;
-      if (duoCut) {
-        var nw = duoCut.W * fw0 / z, nh = duoCut.H * fh0 / z;
+      // (a cover picked by hand where the edges chose badly — its two middles in build.js's COVER_SLIVERS — else the two
+      // liveliest windows, else a third in from either side)
+      if (duoHand) picks = [{ cx: duoHand[0][0], cy: duoHand[0][1] }, { cx: duoHand[1][0], cy: duoHand[1][1] }];
+      else if (duoCut) {
+        var nw = duoCut.W * (r0.width / (iw * k0 * z)), nh = duoCut.H * (r0.height / (ih * k0 * z));
         var p0 = duoBest(duoCut, nw, nh, null), p1 = duoBest(duoCut, nw, nh, p0);
         picks = [p0, p1];
-      } else picks = [{ fx: 1 / 3, fy: 0.5 }, { fx: 2 / 3, fy: 0.5 }];
-      // (the left box, the search's, takes the sliver further left, or higher when they stand one over the other)
-      picks.sort(function (a, b) { return Math.abs(a.fx - b.fx) > 0.05 ? a.fx - b.fx : a.fy - b.fy; });
+      } else picks = [{ cx: 1 / 3, cy: 0.5 }, { cx: 2 / 3, cy: 0.5 }];
+      // (the left box, the search's, takes the sliver further left, or higher when they stand one over the other; a hand
+      // pick is taken in the order given)
+      if (!duoHand) picks.sort(function (a, c) { return Math.abs(a.cx - c.cx) > 0.05 ? a.cx - c.cx : a.cy - c.cy; });
       set.forEach(function (e, i) {
-        var r = rs[i], k = Math.max(r.width / iw, r.height / ih) * z, w = iw * k, h = ih * k;
-        var left = rs.length > 1 && r.left <= rs[1 - i].left, pk = picks[left ? 0 : 1];
+        var r = rs[i], k = Math.max(r.width / cw, r.height / ch) * z, w = iw * k, h = ih * k;
+        var left = rs.length < 2 || r.left <= rs[1 - i].left, pk = picks[left ? 0 : 1];
+        // (the window's middle on the pick, slid back inside the picture's box where it would cross the border)
+        var vw = r.width / k, vh = r.height / k;
+        var x0 = Math.min(Math.max(pk.cx * iw - vw / 2, b[0] * iw), b[2] * iw - vw), y0 = Math.min(Math.max(pk.cy * ih - vh / 2, b[1] * ih), b[3] * ih - vh);
         e.style.backgroundSize = w.toFixed(1) + 'px ' + h.toFixed(1) + 'px';
-        e.style.backgroundPosition = (-(w - r.width) * pk.fx).toFixed(1) + 'px ' + (-(h - r.height) * pk.fy).toFixed(1) + 'px';
+        e.style.backgroundPosition = (-x0 * k).toFixed(1) + 'px ' + (-y0 * k).toFixed(1) + 'px';
       });
     };
     // (placed again as the window changes size — the boxes do too)
     var duoRT = 0;
     addEventListener('resize', function () { clearTimeout(duoRT); duoRT = setTimeout(function () { if (duoOn >= 0) duoPlace(duoSets[duoOn]); }, 60); });
-    var duoPeek = function (src) {
+    var duoPeek = function (src, hand) {
       if ((src || '') === duoSrc) return;
       duoSrc = src || '';
       if (!src) { duoSets.forEach(function (set) { set.forEach(function (e) { e.classList.remove('is-on'); }); }); duoOn = -1; boxes.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
@@ -560,7 +594,7 @@
           // even a quick run down the list fades each cover in rather than cutting to it)
           var nb = (duoOn + 1) % 3, back = duoSets[nb], prev = duoOn >= 0 ? duoSets[duoOn] : null, old = duoSets[(nb + 1) % 3];
           back.forEach(function (e) { e.style.transition = 'none'; e.classList.remove('is-on'); void e.offsetWidth; e.style.transition = ''; });
-          duoCut = cut;
+          duoCut = cut; duoHand = hand && hand.length === 2 ? hand : null;
           duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
           back.forEach(function (e) { e.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; });
           duoPlace(back);
@@ -697,7 +731,7 @@
       // (a post with no opening to show — one kept off Substack, as the asteriskmag piece — leaves the last one standing
       // rather than an empty column, 2026-12-17)
       if (!d || !(d.p || d).length) return;
-      duoPeek(d.i);
+      duoPeek(d.i, d.c);
       peekAt = r;
       var txt = function (sel) { var e = r.querySelector(sel); return e ? e.textContent.trim() : ''; };
       var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };

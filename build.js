@@ -6599,6 +6599,11 @@ function renderArchiveIndexSection(key, label, posts) {
       </div>
     </section>`;
 }
+// THE COVERS' SLIVERS PICKED BY HAND (2026-12-18 — "yes hand pick but don't zoom too aggressively"): where the edges
+// src/archive.js reads off a cover chose dull or cut parts for the two side boxes, the middles of the two slivers to show,
+// each [across, down] as fractions of the whole cover, the search's box first, then the opening's
+const COVER_SLIVERS = {
+};
 function archivePeekJson(posts) {
   // THE POST'S OPENING IN THE RIGHT COLUMN (2026-10-24 — "On hover, I want the right column to fill with a body text
   // preview of the post, set 54px from top bottom and sides"; the date out of it since — "Remove the date from the
@@ -6619,7 +6624,9 @@ function archivePeekJson(posts) {
     // (and its cover, sized for the column, for the duotone behind the opening — "Make the background of the body text preview
     // on the archive a duotone version of the cover image", 2026-12-18: src/archive.js duoPeek)
     const cover = p.image ? (cdnVariant(p.image, 900) || p.image) : '';
-    peek[slugOf(p.link)] = cover ? { p: keep, i: cover } : { p: keep };
+    const e = cover ? { p: keep, i: cover } : { p: keep };
+    if (cover && COVER_SLIVERS[slugOf(p.link)]) e.c = COVER_SLIVERS[slugOf(p.link)];
+    peek[slugOf(p.link)] = e;
   }
   return JSON.stringify(peek);
 }
