@@ -6673,6 +6673,12 @@ function renderArchivePage(posts) {
   // postscript, section from under search", 2026-12-17)
   const peekJson = archivePeekJson(posts);
   const peekV = crypto.createHash('sha1').update(peekJson).digest('hex').slice(0, 10);
+  // (the top entry's opening and cover written into the page itself, so they stand there as the page appears rather
+  // than coming in once archive-peek.json has — "On archive, page loads and then image backgrounds come in", 2026-12-18:
+  // src/archive.js reads it before the rest arrives)
+  const firstSlug = (/data-slug="([^"]+)"/.exec(cols) || [])[1];
+  const firstData = firstSlug ? JSON.parse(peekJson)[firstSlug] : null;
+  const firstPeek = firstData ? `<script type="application/json" class="arc-peek__first" data-slug="${escapeHtml(firstSlug)}">${JSON.stringify(firstData).replace(/</g, '\\u003c')}</script>` : '';
   // (the page turned over, charcoal from the root down, red since — "I want the background of the archive to charcoal and
   // everything to flipped", 2026-10-22: html.is-archive, style.css THE ARCHIVE TURNED OVER; the browser's bar with it)
   return renderFrontPage({
@@ -6695,7 +6701,7 @@ function renderArchivePage(posts) {
     <div class="arc-ix arc-ix--foot">${eds}</div>
     ${writersHtml}
     <p class="arc-none" hidden>Nothing matches</p>
-    <aside class="arc-peek" aria-hidden="true" data-src="archive-peek.json?v=${peekV}"><div class="arc-peek__body"></div></aside>
+    <aside class="arc-peek" aria-hidden="true" data-src="archive-peek.json?v=${peekV}"><div class="arc-peek__body"></div>${firstPeek}</aside>
   </div>
 </section>`,
   }).replace('<html lang="en">', '<html lang="en" class="is-archive">');

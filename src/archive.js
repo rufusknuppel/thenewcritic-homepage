@@ -273,7 +273,7 @@
   // renderArchivePage); the paragraphs that would run past the column's foot dropped and the one crossing it cut at its
   // last whole line with an ellipsis, as the front page's previews are; it stays till another entry takes its place
   // (style.css THE POST'S OPENING IN THE RIGHT COLUMN)
-  var peek = arc.querySelector('.arc-peek'), peekData = null, peekWant = null;
+  var peek = arc.querySelector('.arc-peek'), peekData = null, peekWant = null, peekPart = false;
   // THE TITLE OPENED AFTER A MOMENT (2026-12-17 — "Make the hover movement gentler on archive only, waiting for a second
   // before expanding list to show meta/dek"): a title held under the hand a second opens its meta and dek (is-open, style.css
   // THE POST OPENED UNDER THE HAND), a hand passing over opens nothing, and leaving closes it gently (is-closing)
@@ -599,6 +599,7 @@
       duoSrc = src || '';
       if (!src) { duoSets.forEach(function (set) { set.forEach(function (e) { e.classList.remove('is-on'); }); }); duoOn = -1; boxes.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
       var im = new Image();
+      im.crossOrigin = 'anonymous'; // (the same fetch as duoPick's, so the picture is loaded once)
       im.onload = function () {
         if (duoSrc !== src) return;
         duoPick(src, function (cut) {
@@ -615,7 +616,10 @@
           duoPlace(back);
           old.forEach(function (e) { e.style.zIndex = '-3'; });
           if (prev) prev.forEach(function (e) { e.style.zIndex = '-2'; });
-          back.forEach(function (e) { e.style.zIndex = '-1'; void e.offsetWidth; e.classList.add('is-on'); });
+          // (the page's first cover there at once, not faded in: it comes with the page)
+          var firstOne = duoOn < 0;
+          back.forEach(function (e) { e.style.zIndex = '-1'; if (firstOne) e.style.transition = 'none'; void e.offsetWidth; e.classList.add('is-on'); });
+          if (firstOne) requestAnimationFrame(function () { requestAnimationFrame(function () { back.forEach(function (e) { e.style.transition = ''; }); }); });
           duoOn = nb;
           boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
         });
@@ -743,6 +747,7 @@
     var showPeek = function (r) {
       if (!peekData) { peekWant = r; return; }
       var d = peekData[r.getAttribute('data-slug')];
+      if (!d && peekPart) { peekWant = r; return; } // (only the page's own first opening in yet: this one when the rest comes)
       // (a post with no opening to show — one kept off Substack, as the asteriskmag piece — leaves the last one standing
       // rather than an empty column, 2026-12-17)
       if (!d || !(d.p || d).length) return;
@@ -804,11 +809,16 @@
     // meanwhile shown when they come)
     var loadPeek = function () {
       fetch(peek.getAttribute('data-src')).then(function (res) { return res.json(); }).then(function (d) {
-        peekData = d;
+        peekData = d; peekPart = false;
         if (peekWant) showPeek(peekWant);
       }).catch(function () {});
     };
-    if (document.readyState === 'complete') loadPeek(); else addEventListener('load', loadPeek, { once: true });
+    // (at once since, not once the page is in, and the top entry's own opening and cover read from the page first, so they
+    // stand there as it appears — "On archive, page loads and then image backgrounds come in", 2026-12-18: build.js
+    // .arc-peek__first)
+    var first = peek.querySelector('script.arc-peek__first');
+    if (first) { try { peekData = {}; peekData[first.getAttribute('data-slug')] = JSON.parse(first.textContent); peekPart = true; } catch (er) { peekData = null; } }
+    loadPeek();
     // (the top entry's opening there from the first look — the newest essay — and the search's top result as the
     // index narrows, till a hand comes onto an entry — "Auto display on open the most recent essay" / "Or whatever the
     // top result is of the search", 2026-10-24)
