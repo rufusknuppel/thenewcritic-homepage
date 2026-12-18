@@ -9,6 +9,15 @@
   var arc = document.querySelector('.arc');
   var items = arc ? [].slice.call(arc.querySelectorAll('.arc-ix-item')) : [];
   if (!items.length) return;
+  // (each entry's title again at the head of its opened stack, larger and broken over lines — "Split title up over multiple
+  // lines make another 25% bigger ... after sufficient hover, the title should disappear, a space should open and then whole
+  // title/meta/dek stack should fade in", 2026-12-18: style.css THE OPENED STACK FADES IN WHOLE)
+  items.forEach(function (r) {
+    var t = r.querySelector('.arc-ix-title'), sl = r.querySelector('.arc-ix-more__slide');
+    if (!t || !sl || sl.querySelector('.arc-ix-big')) return;
+    var big = document.createElement('span'); big.className = 'arc-ix-big'; big.textContent = t.textContent.replace(/\s+/g, ' ').trim();
+    sl.insertBefore(big, sl.firstChild);
+  });
   var grps = [].slice.call(arc.querySelectorAll('.arc-ix-grp'));
   var secs = [].slice.call(arc.querySelectorAll('.arc-ix-sec'));
   var none = arc.querySelector('.arc-none');
@@ -282,9 +291,9 @@
       if (m) { m.removeEventListener('animationend', end); m.removeEventListener('transitionend', end); }
       if (!r.classList.contains('is-closing')) return; // (opened again meanwhile: its room is the opening's now)
       r.classList.remove('is-closing', 'is-swap-out');
-      if (m) { m.style.transition = m.style.height = m.style.overflow = ''; }
+      if (m) { m.style.transition = m.style.height = m.style.overflow = m.style.marginTop = ''; }
     };
-    var end = function (e) { if (e.target === m && (e.animationName === 'arc-ix-shut' || e.propertyName === 'height')) done(); };
+    var end = function (e) { if (e.target === m && (/^arc-ix-shut/.test(e.animationName || '') || e.propertyName === 'height')) done(); };
     if (m) { m.addEventListener('animationend', end); m.addEventListener('transitionend', end); }
     r.__shutT = setTimeout(done, 900);
   };
@@ -321,9 +330,12 @@
     if (!t || !box) return;
     var cs = getComputedStyle(box);
     var room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var w = t.offsetWidth, g = w > 0 ? Math.max(1, Math.min(GROW, room / w)) : 1;
-    t.style.setProperty('--grow', g.toFixed(4));
-    r.style.setProperty('--grow-pad', ((g - 1) * t.offsetHeight / 2).toFixed(2) + 'px');
+    // (no scaling since — the stack's own larger title takes the title's place: style.css THE OPENED STACK FADES IN WHOLE;
+    // the shut title's height given to the entry, --lh, for the stack to lie over it)
+    void room; void GROW;
+    t.style.setProperty('--grow', '1');
+    r.style.setProperty('--grow-pad', '0px');
+    if (!r.classList.contains('is-open') && !r.classList.contains('is-closing')) r.style.setProperty('--lh', t.getBoundingClientRect().height + 'px');
   };
   var openNow = function (r, byHand) {
     var prev = openItem;
@@ -333,7 +345,7 @@
         clearTimeout(prev.__shutT);
         prev.classList.remove('is-open', 'is-closing', 'is-swap', 'is-swap-out', 'is-given');
         var pm = prev.querySelector('.arc-ix-more');
-        if (pm) pm.style.transition = pm.style.height = pm.style.overflow = '';
+        if (pm) pm.style.transition = pm.style.height = pm.style.overflow = pm.style.marginTop = '';
       }
       openItem = r;
       if (r.classList.contains('is-open') && !r.classList.contains('is-closing')) return;
@@ -341,7 +353,7 @@
       r.classList.remove('is-closing', 'is-swap', 'is-swap-out');
       r.classList.add('is-given');
       var rm = r.querySelector('.arc-ix-more');
-      if (rm) rm.style.transition = rm.style.height = rm.style.overflow = '';
+      if (rm) rm.style.transition = rm.style.height = rm.style.overflow = rm.style.marginTop = '';
       r.classList.add('is-open');
       return;
     }
@@ -368,16 +380,19 @@
         // rooms doesn't wobble the odd part-pixel as it settles — "Still seeing a tiny wobble sometimes on lower posts on
         // archive hovers", 2026-12-18)
         var ha = a.getBoundingClientRect().height, hb = b.getBoundingClientRect().height;
+        var la = getComputedStyle(prev).getPropertyValue('--lh') || '0px', lb = getComputedStyle(r).getPropertyValue('--lh') || '0px';
         [a, b].forEach(function (m) { m.style.transition = 'none'; m.style.overflow = 'hidden'; });
         a.style.height = ha + 'px'; b.style.height = '0px';
+        a.style.marginTop = 'calc(-1 * ' + la + ')'; b.style.marginTop = '0px';
         prev.classList.add('is-swap-out');
         void a.offsetHeight;
-        [a, b].forEach(function (m) { m.style.transition = 'height 260ms cubic-bezier(0.4, 0, 0.2, 1) 160ms'; });
+        [a, b].forEach(function (m) { m.style.transition = 'height 260ms cubic-bezier(0.4, 0, 0.2, 1) 160ms, margin-top 260ms cubic-bezier(0.4, 0, 0.2, 1) 160ms'; });
         a.style.height = '0px'; b.style.height = hb + 'px';
+        a.style.marginTop = '0px'; b.style.marginTop = 'calc(-1 * ' + lb + ')';
         // (the opening room let go to its own height when its move has ended — the shutting one lets itself go, shutItem)
         var fin = function () {
           clearTimeout(b.__swapT); b.removeEventListener('transitionend', onEnd);
-          if (r.classList.contains('is-open')) { b.style.transition = b.style.height = b.style.overflow = ''; }
+          if (r.classList.contains('is-open')) { b.style.transition = b.style.height = b.style.overflow = b.style.marginTop = ''; }
         };
         var onEnd = function (e) { if (e.target === b && e.propertyName === 'height') fin(); };
         clearTimeout(b.__swapT);
@@ -411,7 +426,7 @@
   // pointer on date or dek", 2026-12-18)
   arc.addEventListener('click', function (e) {
     var m = e.target.closest && e.target.closest('.arc-ix-more');
-    if (m && !e.target.closest('.arc-ix-meta__by, .arc-ix-meta__topic')) { e.preventDefault(); e.stopPropagation(); }
+    if (m && !e.target.closest('.arc-ix-meta__by, .arc-ix-meta__topic, .arc-ix-big')) { e.preventDefault(); e.stopPropagation(); }
   }, true);
   // (a topic in a title's opened meta pressed narrows the list to it, as the search's topics do, and pressed again lets it
   // go — "have topics hover too", 2026-12-18)
