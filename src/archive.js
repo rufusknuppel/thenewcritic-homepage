@@ -19,7 +19,7 @@
       if (n.nodeType === 3) return n.nodeValue;
       if (n.nodeType !== 1 || (n !== t && getComputedStyle(n).display === 'none')) return '';
       return [].map.call(n.childNodes, vis).join('');
-    })(t).replace(/\s+/g, ' ').trim();
+    })(t).replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim(); // (no soft hyphens: the stack's own breaks are its lines')
     sl.insertBefore(big, sl.firstChild);
   });
   var grps = [].slice.call(arc.querySelectorAll('.arc-ix-grp'));
