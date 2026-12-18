@@ -6621,7 +6621,16 @@ const COVER_SLIVERS = {
   'changing-of-the-guard': [0.51, 0.5, 1], // the doorway and the bird
   'a-garish-smile': [0.40, 0.5],
   'present-at-the-creation': [0.565, 0.5, 1], // the face
-  'bridge-over-troubled-water': [0.496, 0.5], // the face
+  'bridge-over-troubled-water': [0.496, 0.5, 1], // the face
+  'collegiate-value': [0.39, 0.5],
+  'theo-bakers-ruling-class': [0.44, 0.5, 1],
+  'veritas': [0.51, 0.5, 1], // the whole head
+  'nietzsche-in-friendship': [0.47, 0.5],
+  'freak-show': [0.45, 0.5],
+  'all-of-russells-men': [0.43, 0.5],
+  'in-the-beak-of-the-heron': [0.25, 0.5], // a bird in each box
+  'curtis-yarvin-jr': [0.64, 0.5],
+  'what-troubled-you-in-2025': [0.3, 0.5],
   'the-puri-teens': [0.32, 0.5],
   'mcnally-the-younger': [0.545, 0.5],
   'worse-than-you-think': [0.80, 0.5], // a figure in each box
