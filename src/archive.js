@@ -444,14 +444,15 @@
     peekHead.className = 'arc-peek__head';
     peek.insertBefore(peekHead, peekBody);
     // THE COVER IN DUOTONE BEHIND THE OPENING (2026-12-18 — "Make the background of the body text preview on the archive a
-    // duotone version of the cover image"): the post's cover filling the column under its opening, its tones mapped from the
-    // band's ink blue in the shadows to the box's cream in the lights (an SVG filter, #arc-duo; ink, not teal — "Or an ink
-    // blue duotone rather than teal"), laid on the cream faint enough that the charcoal text still reads on it; two layers, the new cover faded in over the old once it has loaded. style.css THE COVER IN DUOTONE
+    // duotone version of the cover image"): the post's cover filling the column under its opening, its tones mapped from a
+    // deep ink in the shadows to a light ink blue in the lights (an SVG filter, #arc-duo; ink, not teal — "Or an ink blue
+    // duotone rather than teal"; dark, its words cream on it — "Darken the image so that the text pops", 2026-12-18:
+    // .has-duo on the boxes while a cover shows); two layers, the new cover faded in over the old once it has loaded. style.css THE COVER IN DUOTONE
     var duoSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     duoSvg.setAttribute('aria-hidden', 'true'); duoSvg.setAttribute('width', '0'); duoSvg.setAttribute('height', '0');
     duoSvg.style.position = 'absolute';
     duoSvg.innerHTML = '<filter id="arc-duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/>'
-      + '<feComponentTransfer><feFuncR type="table" tableValues="0.1686 0.9686"/><feFuncG type="table" tableValues="0.2902 0.9647"/><feFuncB type="table" tableValues="0.3608 0.9451"/></feComponentTransfer></filter>';
+      + '<feComponentTransfer><feFuncR type="table" tableValues="0.0471 0.3725"/><feFuncG type="table" tableValues="0.0902 0.4941"/><feFuncB type="table" tableValues="0.1176 0.5765"/></feComponentTransfer></filter>';
     document.body.appendChild(duoSvg);
     // (one cover across both side boxes, the search's and the opening's, as if seen through them — the middle column over
     // its middle: "Split it across search and body preview", 2026-12-18; each box's layer sized and placed by the span from
@@ -476,7 +477,7 @@
       if ((src || '') === duoSrc) return;
       duoSrc = src || '';
       var front = duoOn >= 0 ? duoSets[duoOn] : null;
-      if (!src) { if (front) front.forEach(function (e) { e.classList.remove('is-on'); }); duoOn = -1; return; }
+      if (!src) { if (front) front.forEach(function (e) { e.classList.remove('is-on'); }); duoOn = -1; boxes.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
       var im = new Image();
       im.onload = function () {
         if (duoSrc !== src) return;
@@ -487,6 +488,7 @@
         back.forEach(function (e) { e.classList.add('is-on'); });
         if (front) front.forEach(function (e) { e.classList.remove('is-on'); });
         duoOn = nb;
+        boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
       };
       im.src = src;
     };
