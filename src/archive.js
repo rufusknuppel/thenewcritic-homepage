@@ -261,7 +261,20 @@
     if (!r.classList.contains('is-open')) return;
     r.classList.remove('is-open'); r.classList.add('is-closing');
     clearTimeout(r.__shutT);
-    r.__shutT = setTimeout(function () { r.classList.remove('is-closing'); }, 440);
+    // (the room let go when its own closing has ended, not on a clock — "Sometimes on close there's a small stutter in the
+    // post rows", 2026-12-18: a busy frame started the closing late and the clock cut it off short of shut; the clock kept
+    // only as a backstop)
+    var m = r.querySelector('.arc-ix-more');
+    var done = function () {
+      clearTimeout(r.__shutT);
+      if (m) { m.removeEventListener('animationend', end); m.removeEventListener('transitionend', end); }
+      if (!r.classList.contains('is-closing')) return; // (opened again meanwhile: its room is the opening's now)
+      r.classList.remove('is-closing', 'is-swap-out');
+      if (m) { m.style.transition = m.style.height = m.style.overflow = ''; }
+    };
+    var end = function (e) { if (e.target === m && (e.animationName === 'arc-ix-shut' || e.propertyName === 'height')) done(); };
+    if (m) { m.addEventListener('animationend', end); m.addEventListener('transitionend', end); }
+    r.__shutT = setTimeout(done, 900);
   };
   // (no cascade as a title over the hand shuts — "Cascade effects happens when selecting the next post below, because then
   // mouse hovers over the following post", 2026-12-17: the page scrolled up as the room above closes, so the title opened
@@ -309,11 +322,15 @@
         void a.offsetHeight;
         [a, b].forEach(function (m) { m.style.transition = 'height 260ms cubic-bezier(0.4, 0, 0.2, 1) 160ms'; });
         a.style.height = '0px'; b.style.height = hb + 'px';
+        // (the opening room let go to its own height when its move has ended — the shutting one lets itself go, shutItem)
+        var fin = function () {
+          clearTimeout(b.__swapT); b.removeEventListener('transitionend', onEnd);
+          if (r.classList.contains('is-open')) { b.style.transition = b.style.height = b.style.overflow = ''; }
+        };
+        var onEnd = function (e) { if (e.target === b && e.propertyName === 'height') fin(); };
         clearTimeout(b.__swapT);
-        b.__swapT = setTimeout(function () {
-          [a, b].forEach(function (m) { m.style.transition = m.style.height = m.style.overflow = ''; });
-          prev.classList.remove('is-swap-out');
-        }, 440);
+        b.addEventListener('transitionend', onEnd);
+        b.__swapT = setTimeout(fin, 900);
       }
     }
   };
