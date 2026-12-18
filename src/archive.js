@@ -594,22 +594,25 @@
       // all on archive", then "One face split across both boxes", 2026-12-18: the subject, the hand pick's or the found
       // one's centre, whole in the box on its side, and the other box as far from it as the cover goes, so no face or thing
       // is cut between the two; the one scale still, so they read as one picture's parts)
-      var xs = null;
+      var xs = null, blank = -1;
       if (ord.length === 2) {
         var lo = b[0] * iw, hi = b[2] * iw, wl = rs[ord[0]].width / k, wr = rs[ord[1]].width / k, sx = cx * iw;
         var clampX = function (x, ww) { return Math.min(Math.max(x, lo), hi - ww); };
         if (sx >= (lo + hi) / 2) {
           var xr = clampX(sx - wr / 2, wr), xl = lo;
-          if (xl + wl > xr) { xr = Math.min(hi - wr, Math.max(xr, lo + wl)); xl = Math.max(lo, xr - wl); }
+          if (xl + wl > xr) { xr = clampX(sx - wr / 2, wr); xl = lo; blank = 0; }
           xs = [xl, xr];
         } else {
           var xl2 = clampX(sx - wl / 2, wl), xr2 = hi - wr;
-          if (xl2 + wl > xr2) { xl2 = Math.max(lo, Math.min(xl2, hi - wr - wl)); xr2 = Math.min(hi - wr, xl2 + wl); }
+          if (xl2 + wl > xr2) blank = 1;
           xs = [xl2, xr2];
         }
       }
+      // (a cover too narrow for the two to stand apart: the subject whole in its box, the other box the duotone's plain deep
+      // ink, no picture — "On covers too narrow to separate", 2026-12-18: style.css THE OTHER BOX PLAIN INK)
       ord.forEach(function (i, n) {
         var r = rs[i], e = set[i];
+        e.classList.toggle('is-blank', blank === n);
         var xp = xs ? xs[n] * k : x0 * k + run;
         e.style.backgroundSize = w.toFixed(1) + 'px ' + h.toFixed(1) + 'px';
         e.style.backgroundPosition = (-xp).toFixed(1) + 'px ' + (-(y0 * k + (r.top - top))).toFixed(1) + 'px';
