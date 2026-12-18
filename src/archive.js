@@ -828,6 +828,8 @@
     var peekGo = function (ev) {
       var u = peekAt && peekAt.getAttribute('href');
       if (!u || (ev.type === 'click' && ev.button !== 0)) return;
+      // (on the words only, not the column's margins round them — "Only have it work on the text, not in the margins", 2026-12-18)
+      if (!(ev.target.closest && ev.target.closest('.arc-peek__body p'))) return;
       // (not when the hand was choosing words to copy)
       var sel = window.getSelection && window.getSelection();
       if (sel && !sel.isCollapsed && String(sel).trim() && peek.contains(sel.anchorNode)) return;

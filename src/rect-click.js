@@ -100,3 +100,24 @@
     }
   });
 })();
+
+// THE BODY TEXT OPENS ITS POST (2026-12-18 — "Have the same body text hover be true on homepage. Only have it work on the
+// text, not in the margins"): a click on a triptych's body text — its paragraphs, not the column's margins round them —
+// opens the post its title links to, as the archive's right column does; a modified or middle click to a new tab, and no
+// opening when the hand was choosing words to copy (style.css THE BODY TEXT TEAL UNDER THE HAND, ON THE FRONT PAGE)
+(function () {
+  function go(ev) {
+    var para = ev.target.closest && ev.target.closest('.tri-body p');
+    if (!para) return;
+    var card = para.closest('.tri'), a = card && card.querySelector('a.tri-title');
+    var u = a && a.getAttribute('href');
+    if (!u || (ev.type === 'click' && ev.button !== 0)) return;
+    var sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed && String(sel).trim() && para.closest('.tri-body').contains(sel.anchorNode)) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.type === 'auxclick') { window.open(u, '_blank', 'noopener'); return; }
+    location.href = u;
+  }
+  document.addEventListener('click', go);
+  document.addEventListener('auxclick', function (ev) { if (ev.button === 1) go(ev); });
+})();
+
