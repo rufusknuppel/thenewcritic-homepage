@@ -36,6 +36,10 @@
 //             CSS background-position, e.g. '50% 52.5%'
 
 module.exports = {
+  'theo-bakers-ruling-class': {
+    // (the new contra's kicker — "Letters & Technology should be kicker", 2026-12-18)
+    kicker: 'Letters & Technology',
+  },
   'is-gen-z-afraid-of-risk-or-just-more': {
     // (a category from the kickers doc — "Update kickers", 2026-12-18)
     kicker: 'Editors’ Notes',
