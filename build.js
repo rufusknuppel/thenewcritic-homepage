@@ -1318,8 +1318,9 @@ function applyDekBylines(posts) {
     // the prefix against post.author is too strict on its own — one
     // review's author field is "Nadav" where its dek says "Nadav Asal".
     const con = p.subtitle.match(/^(.+?)\s+contra\s+(.+)$/i);
+    // (and no "Contra" since — the work alone: "Remove the contras from the deks of contras", 2026-12-18)
     if (con && looksLikeName(con[1])) {
-      p.subtitle = `Contra ${con[2]}`;
+      p.subtitle = con[2];
       continue;
     }
 
@@ -1328,7 +1329,7 @@ function applyDekBylines(posts) {
     // in front of it for the branch above to strip.
     p.subtitle = p.subtitle
       .replace(POSTSCRIPT_DEK_PREFIX, '')
-      .replace(/^contra\s+/i, 'Contra ');
+      .replace(/^contra\s+/i, '');
   }
 }
 
