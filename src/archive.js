@@ -575,6 +575,7 @@
       var iw = duoDim[0], ih = duoDim[1];
       if (rs.some(function (r) { return !r.width || !r.height; })) return;
       var b = duoCut ? [duoCut.box[0] / duoCut.W, duoCut.box[1] / duoCut.H, duoCut.box[2] / duoCut.W, duoCut.box[3] / duoCut.H] : [0.02, 0.02, 0.98, 0.98];
+      if (duoHand && duoHand[2]) b = [0.005, 0.005, 0.995, 0.995]; // (the hand pick's whole cover, its dark ground no border: build.js COVER_SLIVERS)
       var cw = iw * (b[2] - b[0]), ch = ih * (b[3] - b[1]);
       var ord = rs.map(function (r, i) { return i; }).sort(function (i, j) { return rs[i].left - rs[j].left; });
       var top = Math.min.apply(null, rs.map(function (r) { return r.top; }));
@@ -634,7 +635,7 @@
           // even a quick run down the list fades each cover in rather than cutting to it)
           var nb = (duoOn + 1) % 3, back = duoSets[nb], prev = duoOn >= 0 ? duoSets[duoOn] : null, old = duoSets[(nb + 1) % 3];
           back.forEach(function (e) { e.style.transition = 'none'; e.classList.remove('is-on'); void e.offsetWidth; e.style.transition = ''; });
-          duoCut = cut; duoHand = hand && hand.length === 2 && typeof hand[0] === 'number' ? hand : null;
+          duoCut = cut; duoHand = hand && hand.length >= 2 && typeof hand[0] === 'number' ? hand : null;
           duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
           back.forEach(function (e) { e.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; });
           duoPlace(back);

@@ -6607,12 +6607,22 @@ function renderArchiveIndexSection(key, label, posts) {
 // src/archive.js reads off a cover chose a dull or cut part, the middle of the window the two boxes show, [across, down]
 // as fractions of the whole cover; the search's box takes the half left of it, the opening's the half right
 const COVER_SLIVERS = {
-  'great-and-wonderful-days': [0.625, 0.45], // the steeple; the tall tree on the right
+  // (each box its own part since — "One face split across both boxes", 2026-12-18: the centre is the subject's, kept whole in
+  // the box on its side; a third 1 keeps the cover's dark ground the border trim would cut, so one box can hold the face)
+  'great-and-wonderful-days': [0.34, 0.5], // the church; the tree on the right
   'good-reading-good-thinking-good-writing': [0.40, 0.5], // the woman whole; the man in red
-  'the-striver-class': [0.62, 0.5], // the horizon; the red block whole
-  'the-youth': [0.76, 0.5], // the drawn face, as far right as the cover goes
-  'holy-fool': [0.50, 0.5], // the face split down its middle
-  'strangle-your-idols': [0.51, 0.5], // the same
+  'the-striver-class': [0.725, 0.5], // the red block whole; the sun on the left
+  'the-youth': [0.80, 0.5], // the drawn face, both eyes
+  'holy-fool': [0.525, 0.5, 1], // the face in one box
+  'strangle-your-idols': [0.555, 0.5, 1], // the same
+  'mrbeast-slop-auteur': [0.41, 0.5], // the hooded figure whole
+  'jasmine-suns-project-of-self-transformation': [0.34, 0.5], // the face; the hair on the right
+  'behaving-badly': [0.72, 0.5], // the mouth, teeth in each box
+  'changing-of-the-guard': [0.51, 0.5], // the bird
+  'a-garish-smile': [0.40, 0.5],
+  'the-puri-teens': [0.32, 0.5],
+  'mcnally-the-younger': [0.545, 0.5],
+  'worse-than-you-think': [0.80, 0.5], // a figure in each box
 };
 function archivePeekJson(posts) {
   // THE POST'S OPENING IN THE RIGHT COLUMN (2026-10-24 — "On hover, I want the right column to fill with a body text
