@@ -6599,16 +6599,17 @@ function renderArchiveIndexSection(key, label, posts) {
       </div>
     </section>`;
 }
-// THE COVERS' SLIVERS PICKED BY HAND (2026-12-18 — "yes hand pick but don't zoom too aggressively"): where the edges
-// src/archive.js reads off a cover chose dull or cut parts for the two side boxes, the middles of the two slivers to show,
-// each [across, down] as fractions of the whole cover, the search's box first, then the opening's
+// THE COVERS' MIDDLES PICKED BY HAND (2026-12-18 — "yes hand pick but don't zoom too aggressively"; one middle each since
+// the two side boxes show one picture across them, "Have there be continuity between the slivers"): where the edges
+// src/archive.js reads off a cover chose a dull or cut part, the middle of the window the two boxes show, [across, down]
+// as fractions of the whole cover; the search's box takes the half left of it, the opening's the half right
 const COVER_SLIVERS = {
-  'great-and-wonderful-days': [[0.40, 0.4], [0.85, 0.5]], // the steeple; the tall tree on the right
-  'good-reading-good-thinking-good-writing': [[0.22, 0.5], [0.65, 0.5]], // the woman; the man in red
-  'the-striver-class': [[0.17, 0.5], [0.72, 0.5]], // the sun; the red block whole
-  'the-youth': [[0.64, 0.5], [0.865, 0.5]], // the drawn face only, not the paper to its left
-  'holy-fool': [[0.31, 0.5], [0.69, 0.5]], // the face's two halves, so the boxes don't repeat it
-  'strangle-your-idols': [[0.30, 0.5], [0.72, 0.5]], // the same
+  'great-and-wonderful-days': [0.625, 0.45], // the steeple; the tall tree on the right
+  'good-reading-good-thinking-good-writing': [0.40, 0.5], // the woman whole; the man in red
+  'the-striver-class': [0.62, 0.5], // the horizon; the red block whole
+  'the-youth': [0.76, 0.5], // the drawn face, as far right as the cover goes
+  'holy-fool': [0.50, 0.5], // the face split down its middle
+  'strangle-your-idols': [0.51, 0.5], // the same
 };
 function archivePeekJson(posts) {
   // THE POST'S OPENING IN THE RIGHT COLUMN (2026-10-24 — "On hover, I want the right column to fill with a body text

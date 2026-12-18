@@ -560,7 +560,7 @@
       // hair: "don't zoom too aggressively")
       var k = Math.max(span / cw, tall / ch) * 1.02;
       var vw = span / k, vh = tall / k, cx, cy;
-      if (duoHand) { cx = (duoHand[0][0] + duoHand[1][0]) / 2; cy = (duoHand[0][1] + duoHand[1][1]) / 2; }
+      if (duoHand) { cx = duoHand[0]; cy = duoHand[1]; }
       else if (duoCut) { var pk = duoBest(duoCut, duoCut.W * vw / iw, duoCut.H * vh / ih, null); cx = pk.cx; cy = pk.cy; }
       else { cx = 0.5; cy = 0.5; }
       var x0 = Math.min(Math.max(cx * iw - vw / 2, b[0] * iw), b[2] * iw - vw), y0 = Math.min(Math.max(cy * ih - vh / 2, b[1] * ih), b[3] * ih - vh);
@@ -590,7 +590,7 @@
           // even a quick run down the list fades each cover in rather than cutting to it)
           var nb = (duoOn + 1) % 3, back = duoSets[nb], prev = duoOn >= 0 ? duoSets[duoOn] : null, old = duoSets[(nb + 1) % 3];
           back.forEach(function (e) { e.style.transition = 'none'; e.classList.remove('is-on'); void e.offsetWidth; e.style.transition = ''; });
-          duoCut = cut; duoHand = hand && hand.length === 2 ? hand : null;
+          duoCut = cut; duoHand = hand && hand.length === 2 && typeof hand[0] === 'number' ? hand : null;
           duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
           back.forEach(function (e) { e.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; });
           duoPlace(back);
@@ -809,6 +809,9 @@
     var peekGo = function (ev) {
       var u = peekAt && peekAt.getAttribute('href');
       if (!u || (ev.type === 'click' && ev.button !== 0)) return;
+      // (not when the hand was choosing words to copy)
+      var sel = window.getSelection && window.getSelection();
+      if (sel && !sel.isCollapsed && String(sel).trim() && peek.contains(sel.anchorNode)) return;
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.type === 'auxclick') { window.open(u, '_blank', 'noopener'); return; }
       location.href = u;
     };
