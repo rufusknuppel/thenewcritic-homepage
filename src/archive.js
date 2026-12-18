@@ -465,7 +465,7 @@
     // teal duotone", then "Set middle column back to normal coloring without teal and charcoal text", 2026-12-18)
     var boxes = sides;
     var mk = function (box) { var e = document.createElement('span'); e.className = 'arc-peek__duo'; e.setAttribute('aria-hidden', 'true'); box.insertBefore(e, box.firstChild); return e; };
-    var duoSets = [boxes.map(mk), boxes.map(mk)], duoOn = -1, duoSrc = '', duoDim = null;
+    var duoSets = [boxes.map(mk), boxes.map(mk), boxes.map(mk)], duoOn = -1, duoSrc = '', duoDim = null;
     // (each layer over its box's cream only, not the gutters the cream leaves at its sides: the box's ground is a gradient
     // drawn calc(100% - n) wide from an x offset, so the layer takes that offset on its left and the rest of n on its right)
     var duoFit = function (e) {
@@ -545,28 +545,28 @@
     // (placed again as the window changes size — the boxes do too)
     var duoRT = 0;
     addEventListener('resize', function () { clearTimeout(duoRT); duoRT = setTimeout(function () { if (duoOn >= 0) duoPlace(duoSets[duoOn]); }, 60); });
-    var duoOffT = 0;
     var duoPeek = function (src) {
       if ((src || '') === duoSrc) return;
       duoSrc = src || '';
-      var front = duoOn >= 0 ? duoSets[duoOn] : null;
-      if (!src) { if (front) front.forEach(function (e) { e.classList.remove('is-on'); }); duoOn = -1; boxes.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
+      if (!src) { duoSets.forEach(function (set) { set.forEach(function (e) { e.classList.remove('is-on'); }); }); duoOn = -1; boxes.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
       var im = new Image();
       im.onload = function () {
         if (duoSrc !== src) return;
-        var nb = duoOn === 0 ? 1 : 0, back = duoSets[nb];
         duoPick(src, function (cut) {
           if (duoSrc !== src) return;
+          // (three layers taken in turn: the new cover faded in on top, over the last one, which stays whole under it, so the
+          // boxes never thin to their cream midway — "Want transition between image backgrounds to be slightly smoother, less
+          // flashy", 2026-12-18; the one reused, the oldest, under both, put out at once before it takes the new picture, so
+          // even a quick run down the list fades each cover in rather than cutting to it)
+          var nb = (duoOn + 1) % 3, back = duoSets[nb], prev = duoOn >= 0 ? duoSets[duoOn] : null, old = duoSets[(nb + 1) % 3];
+          back.forEach(function (e) { e.style.transition = 'none'; e.classList.remove('is-on'); void e.offsetWidth; e.style.transition = ''; });
           duoCut = cut;
           duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
-          back.forEach(function (e) { var u = 'url("' + src.replace(/"/g, '%22') + '")'; e.style.backgroundImage = u; });
+          back.forEach(function (e) { e.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; });
           duoPlace(back);
-          // (the new cover faded in over the old, which stays whole under it till the fade is done, so the boxes never thin to
-          // their cream midway — "Want transition between image backgrounds to be slightly smoother, less flashy", 2026-12-18)
-          back.forEach(function (e) { e.style.zIndex = '-1'; e.classList.add('is-on'); });
-          if (front) front.forEach(function (e) { e.style.zIndex = '-2'; });
-          clearTimeout(duoOffT);
-          duoOffT = setTimeout(function () { if (front) front.forEach(function (e) { if (duoSets[duoOn] !== front) e.classList.remove('is-on'); }); }, 760);
+          old.forEach(function (e) { e.style.zIndex = '-3'; });
+          if (prev) prev.forEach(function (e) { e.style.zIndex = '-2'; });
+          back.forEach(function (e) { e.style.zIndex = '-1'; void e.offsetWidth; e.classList.add('is-on'); });
           duoOn = nb;
           boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
         });
