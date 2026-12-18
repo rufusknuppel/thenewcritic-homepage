@@ -443,6 +443,53 @@
     var peekHead = document.createElement('div');
     peekHead.className = 'arc-peek__head';
     peek.insertBefore(peekHead, peekBody);
+    // THE COVER IN DUOTONE BEHIND THE OPENING (2026-12-18 — "Make the background of the body text preview on the archive a
+    // duotone version of the cover image"): the post's cover filling the column under its opening, its tones mapped from the
+    // band's ink blue in the shadows to the box's cream in the lights (an SVG filter, #arc-duo; ink, not teal — "Or an ink
+    // blue duotone rather than teal"), laid on the cream faint enough that the charcoal text still reads on it; two layers, the new cover faded in over the old once it has loaded. style.css THE COVER IN DUOTONE
+    var duoSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    duoSvg.setAttribute('aria-hidden', 'true'); duoSvg.setAttribute('width', '0'); duoSvg.setAttribute('height', '0');
+    duoSvg.style.position = 'absolute';
+    duoSvg.innerHTML = '<filter id="arc-duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/>'
+      + '<feComponentTransfer><feFuncR type="table" tableValues="0.1686 0.9686"/><feFuncG type="table" tableValues="0.2902 0.9647"/><feFuncB type="table" tableValues="0.3608 0.9451"/></feComponentTransfer></filter>';
+    document.body.appendChild(duoSvg);
+    // (one cover across both side boxes, the search's and the opening's, as if seen through them — the middle column over
+    // its middle: "Split it across search and body preview", 2026-12-18; each box's layer sized and placed by the span from
+    // the search box's left to the opening box's right, so the two halves meet as one picture)
+    var findRow = arc.querySelector('.arc-find-row');
+    var boxes = [peek].concat(findRow ? [findRow] : []);
+    var mk = function (box) { var e = document.createElement('span'); e.className = 'arc-peek__duo'; e.setAttribute('aria-hidden', 'true'); box.insertBefore(e, box.firstChild); return e; };
+    var duoSets = [boxes.map(mk), boxes.map(mk)], duoOn = -1, duoSrc = '', duoDim = null;
+    var duoPlace = function (set) {
+      if (!duoDim) return;
+      var rs = boxes.map(function (bx) { return bx.getBoundingClientRect(); });
+      var L = Math.min.apply(null, rs.map(function (r) { return r.left; })), R = Math.max.apply(null, rs.map(function (r) { return r.right; }));
+      var T = Math.min.apply(null, rs.map(function (r) { return r.top; })), B = Math.max.apply(null, rs.map(function (r) { return r.bottom; }));
+      var k = Math.max((R - L) / duoDim[0], (B - T) / duoDim[1]), w = duoDim[0] * k, h = duoDim[1] * k;
+      set.forEach(function (e, i) {
+        e.style.backgroundSize = w.toFixed(1) + 'px ' + h.toFixed(1) + 'px';
+        e.style.backgroundPosition = (L + (R - L - w) / 2 - rs[i].left).toFixed(1) + 'px ' + (T + (B - T - h) / 2 - rs[i].top).toFixed(1) + 'px';
+      });
+    };
+    addEventListener('resize', function () { if (duoOn >= 0) duoPlace(duoSets[duoOn]); });
+    var duoPeek = function (src) {
+      if ((src || '') === duoSrc) return;
+      duoSrc = src || '';
+      var front = duoOn >= 0 ? duoSets[duoOn] : null;
+      if (!src) { if (front) front.forEach(function (e) { e.classList.remove('is-on'); }); duoOn = -1; return; }
+      var im = new Image();
+      im.onload = function () {
+        if (duoSrc !== src) return;
+        var nb = duoOn === 0 ? 1 : 0, back = duoSets[nb];
+        duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
+        back.forEach(function (e) { e.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; });
+        duoPlace(back);
+        back.forEach(function (e) { e.classList.add('is-on'); });
+        if (front) front.forEach(function (e) { e.classList.remove('is-on'); });
+        duoOn = nb;
+      };
+      im.src = src;
+    };
     peekHead.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('.arc-peek__by');
       if (!b || !search) return;
@@ -567,6 +614,7 @@
       // (a post with no opening to show — one kept off Substack, as the asteriskmag piece — leaves the last one standing
       // rather than an empty column, 2026-12-17)
       if (!d || !(d.p || d).length) return;
+      duoPeek(d.i);
       peekAt = r;
       var txt = function (sel) { var e = r.querySelector(sel); return e ? e.textContent.trim() : ''; };
       var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };

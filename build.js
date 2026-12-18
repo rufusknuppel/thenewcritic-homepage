@@ -6616,7 +6616,10 @@ function archivePeekJson(posts) {
     for (const t of paras) { if (n >= 4000) break; keep.push(keep.length ? emHtml(t) : triLeadCaps(t)); n += t.length; }
     // (and its dek, as the front page's cards set it, under the author and date — "Add the dek under the meta too", 2026-11-06)
     // (no dek since — it opens under the title in the middle column instead: "No dek in body text column", 2026-12-17)
-    peek[slugOf(p.link)] = { p: keep };
+    // (and its cover, sized for the column, for the duotone behind the opening — "Make the background of the body text preview
+    // on the archive a duotone version of the cover image", 2026-12-18: src/archive.js duoPeek)
+    const cover = p.image ? (cdnVariant(p.image, 900) || p.image) : '';
+    peek[slugOf(p.link)] = cover ? { p: keep, i: cover } : { p: keep };
   }
   return JSON.stringify(peek);
 }
