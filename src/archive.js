@@ -472,9 +472,9 @@
     };
     // (each side box its own sliver of the cover, the liveliest two the picture has, rather than one picture split across
     // both with its middle under the list — "Choose interesting parts of the image for the two columns", "Slivers",
-    // 2026-12-18: the cover read small on a canvas, its busiest strips the box's shape found by their edges, the two best
-    // that don't overlap much, the left one to the left box; a cover the canvas can't read (no CORS) cut at a third in
-    // from either side)
+    // 2026-12-18: the cover read small on a canvas, its busiest windows of the box's shape found by their edges, anywhere
+    // across and down, the two best that don't overlap much, the left one to the left box; a cover the canvas can't read
+    // (no CORS) cut at a third in from either side)
     var duoCut = null;
     var duoPick = function (src, done) {
       var im = new Image(), out = null;
@@ -484,55 +484,64 @@
           var W = 96, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth));
           var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
           var cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, W, H);
-          var px = cx.getImageData(0, 0, W, H).data, lum = new Float32Array(W * H), col = new Float32Array(W), row = new Float32Array(H);
+          var px = cx.getImageData(0, 0, W, H).data, lum = new Float32Array(W * H), sat = new Float64Array((W + 1) * (H + 1));
           for (var i = 0; i < W * H; i++) lum[i] = 0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2];
-          for (var y = 1; y < H - 1; y++) for (var x = 1; x < W - 1; x++) {
-            var g = Math.abs(lum[y * W + x + 1] - lum[y * W + x - 1]) + Math.abs(lum[(y + 1) * W + x] - lum[(y - 1) * W + x]);
-            col[x] += g; row[y] += g;
+          // (each cell's edge strength, summed into a table so any window's total is four reads)
+          for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+            var g = (x > 0 && x < W - 1 && y > 0 && y < H - 1) ? Math.abs(lum[y * W + x + 1] - lum[y * W + x - 1]) + Math.abs(lum[(y + 1) * W + x] - lum[(y - 1) * W + x]) : 0;
+            sat[(y + 1) * (W + 1) + x + 1] = g + sat[y * (W + 1) + x + 1] + sat[(y + 1) * (W + 1) + x] - sat[y * (W + 1) + x];
           }
-          out = { col: col, row: row };
+          out = { W: W, H: H, sat: sat };
         } catch (er) { out = null; }
         done(out);
       };
       im.onerror = function () { done(null); };
       im.src = src;
     };
-    // (the best window of n along a profile p, as a fraction of its length, its start)
-    var duoBest = function (p, n, avoid) {
-      var len = p.length, best = -1, at = 0;
-      n = Math.max(1, Math.min(len, Math.round(n)));
-      for (var st = 0; st + n <= len; st++) {
-        var sum = 0; for (var q = st; q < st + n; q++) sum += p[q];
-        if (avoid != null) { var ov = Math.max(0, Math.min(st + n, avoid + n) - Math.max(st, avoid)) / n; sum *= 1 - 0.85 * ov; }
-        if (sum > best) { best = sum; at = st; }
+    // (the best window nw × nh on the grid, as fractions of the room it can slide in, x and y; a second one kept off the
+    // first: its score cut by how much of it the first covers)
+    var duoBest = function (c, nw, nh, avoid) {
+      var W = c.W, H = c.H, t = c.sat, best = -1, bx = 0, by = 0;
+      nw = Math.max(1, Math.min(W, Math.round(nw))); nh = Math.max(1, Math.min(H, Math.round(nh)));
+      for (var y = 0; y + nh <= H; y++) for (var x = 0; x + nw <= W; x++) {
+        var v = t[(y + nh) * (W + 1) + x + nw] - t[y * (W + 1) + x + nw] - t[(y + nh) * (W + 1) + x] + t[y * (W + 1) + x];
+        if (avoid) {
+          var ox = Math.max(0, Math.min(x + nw, avoid.x + nw) - Math.max(x, avoid.x)), oy = Math.max(0, Math.min(y + nh, avoid.y + nh) - Math.max(y, avoid.y));
+          v *= 1 - 0.95 * (ox * oy) / (nw * nh);
+        }
+        if (v > best) { best = v; bx = x; by = y; }
       }
-      return len > n ? at / (len - n) : 0.5;
+      return { x: bx, y: by, fx: W > nw ? bx / (W - nw) : 0.5, fy: H > nh ? by / (H - nh) : 0.5 };
     };
     var duoPlace = function (set) {
       if (!duoDim) return;
       set.forEach(duoFit);
       var rs = set.map(function (e) { return e.getBoundingClientRect(); });
-      var iw = duoDim[0], ih = duoDim[1];
-      // (each box's picture covers it; the room left along the long side is where the sliver can slide)
-      var fr = rs.map(function (r) { var k = Math.max(r.width / iw, r.height / ih); return { k: k, w: iw * k, h: ih * k, r: r }; });
-      var f0 = fr[0], wide = f0.w - f0.r.width > f0.h - f0.r.height;
-      var pos;
+      var iw = duoDim[0], ih = duoDim[1], r0 = rs[0];
+      if (!r0.width || !r0.height) return;
+      // (the picture drawn a little larger than the box needs, 12%, so a blank border round a cover doesn't show; larger
+      // still for a picture close to the box's own shape, till each sliver is under half its short way and the two can
+      // differ — "Narrow covers repeat themselves")
+      var k0 = Math.max(r0.width / iw, r0.height / ih), fw0 = r0.width / (iw * k0), fh0 = r0.height / (ih * k0);
+      var z = Math.min(2.5, Math.max(1.12, Math.min(fw0, fh0) / 0.48));
+      var picks;
       if (duoCut) {
-        var p = wide ? duoCut.col : duoCut.row, frac = wide ? f0.r.width / f0.w : f0.r.height / f0.h;
-        var n = p.length * frac, a0 = duoBest(p, n, null), st0 = Math.round(a0 * (p.length - Math.round(n)));
-        var a1 = duoBest(p, n, st0);
-        pos = [a0, a1];
-      } else pos = [1 / 3, 2 / 3];
-      // (the left box takes the sliver further left; sides is [opening, search], so the search box, at the left, gets the lesser)
-      var lo = Math.min(pos[0], pos[1]), hi = Math.max(pos[0], pos[1]);
+        var nw = duoCut.W * fw0 / z, nh = duoCut.H * fh0 / z;
+        var p0 = duoBest(duoCut, nw, nh, null), p1 = duoBest(duoCut, nw, nh, p0);
+        picks = [p0, p1];
+      } else picks = [{ fx: 1 / 3, fy: 0.5 }, { fx: 2 / 3, fy: 0.5 }];
+      // (the left box, the search's, takes the sliver further left, or higher when they stand one over the other)
+      picks.sort(function (a, b) { return Math.abs(a.fx - b.fx) > 0.05 ? a.fx - b.fx : a.fy - b.fy; });
       set.forEach(function (e, i) {
-        var f = fr[i], t = rs.length > 1 && rs[i].left < rs[1 - i].left ? lo : hi;
-        e.style.backgroundSize = f.w.toFixed(1) + 'px ' + f.h.toFixed(1) + 'px';
-        e.style.backgroundPosition = wide
-          ? (-(f.w - f.r.width) * t).toFixed(1) + 'px ' + ((f.r.height - f.h) / 2).toFixed(1) + 'px'
-          : ((f.r.width - f.w) / 2).toFixed(1) + 'px ' + (-(f.h - f.r.height) * t).toFixed(1) + 'px';
+        var r = rs[i], k = Math.max(r.width / iw, r.height / ih) * z, w = iw * k, h = ih * k;
+        var left = rs.length > 1 && r.left <= rs[1 - i].left, pk = picks[left ? 0 : 1];
+        e.style.backgroundSize = w.toFixed(1) + 'px ' + h.toFixed(1) + 'px';
+        e.style.backgroundPosition = (-(w - r.width) * pk.fx).toFixed(1) + 'px ' + (-(h - r.height) * pk.fy).toFixed(1) + 'px';
       });
     };
+    // (placed again as the window changes size — the boxes do too)
+    var duoRT = 0;
+    addEventListener('resize', function () { clearTimeout(duoRT); duoRT = setTimeout(function () { if (duoOn >= 0) duoPlace(duoSets[duoOn]); }, 60); });
     var duoPeek = function (src) {
       if ((src || '') === duoSrc) return;
       duoSrc = src || '';
