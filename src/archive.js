@@ -458,15 +458,11 @@
     // its middle: "Split it across search and body preview", 2026-12-18; each box's layer sized and placed by the span from
     // the search box's left to the opening box's right, so the two halves meet as one picture)
     var findRow = arc.querySelector('.arc-find-row');
-    // (dark since, its words white as the sides' are — "Darken middle column and make text white in the same way"; lifted
-    // since, a 40% teal over it in place of the dark veil, the teal kept lighter than the sides' ink — "Keep teal lighter")
-    // (and the middle column's boxes the same picture in teal, light under the list — "Have the center column be teal
-    // duotone", 2026-12-18: those boxes scroll with the page, so their layer's picture is fixed to the window, where the
-    // side boxes stand, and lines up with theirs; style.css THE MIDDLE COLUMN IN TEAL)
     var sides = [peek].concat(findRow ? [findRow] : []);
-    var mids = [].slice.call(arc.querySelectorAll('.arc-main > .arc-ix, .arc-main > .arc-who'));
-    var boxes = sides.concat(mids);
-    var mk = function (box) { var e = document.createElement('span'); e.className = 'arc-peek__duo' + (mids.indexOf(box) > -1 ? ' arc-peek__duo--mid' : ''); e.setAttribute('aria-hidden', 'true'); box.insertBefore(e, box.firstChild); return e; };
+    // (the middle column kept to its own cream and charcoal — it had the cover in teal for a while: "Have the center column be
+    // teal duotone", then "Set middle column back to normal coloring without teal and charcoal text", 2026-12-18)
+    var boxes = sides;
+    var mk = function (box) { var e = document.createElement('span'); e.className = 'arc-peek__duo'; e.setAttribute('aria-hidden', 'true'); box.insertBefore(e, box.firstChild); return e; };
     var duoSets = [boxes.map(mk), boxes.map(mk)], duoOn = -1, duoSrc = '', duoDim = null;
     // (each layer over its box's cream only, not the gutters the cream leaves at its sides: the box's ground is a gradient
     // drawn calc(100% - n) wide from an x offset, so the layer takes that offset on its left and the rest of n on its right)
@@ -483,7 +479,7 @@
       var T = Math.min.apply(null, rs.map(function (r) { return r.top; })), B = Math.max.apply(null, rs.map(function (r) { return r.bottom; }));
       var k = Math.max((R - L) / duoDim[0], (B - T) / duoDim[1]), w = duoDim[0] * k, h = duoDim[1] * k;
       set.forEach(function (e, i) {
-        var o = i < sides.length ? rs[i] : { left: 0, top: 0 };
+        var o = rs[i];
         e.style.backgroundSize = w.toFixed(1) + 'px ' + h.toFixed(1) + 'px';
         e.style.backgroundPosition = (L + (R - L - w) / 2 - o.left).toFixed(1) + 'px ' + (T + (B - T - h) / 2 - o.top).toFixed(1) + 'px';
       });
@@ -499,7 +495,7 @@
         if (duoSrc !== src) return;
         var nb = duoOn === 0 ? 1 : 0, back = duoSets[nb];
         duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
-        back.forEach(function (e) { var u = 'url("' + src.replace(/"/g, '%22') + '")'; e.style.backgroundImage = e.classList.contains('arc-peek__duo--mid') ? 'linear-gradient(rgba(95, 158, 160, 0.4), rgba(95, 158, 160, 0.4)), linear-gradient(#5F9EA0, #5F9EA0), ' + u : u; });
+        back.forEach(function (e) { var u = 'url("' + src.replace(/"/g, '%22') + '")'; e.style.backgroundImage = u; });
         duoPlace(back);
         back.forEach(function (e) { e.classList.add('is-on'); });
         if (front) front.forEach(function (e) { e.classList.remove('is-on'); });
