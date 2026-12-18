@@ -6610,16 +6610,18 @@ const COVER_SLIVERS = {
   // (each box its own part since — "One face split across both boxes", 2026-12-18: the centre is the subject's, kept whole in
   // the box on its side; a third 1 keeps the cover's dark ground the border trim would cut, so one box can hold the face)
   'great-and-wonderful-days': [0.34, 0.5], // the church; the tree on the right
-  'good-reading-good-thinking-good-writing': [0.40, 0.5], // the woman whole; the man in red
+  'good-reading-good-thinking-good-writing': [0.18, 0.5], // the woman's face and shoulders
   'the-striver-class': [0.725, 0.5], // the red block whole; the sun on the left
   'the-youth': [0.80, 0.5], // the drawn face, both eyes
-  'holy-fool': [0.525, 0.5, 1], // the face in one box
-  'strangle-your-idols': [0.555, 0.5, 1], // the same
+  'holy-fool': [0.489, 0.45, 1], // the face in one box
+  'strangle-your-idols': [0.567, 0.41, 1], // the same
   'mrbeast-slop-auteur': [0.41, 0.5], // the hooded figure whole
   'jasmine-suns-project-of-self-transformation': [0.34, 0.5], // the face; the hair on the right
   'behaving-badly': [0.72, 0.5], // the mouth, teeth in each box
-  'changing-of-the-guard': [0.51, 0.5], // the bird
+  'changing-of-the-guard': [0.51, 0.5, 1], // the doorway and the bird
   'a-garish-smile': [0.40, 0.5],
+  'present-at-the-creation': [0.565, 0.5, 1], // the face
+  'bridge-over-troubled-water': [0.496, 0.5], // the face
   'the-puri-teens': [0.32, 0.5],
   'mcnally-the-younger': [0.545, 0.5],
   'worse-than-you-think': [0.80, 0.5], // a figure in each box
