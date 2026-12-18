@@ -1833,10 +1833,11 @@ function curlyApos(name) {
 }
 
 // The first three words of a card's body preview in capitals, a magazine's lead-in — "For body previews capitalize the
-// first three words", 2026-12-13. Upper-cased in the text itself (italic markers pass through toUpperCase untouched)
+// first three words", 2026-12-13; the first word alone since — "Only all caps the first word in the body previews",
+// 2026-12-18. Upper-cased in the text itself (italic markers pass through toUpperCase untouched)
 // and wrapped in span.tri-lead; an italic left open across the span's end is closed inside it and reopened after.
 function triLeadCaps(text) {
-  const m = /^(\s*(?:\S+\s+){0,2}\S+)([\s\S]*)$/.exec(text || '');
+  const m = /^(\s*\S+)([\s\S]*)$/.exec(text || '');
   if (!m) return emHtml(text);
   let lead = m[1].toUpperCase();
   let rest = m[2];
