@@ -588,31 +588,34 @@
       if (duoHand) { cx = duoHand[0]; cy = duoHand[1]; }
       else if (duoCut) { var pk = duoBest(duoCut, duoCut.W * vw / iw, duoCut.H * vh / ih, null); cx = pk.cx; cy = pk.cy; }
       else { cx = 0.5; cy = 0.5; }
+      // (a cover too narrow for the two parts to stand apart zoomed in, up to a quarter, till a gap of 4% of its width opens
+      // between them — "On covers too narrow to separate", answered "Zoom in a little", 2026-12-18)
+      if (ord.length === 2) {
+        var need = span / (iw * (b[2] - b[0]) * 0.96);
+        if (need > k) { k = Math.min(k * 1.25, need); vw = span / k; vh = tall / k; }
+      }
       var x0 = Math.min(Math.max(cx * iw - vw / 2, b[0] * iw), b[2] * iw - vw), y0 = Math.min(Math.max(cy * ih - vh / 2, b[1] * ih), b[3] * ih - vh);
       var w = iw * k, h = ih * k, run = 0;
       // (each box its own part of the cover since, not one window cut down the middle — "Don't have the slivers overlap at
       // all on archive", then "One face split across both boxes", 2026-12-18: the subject, the hand pick's or the found
       // one's centre, whole in the box on its side, and the other box as far from it as the cover goes, so no face or thing
       // is cut between the two; the one scale still, so they read as one picture's parts)
-      var xs = null, blank = -1;
+      var xs = null;
       if (ord.length === 2) {
         var lo = b[0] * iw, hi = b[2] * iw, wl = rs[ord[0]].width / k, wr = rs[ord[1]].width / k, sx = cx * iw;
         var clampX = function (x, ww) { return Math.min(Math.max(x, lo), hi - ww); };
         if (sx >= (lo + hi) / 2) {
           var xr = clampX(sx - wr / 2, wr), xl = lo;
-          if (xl + wl > xr) { xr = clampX(sx - wr / 2, wr); xl = lo; blank = 0; }
+          if (xl + wl > xr) { xl = Math.max(lo, xr - wl); }
           xs = [xl, xr];
         } else {
           var xl2 = clampX(sx - wl / 2, wl), xr2 = hi - wr;
-          if (xl2 + wl > xr2) blank = 1;
+          if (xl2 + wl > xr2) { xr2 = Math.min(hi - wr, xl2 + wl); }
           xs = [xl2, xr2];
         }
       }
-      // (a cover too narrow for the two to stand apart: the subject whole in its box, the other box the duotone's plain deep
-      // ink, no picture — "On covers too narrow to separate", 2026-12-18: style.css THE OTHER BOX PLAIN INK)
       ord.forEach(function (i, n) {
         var r = rs[i], e = set[i];
-        e.classList.toggle('is-blank', blank === n);
         var xp = xs ? xs[n] * k : x0 * k + run;
         e.style.backgroundSize = w.toFixed(1) + 'px ' + h.toFixed(1) + 'px';
         e.style.backgroundPosition = (-xp).toFixed(1) + 'px ' + (-(y0 * k + (r.top - top))).toFixed(1) + 'px';
@@ -628,7 +631,7 @@
       if (!src) { duoSets.forEach(function (set) { set.forEach(function (e) { e.classList.remove('is-on'); }); }); duoOn = -1; boxes.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
       var im = new Image();
       im.crossOrigin = 'anonymous'; // (the same fetch as duoPick's, so the picture is loaded once)
-      im.onload = function () {
+      var go = function () {
         if (duoSrc !== src) return;
         duoPick(src, function (cut) {
           if (duoSrc !== src) return;
@@ -652,6 +655,9 @@
           boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
         });
       };
+      // (the picture decoded before either box takes it, so both boxes' layers are painted from the first frame of the fade
+      // and come in together — "The two images seem to move at different time", 2026-12-18)
+      im.onload = function () { if (im.decode) im.decode().then(go, go); else go(); };
       im.src = src;
     };
     peekHead.addEventListener('click', function (e) {
