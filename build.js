@@ -6641,14 +6641,14 @@ function renderArchivePage(posts) {
   const used = new Set(posts.flatMap((p) => kickerCategories(p.kicker)));
   // (Editors' Notes left out of the search's topics — "Remove editor's notes from the search list", 2026-12-18; its posts
   // stay in their own section)
-  // (each topic written in sentence case, AI kept whole — "Make the topics in the search sentence case", 2026-12-18; style.css
+  // (each topic written in sentence case, AI kept whole, the Internet's capital I kept since ("Keep capital I") — "Make the topics in the search sentence case", 2026-12-18; style.css
   // THE SEARCH'S TOPICS IN SENTENCE CASE lets the letters stand as written)
   const cats = ARC_CATEGORIES.filter((c) => used.has(c.toLowerCase()) && !/^editors/i.test(c));
   const catsHtml = !cats.length ? '' : `<nav class="arc-cats" aria-label="Categories"><ul class="arc-cats__list">${cats.map((c) => /^editors/i.test(c)
     // (Editors' Notes among the topics keeps the whole Editors' Notes section, not only the posts its kicker names — six,
     // not two, 2026-12-17)
     ? `<li><a class="arc-cat" href="#section=editors" data-kind="section" data-v="editors">${escapeHtml(c)}</a></li>`
-    : `<li><a class="arc-cat" href="#topic=${encodeURIComponent(c.toLowerCase())}" data-kind="topic" data-v="${escapeHtml(c.toLowerCase())}">${escapeHtml(/^[A-Z]+$/.test(c) ? c : c.charAt(0) + c.slice(1).toLowerCase())}</a></li>`).join('')}</ul></nav>`;
+    : `<li><a class="arc-cat" href="#topic=${encodeURIComponent(c.toLowerCase())}" data-kind="topic" data-v="${escapeHtml(c.toLowerCase())}">${escapeHtml(c.split(' ').map((w, i) => i === 0 || /^[A-Z]+$/.test(w) || /^internet$/i.test(w) ? w : w.toLowerCase()).join(' '))}</a></li>`).join('')}</ul></nav>`;
   // (a line of the sections over the topics for an hour — "Add a line above the topics in search", then "Remove essays,
   // postscript, section from under search", 2026-12-17)
   const peekJson = archivePeekJson(posts);
