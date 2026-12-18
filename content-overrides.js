@@ -238,7 +238,7 @@ module.exports = {
     author: 'Elan Kluger',
   },
   'pee-1': {
-    kicker: 'School',
+    kicker: 'School & Culture',
     author: 'Ryan Merrifield',
   },
   'curtis-yarvin-jr': {
