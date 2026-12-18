@@ -313,14 +313,17 @@
   // (the opened title's growth, as much as 20% (15% at first; "Have titles grow even more, like 20%") but no more than its column's width allows, so a long title grows less or
   // not at all rather than run past the column — "Have titles grow more, except for ones that would overflow",
   // 2026-12-18: style.css THE OPENED TITLE GROWN, --grow)
-  var GROW = 1.2;
+  // (50% since — "Make expanded titles 50% bigger", 2026-12-18 — and the room the grown title takes over and under it given
+  // to it, --grow-pad on the entry, so it doesn't crowd the title over it or its meta: style.css THE OPENED TITLE'S ROOM)
+  var GROW = 1.5;
   var growOf = function (r) {
     var t = r.querySelector('.arc-ix-title'), box = r.closest('.arc-ix');
     if (!t || !box) return;
     var cs = getComputedStyle(box);
     var room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var w = t.offsetWidth;
-    t.style.setProperty('--grow', w > 0 ? Math.max(1, Math.min(GROW, room / w)).toFixed(4) : '1');
+    var w = t.offsetWidth, g = w > 0 ? Math.max(1, Math.min(GROW, room / w)) : 1;
+    t.style.setProperty('--grow', g.toFixed(4));
+    r.style.setProperty('--grow-pad', ((g - 1) * t.offsetHeight / 2).toFixed(2) + 'px');
   };
   var openNow = function (r, byHand) {
     var prev = openItem;
