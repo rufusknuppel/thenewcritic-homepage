@@ -2308,6 +2308,15 @@ function authorDisplay(post, caps = true) {
 // sorted by that column, folded open at this post's row, so the reader
 // lands among its neighbors (the author's other pieces, the tag's other
 // posts, the date's contemporaries). src/archive.js reads the hash.
+// A KICKER OF TWO TOPICS ("Arts & Letters") LINKED A TOPIC A WORD (2026-12-18 — "Arts & Letters, Arts and Letters should
+// hover separately"): each topic its own link into the archive narrowed to it (src/archive.js reads a kicker's topics
+// split at the &), the & between them plain; a kicker of one topic is the one link it was.
+function kickerLinks(post) {
+  const parts = (post.kicker || '').split(/\s*&\s*/).filter(Boolean);
+  if (parts.length < 2) return `<a href="${escapeHtml(archiveHref(post, 'kicker'))}">${escapeHtml(post.kicker || '')}</a>`;
+  return parts.map((c) => `<a href="archive.html#topic=${encodeURIComponent(c.toLowerCase())}">${escapeHtml(c)}</a>`).join(' <span class="kick-amp">&amp;</span> ');
+}
+
 function archiveHref(post, key) {
   // A KICKER OR AN AUTHOR FILTERS THE LEDGER (2026-09-17), as the OPS
   // words do by section: the archive opens on the column head with
@@ -4556,7 +4565,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // 489-wide file stretched over 732)
     const k = kindOf(p);
     return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${/\/p\/freak-show(?:[/?#]|$)/.test(p.link || '') ? ' tri--half' : ''}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-lw:${triLongestWord(p.title || '')};--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
-    <div class="tri-head"><a class="tri-title" href="${href}">${triTitleHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${p.kicker ? `<p class="tri-by tri-by--kick"><a href="${escapeHtml(archiveHref(p, 'kicker'))}">${escapeHtml(p.kicker)}</a></p>` : ''}${sec || on ? `<p class="tri-by tri-by--sec">${sec ? `<a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a>` : ''}${sec && on ? '<span class="tri-by__dot" aria-hidden="true"> · </span>' : ''}${on ? `<span class="tri-by__when"><a href="${escapeHtml(archiveHref(p, 'date'))}"${tsAttr(p)}>${escapeHtml(on)}</a></span>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
+    <div class="tri-head"><a class="tri-title" href="${href}">${triTitleHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${p.kicker ? `<p class="tri-by tri-by--kick">${kickerLinks(p)}</p>` : ''}${sec || on ? `<p class="tri-by tri-by--sec">${sec ? `<a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a>` : ''}${sec && on ? '<span class="tri-by__dot" aria-hidden="true"> · </span>' : ''}${on ? `<span class="tri-by__when"><a href="${escapeHtml(archiveHref(p, 'date'))}"${tsAttr(p)}>${escapeHtml(on)}</a></span>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t, j) => `<p>${j ? emHtml(t) : triLeadCaps(t)}</p>`).join('')}</div>
     <div class="tri-mover"><a class="tri-pic" href="${href}" tabindex="-1" aria-hidden="true">${p.image ? `<img ${coverSrcAttrs(p.image, '(min-width: 1024px) 66vw, 100vw')} alt="" loading="lazy" decoding="async"${triPicStyle(p)}${kindOf(p) === 'postscript' && p.head ? ` data-face="${(+p.head[0]).toFixed(3)} ${(+p.head[1]).toFixed(3)}"` : ''}>` : ''}</a><button class="tri-arrow" type="button" aria-expanded="false" aria-controls="tri-body-${i}" aria-label="Read the opening"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.25 3.5 5.75 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
