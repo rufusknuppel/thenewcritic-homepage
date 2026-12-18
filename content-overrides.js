@@ -477,7 +477,10 @@ module.exports = {
     kicker: 'Arts & The Internet',
   },
   'present-at-the-creation': {
-    kicker: 'AI',
+    // ("For Theo Jaffee, The MTS host", 2026-12-18)
+    dekAsIs: 'The MTS host on documenting the Singularity',
+    // ("Theo Jaffee, AI & Technology", 2026-12-18)
+    kicker: 'AI & Technology',
     head: [0.485, 0.385],
     zoom: 1.05,
   },
@@ -486,6 +489,8 @@ module.exports = {
     // (her name, not the dek's "The tech reporter" — "have the tech reporter say Jasmine Sun on the homepage", 2026-10-24)
     psName: 'Jasmine Sun',
     byline: 'Jasmine Sun',
+    // ("Do the same with Jasmine Sun, The tech reporter on", 2026-12-18)
+    dekAsIs: 'The tech reporter on Sontag, Stanford, and Silicon Valley',
     head: [0.38, 0.44],
     zoom: 1,
   },
