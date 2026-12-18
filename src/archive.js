@@ -259,7 +259,7 @@
   var onOpen = [], openItem = null;
   var shutItem = function (r) {
     if (!r.classList.contains('is-open')) return;
-    r.classList.remove('is-open'); r.classList.add('is-closing');
+    r.classList.remove('is-open', 'is-given'); r.classList.add('is-closing');
     clearTimeout(r.__shutT);
     // (the room let go when its own closing has ended, not on a clock — "Sometimes on close there's a small stutter in the
     // post rows", 2026-12-18: a busy frame started the closing late and the clock cut it off short of shut; the clock kept
@@ -294,8 +294,29 @@
     };
     requestAnimationFrame(step);
   };
+  // (a title opened by the page itself — the top one as a search, a topic or a writer narrows the list, or the page opens —
+  // stands open at once, its meta and dek already there, and the one it replaces shut at once: "When I set a filter or
+  // click a writer I'd like the unfurl of meta and dek to be already applied to the top post", 2026-12-18; is-given, kept
+  // till it shuts: style.css THE TOP TITLE OPEN AT ONCE)
   var openNow = function (r, byHand) {
     var prev = openItem;
+    if (!byHand) {
+      if (prev && prev !== r) {
+        clearTimeout(prev.__shutT);
+        prev.classList.remove('is-open', 'is-closing', 'is-swap', 'is-swap-out', 'is-given');
+        var pm = prev.querySelector('.arc-ix-more');
+        if (pm) pm.style.transition = pm.style.height = pm.style.overflow = '';
+      }
+      openItem = r;
+      if (r.classList.contains('is-open') && !r.classList.contains('is-closing')) return;
+      clearTimeout(r.__shutT);
+      r.classList.remove('is-closing', 'is-swap', 'is-swap-out');
+      r.classList.add('is-given');
+      var rm = r.querySelector('.arc-ix-more');
+      if (rm) rm.style.transition = rm.style.height = rm.style.overflow = '';
+      r.classList.add('is-open');
+      return;
+    }
     if (prev && prev !== r) {
       shutItem(prev);
       if (byHand && (prev.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING)) hold(r);
