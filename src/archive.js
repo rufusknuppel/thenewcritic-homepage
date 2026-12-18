@@ -458,6 +458,7 @@
     // its middle: "Split it across search and body preview", 2026-12-18; each box's layer sized and placed by the span from
     // the search box's left to the opening box's right, so the two halves meet as one picture)
     var findRow = arc.querySelector('.arc-find-row');
+    // (dark since, its words white as the sides' are — "Darken middle column and make text white in the same way")
     // (and the middle column's boxes the same picture in teal, light under the list — "Have the center column be teal
     // duotone", 2026-12-18: those boxes scroll with the page, so their layer's picture is fixed to the window, where the
     // side boxes stand, and lines up with theirs; style.css THE MIDDLE COLUMN IN TEAL)
@@ -491,18 +492,18 @@
       if ((src || '') === duoSrc) return;
       duoSrc = src || '';
       var front = duoOn >= 0 ? duoSets[duoOn] : null;
-      if (!src) { if (front) front.forEach(function (e) { e.classList.remove('is-on'); }); duoOn = -1; sides.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
+      if (!src) { if (front) front.forEach(function (e) { e.classList.remove('is-on'); }); duoOn = -1; boxes.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
       var im = new Image();
       im.onload = function () {
         if (duoSrc !== src) return;
         var nb = duoOn === 0 ? 1 : 0, back = duoSets[nb];
         duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
-        back.forEach(function (e) { var u = 'url("' + src.replace(/"/g, '%22') + '")'; e.style.backgroundImage = e.classList.contains('arc-peek__duo--mid') ? 'linear-gradient(#5F9EA0, #5F9EA0), ' + u : u; });
+        back.forEach(function (e) { var u = 'url("' + src.replace(/"/g, '%22') + '")'; e.style.backgroundImage = e.classList.contains('arc-peek__duo--mid') ? 'linear-gradient(rgba(8, 16, 18, 0.55), rgba(8, 16, 18, 0.55)), linear-gradient(#5F9EA0, #5F9EA0), ' + u : u; });
         duoPlace(back);
         back.forEach(function (e) { e.classList.add('is-on'); });
         if (front) front.forEach(function (e) { e.classList.remove('is-on'); });
         duoOn = nb;
-        sides.forEach(function (bx) { bx.classList.add('has-duo'); });
+        boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
       };
       im.src = src;
     };
