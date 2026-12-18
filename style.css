@@ -37527,7 +37527,7 @@ body.archive-page .arc-ix-item .arc-ix-more__slide{ display: flex; flex-directio
 }
 @media (prefers-reduced-motion: reduce){ body.archive-page .arc-ix-item .arc-ix-more__slide{ animation: none !important; } }
 /* (the opening in the right column faded out and in as it changes — "fading in/out the body text": src/archive.js peekTo) */
-body.archive-page .arc-peek__body{ transition: opacity 220ms ease-out 260ms; } /* (in with the title's words, after its room opens) */
+body.archive-page .arc-peek__body{ transition: opacity 420ms cubic-bezier(0.4, 0, 0.2, 1) 160ms; } /* (in with the covers, which fade in from about 120ms to 590ms — "The two images seem to move at different time", 2026-12-18: the right box's words had come and gone ahead of its cover) */
 body.archive-page .arc-peek__body.is-fading{ opacity: 0; transition: none; }
 @media (prefers-reduced-motion: reduce){
   body.archive-page .arc-ix-item .arc-ix-more{ animation: none !important; }

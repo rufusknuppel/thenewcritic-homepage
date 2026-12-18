@@ -591,7 +591,10 @@
       // (a cover too narrow for the two parts to stand apart zoomed in, up to a quarter, till a gap of 4% of its width opens
       // between them — "On covers too narrow to separate", answered "Zoom in a little", 2026-12-18)
       if (ord.length === 2) {
-        var need = span / (iw * (b[2] - b[0]) * 0.96);
+        // (as much as the subject's box, centred on it, and the other box at the cover's far edge need, with 2% between)
+        var uw = iw * (b[2] - b[0]), sx0 = cx * iw, far = Math.max(sx0 - b[0] * iw, b[2] * iw - sx0) - uw * 0.02;
+        var bS = rs[ord[sx0 >= (b[0] + b[2]) / 2 * iw ? 1 : 0]].width, bO = span - bS;
+        var need = far > 0 ? (bS / 2 + bO) / far : Infinity;
         if (need > k) { k = Math.min(k * 1.25, need); vw = span / k; vh = tall / k; }
       }
       var x0 = Math.min(Math.max(cx * iw - vw / 2, b[0] * iw), b[2] * iw - vw), y0 = Math.min(Math.max(cy * ih - vh / 2, b[1] * ih), b[3] * ih - vh);
@@ -603,14 +606,15 @@
       var xs = null;
       if (ord.length === 2) {
         var lo = b[0] * iw, hi = b[2] * iw, wl = rs[ord[0]].width / k, wr = rs[ord[1]].width / k, sx = cx * iw;
+        var gp = (hi - lo) * 0.02; // (the subject's box moved off the other, not the other slid over it, where they'd meet)
         var clampX = function (x, ww) { return Math.min(Math.max(x, lo), hi - ww); };
         if (sx >= (lo + hi) / 2) {
           var xr = clampX(sx - wr / 2, wr), xl = lo;
-          if (xl + wl > xr) { xl = Math.max(lo, xr - wl); }
+          if (xl + wl + gp > xr) { xr = Math.min(hi - wr, xl + wl + gp); }
           xs = [xl, xr];
         } else {
           var xl2 = clampX(sx - wl / 2, wl), xr2 = hi - wr;
-          if (xl2 + wl > xr2) { xr2 = Math.min(hi - wr, xl2 + wl); }
+          if (xl2 + wl + gp > xr2) { xl2 = Math.max(lo, xr2 - gp - wl); }
           xs = [xl2, xr2];
         }
       }
