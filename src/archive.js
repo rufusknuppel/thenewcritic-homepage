@@ -310,8 +310,21 @@
   // stands open at once, its meta and dek already there, and the one it replaces shut at once: "When I set a filter or
   // click a writer I'd like the unfurl of meta and dek to be already applied to the top post", 2026-12-18; is-given, kept
   // till it shuts: style.css THE TOP TITLE OPEN AT ONCE)
+  // (the opened title's growth, as much as 15% but no more than its column's width allows, so a long title grows less or
+  // not at all rather than run past the column — "Have titles grow more, except for ones that would overflow",
+  // 2026-12-18: style.css THE OPENED TITLE GROWN, --grow)
+  var GROW = 1.15;
+  var growOf = function (r) {
+    var t = r.querySelector('.arc-ix-title'), box = r.closest('.arc-ix');
+    if (!t || !box) return;
+    var cs = getComputedStyle(box);
+    var room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var w = t.offsetWidth;
+    t.style.setProperty('--grow', w > 0 ? Math.max(1, Math.min(GROW, room / w)).toFixed(4) : '1');
+  };
   var openNow = function (r, byHand) {
     var prev = openItem;
+    growOf(r);
     if (!byHand) {
       if (prev && prev !== r) {
         clearTimeout(prev.__shutT);
