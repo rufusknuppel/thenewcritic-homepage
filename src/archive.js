@@ -335,6 +335,11 @@
     w = t.offsetWidth;
     var g = w > 0 ? Math.max(1, Math.min(GROW, room / w)) : 1, th = t.offsetHeight;
     t.style.removeProperty('max-width');
+    // (its height glided from one line to two as it opens, and back once it has shut, so the titles under it slide rather
+    // than snap a line: style.css THE LONG TITLE'S SECOND LINE GLIDES)
+    if (t.style.getPropertyValue('--wrap-w')) {
+      t.style.setProperty('--h2', th + 'px'); t.style.setProperty('--h1', t.offsetHeight + 'px'); t.classList.add('is-wrapped');
+    } else t.classList.remove('is-wrapped');
     if (!t.style.getPropertyValue('--wrap-w')) th = t.offsetHeight, w = t.offsetWidth, g = w > 0 ? Math.max(1, Math.min(GROW, room / w)) : 1;
     t.style.setProperty('--grow', g.toFixed(4));
     r.style.setProperty('--grow-pad', ((g - 1) * th / 2).toFixed(2) + 'px');
