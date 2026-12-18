@@ -540,40 +540,36 @@
       return { x: bx, y: by, cx: (bx + nw / 2) / W, cy: (by + nh / 2) / H };
     };
     var duoHand = null;
+    // (the two slivers one picture again — "Have there be continuity between the slivers", 2026-12-18: drawn at one scale
+    // and one height, the search's box the left part of a window and the opening's the part straight after it, as if the
+    // list between them were laid over the picture's seam; the window the liveliest of its shape inside the picture's
+    // border, or the one round the middle of the two hand picks)
     var duoPlace = function (set) {
       if (!duoDim) return;
       set.forEach(duoFit);
       var rs = set.map(function (e) { return e.getBoundingClientRect(); });
-      var iw = duoDim[0], ih = duoDim[1], r0 = rs[0];
-      if (!r0.width || !r0.height) return;
-      // (the picture inside its border, as fractions of the cover)
+      var iw = duoDim[0], ih = duoDim[1];
+      if (rs.some(function (r) { return !r.width || !r.height; })) return;
       var b = duoCut ? [duoCut.box[0] / duoCut.W, duoCut.box[1] / duoCut.H, duoCut.box[2] / duoCut.W, duoCut.box[3] / duoCut.H] : [0.02, 0.02, 0.98, 0.98];
       var cw = iw * (b[2] - b[0]), ch = ih * (b[3] - b[1]);
-      // (the picture drawn just large enough to fill the box, a hair over; a little larger for a picture close to the box's
-      // own shape, so the two slivers can differ, but never past 1.35 — "don't zoom too aggressively", 2026-12-18; it
-      // went to 2.5 before)
-      var k0 = Math.max(r0.width / cw, r0.height / ch), fw0 = r0.width / (cw * k0), fh0 = r0.height / (ch * k0);
-      var z = Math.min(1.35, Math.max(1.02, Math.min(fw0, fh0) / 0.7));
-      var picks;
-      // (a cover picked by hand where the edges chose badly — its two middles in build.js's COVER_SLIVERS — else the two
-      // liveliest windows, else a third in from either side)
-      if (duoHand) picks = [{ cx: duoHand[0][0], cy: duoHand[0][1] }, { cx: duoHand[1][0], cy: duoHand[1][1] }];
-      else if (duoCut) {
-        var nw = duoCut.W * (r0.width / (iw * k0 * z)), nh = duoCut.H * (r0.height / (ih * k0 * z));
-        var p0 = duoBest(duoCut, nw, nh, null), p1 = duoBest(duoCut, nw, nh, p0);
-        picks = [p0, p1];
-      } else picks = [{ cx: 1 / 3, cy: 0.5 }, { cx: 2 / 3, cy: 0.5 }];
-      // (the left box, the search's, takes the sliver further left, or higher when they stand one over the other; a hand
-      // pick is taken in the order given)
-      if (!duoHand) picks.sort(function (a, c) { return Math.abs(a.cx - c.cx) > 0.05 ? a.cx - c.cx : a.cy - c.cy; });
-      set.forEach(function (e, i) {
-        var r = rs[i], k = Math.max(r.width / cw, r.height / ch) * z, w = iw * k, h = ih * k;
-        var left = rs.length < 2 || r.left <= rs[1 - i].left, pk = picks[left ? 0 : 1];
-        // (the window's middle on the pick, slid back inside the picture's box where it would cross the border)
-        var vw = r.width / k, vh = r.height / k;
-        var x0 = Math.min(Math.max(pk.cx * iw - vw / 2, b[0] * iw), b[2] * iw - vw), y0 = Math.min(Math.max(pk.cy * ih - vh / 2, b[1] * ih), b[3] * ih - vh);
+      var ord = rs.map(function (r, i) { return i; }).sort(function (i, j) { return rs[i].left - rs[j].left; });
+      var top = Math.min.apply(null, rs.map(function (r) { return r.top; }));
+      var span = 0, tall = 0;
+      rs.forEach(function (r) { span += r.width; tall = Math.max(tall, r.top - top + r.height); });
+      // (as large as fills the tallest box and both widths together, a hair over — never zoomed past that but for the
+      // hair: "don't zoom too aggressively")
+      var k = Math.max(span / cw, tall / ch) * 1.02;
+      var vw = span / k, vh = tall / k, cx, cy;
+      if (duoHand) { cx = (duoHand[0][0] + duoHand[1][0]) / 2; cy = (duoHand[0][1] + duoHand[1][1]) / 2; }
+      else if (duoCut) { var pk = duoBest(duoCut, duoCut.W * vw / iw, duoCut.H * vh / ih, null); cx = pk.cx; cy = pk.cy; }
+      else { cx = 0.5; cy = 0.5; }
+      var x0 = Math.min(Math.max(cx * iw - vw / 2, b[0] * iw), b[2] * iw - vw), y0 = Math.min(Math.max(cy * ih - vh / 2, b[1] * ih), b[3] * ih - vh);
+      var w = iw * k, h = ih * k, run = 0;
+      ord.forEach(function (i) {
+        var r = rs[i], e = set[i];
         e.style.backgroundSize = w.toFixed(1) + 'px ' + h.toFixed(1) + 'px';
-        e.style.backgroundPosition = (-x0 * k).toFixed(1) + 'px ' + (-y0 * k).toFixed(1) + 'px';
+        e.style.backgroundPosition = (-(x0 * k + run)).toFixed(1) + 'px ' + (-(y0 * k + (r.top - top))).toFixed(1) + 'px';
+        run += r.width;
       });
     };
     // (placed again as the window changes size — the boxes do too)
