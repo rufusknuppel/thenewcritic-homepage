@@ -6573,6 +6573,8 @@ function renderArchiveIndexSection(key, label, posts) {
     // (the meta as the front page prints it under a title: the writer in capitals, the kicker under, then the section and
     // the date, a dot between — "Print the metas in the same way they are printed on the homepage", 2026-12-18; build's
     // .tri-by, .tri-by--kick, .tri-by--sec)
+    // (each of its topics pressed narrows the list to it, as the search's topics do — "have topics hover too", 2026-12-18;
+    // src/archive.js)
     const kick = (p.kicker || '').trim();
     const sec = SECTION_BY_LINK.get(p.link) || label;
     const on = arcIndexDate(p);
@@ -6586,7 +6588,7 @@ function renderArchiveIndexSection(key, label, posts) {
       // (its meta and dek opened under the title under the hand; each writer in it pressed filters to them — "Author should
       // hover so that writer can be selected", 2026-12-17: src/archive.js — "Hovering a post in the archive middle column should
       // expand to show its meta and dek. No dek in body text column", 2026-12-17)
-      + `<span class="arc-ix-more" aria-hidden="true"><span class="arc-ix-more__in"><span class="arc-ix-more__slide"><span class="arc-ix-meta">${p.author ? `<span class="arc-ix-meta__l arc-ix-meta__l--by">${p.author.split(/\s*(?:,|&|\band\b)\s*/).filter(Boolean).map((n) => `<span class="arc-ix-meta__by" role="button" tabindex="-1" data-name="${escapeHtml(n)}">${escapeHtml(n)}</span>`).join(' &amp; ')}</span>` : ''}${kick ? `<span class="arc-ix-meta__l arc-ix-meta__l--kick">${escapeHtml(kick)}</span>` : ''}<span class="arc-ix-meta__l arc-ix-meta__l--sec">${escapeHtml(sec)}${sec && on ? '<span class="meta-dot"> &middot; </span>' : ''}<span class="arc-ix-meta__on"${tsAttr(p)}>${on}</span></span></span>`
+      + `<span class="arc-ix-more" aria-hidden="true"><span class="arc-ix-more__in"><span class="arc-ix-more__slide"><span class="arc-ix-meta">${p.author ? `<span class="arc-ix-meta__l arc-ix-meta__l--by">${p.author.split(/\s*(?:,|&|\band\b)\s*/).filter(Boolean).map((n) => `<span class="arc-ix-meta__by" role="button" tabindex="-1" data-name="${escapeHtml(n)}">${escapeHtml(n)}</span>`).join(' &amp; ')}</span>` : ''}${kick ? `<span class="arc-ix-meta__l arc-ix-meta__l--kick">${kick.split(/\s*&\s*/).filter(Boolean).map((c) => `<span class="arc-ix-meta__topic" role="button" tabindex="-1" data-v="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</span>`).join(' &amp; ')}</span>` : ''}<span class="arc-ix-meta__l arc-ix-meta__l--sec">${escapeHtml(sec)}${sec && on ? '<span class="meta-dot"> &middot; </span>' : ''}<span class="arc-ix-meta__on"${tsAttr(p)}>${on}</span></span></span>`
       + `${arcDek(p) ? `<span class="arc-ix-dek">${arcDek(p)}</span>` : ''}</span></span></span></a>`;
   };
   return `<section class="arc-ix-sec arc-ix-sec--${key}" data-section="${key}" aria-label="${label}">

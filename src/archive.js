@@ -387,7 +387,21 @@
   // pointer on date or dek", 2026-12-18)
   arc.addEventListener('click', function (e) {
     var m = e.target.closest && e.target.closest('.arc-ix-more');
-    if (m && !e.target.closest('.arc-ix-meta__by')) { e.preventDefault(); e.stopPropagation(); }
+    if (m && !e.target.closest('.arc-ix-meta__by, .arc-ix-meta__topic')) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  // (a topic in a title's opened meta pressed narrows the list to it, as the search's topics do, and pressed again lets it
+  // go — "have topics hover too", 2026-12-18)
+  arc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.arc-ix-meta__topic');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var hp = readHash(), v = b.getAttribute('data-v');
+    if (hp.topic === v) delete hp.topic; else hp.topic = v;
+    delete hp.post; delete hp.sort;
+    var h = Object.keys(hp).map(function (q) { return q + '=' + encodeURIComponent(hp[q]); }).join('&');
+    try { history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); } catch (er) { location.hash = h; }
+    if (target) { target.classList.remove('is-target'); target = null; }
+    applyFilter(); toHead();
   }, true);
   // (a writer in a title's opened meta pressed fills the search with them, as the preview's and the writers' column's names
   // do, instead of following the title's link — "Author should hover so that writer can be selected", 2026-12-17)
