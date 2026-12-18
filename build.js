@@ -1429,7 +1429,7 @@ function normalizeTagPost(p) {
     link: p.canonical_url || '',
     image: p.cover_image || '',
     date: new Date(p.post_date),
-    author: curlyApos((byline && byline.name) || SITE_NAME),
+    author: renameAuthors(curlyApos((byline && byline.name) || SITE_NAME)),
     // Likes only (item 4) — restacks excluded so "Most Popular" reflects reactions, not shares.
     reactionCount: Object.values(p.reactions || {}).reduce((a, b) => a + b, 0),
   };
@@ -2278,7 +2278,7 @@ function normalizeRssItem(item) {
     link: item.link,
     image: item.image,
     date: item.dateObj,
-    author: curlyApos(item.creator || SITE_NAME),
+    author: renameAuthors(curlyApos(item.creator || SITE_NAME)),
     reactionCount: 0,
   };
 }
@@ -2287,6 +2287,10 @@ function normalizeRssItem(item) {
 // meta voice as comfortably. Shared by metaLine's author span and the
 // essay row/hero's tagline-as-author substitution (see renderCard/
 // renderDuoHalf) so both read the same shortened, uppercased form.
+// A WRITER'S NAME AS THE MAGAZINE PRINTS IT, whatever Substack has (2026-12-18 — "Make Ben Samuels, Benjamin Samuels"):
+// each name here replaced wherever it stands in a post's byline
+const AUTHOR_RENAME = { 'Ben Samuels': 'Benjamin Samuels' };
+const renameAuthors = (a) => Object.keys(AUTHOR_RENAME).reduce((s, k) => s.split(k).join(AUTHOR_RENAME[k]), a || '');
 const AUTHOR_SHORT = { 'Josie Barboriak': 'Barboriak' };
 // caps:false leaves the name in its natural case — the hover panels' byline
 // runs in Newsreader roman, not the courier caps of the band corners.
@@ -6261,7 +6265,7 @@ const ABOUT_PEOPLE = [
   { name: 'Owen Yingling', role: 'Contributing Editor' },
   { name: 'Overlocked', role: 'Contributing Editor' },
   { name: 'Julia Byrne', role: 'Contributing Editor' },
-  { name: 'Ben Samuels', role: 'Contributing Editor' },
+  { name: 'Benjamin Samuels', role: 'Contributing Editor' },
   { name: 'Milla Ben-Ezra', role: 'Founder' },
 ];
 
@@ -6304,7 +6308,7 @@ const ADDITIONAL_PEOPLE_PHOTOS = {
     href: 'https://substack.com/@overlocked',
   },
   // ("https://substack.com/@bensamuels1 Ben Samuels", 2026-12-17)
-  'Ben Samuels': {
+  'Benjamin Samuels': {
     src: 'assets/people/ben-samuels.jpg',
     href: 'https://substack.com/@bensamuels1',
   },
