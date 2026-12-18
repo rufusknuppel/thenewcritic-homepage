@@ -15,7 +15,11 @@
   items.forEach(function (r) {
     var t = r.querySelector('.arc-ix-title'), sl = r.querySelector('.arc-ix-more__slide');
     if (!t || !sl || sl.querySelector('.arc-ix-big')) return;
-    var big = document.createElement('span'); big.className = 'arc-ix-big'; big.textContent = t.textContent.replace(/\s+/g, ' ').trim();
+    var big = document.createElement('span'); big.className = 'arc-ix-big'; big.textContent = (function vis(n) { // (only what shows: a contra's title holds its post's own title hidden beside its subject)
+      if (n.nodeType === 3) return n.nodeValue;
+      if (n.nodeType !== 1 || (n !== t && getComputedStyle(n).display === 'none')) return '';
+      return [].map.call(n.childNodes, vis).join('');
+    })(t).replace(/\s+/g, ' ').trim();
     sl.insertBefore(big, sl.firstChild);
   });
   var grps = [].slice.call(arc.querySelectorAll('.arc-ix-grp'));
