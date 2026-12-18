@@ -308,14 +308,19 @@
   var px = -1, py = -1, lockX = -1, lockY = -1;
   document.addEventListener('mousemove', function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
   var hold = function (r) {
-    var top0 = r.getBoundingClientRect().top, t0 = performance.now();
+    var top0 = r.getBoundingClientRect().top, t0 = performance.now(), moved = 0;
     var step = function () {
       var d = r.getBoundingClientRect().top - top0;
       if (Math.abs(d) >= 0.5) {
         var y = Math.max(0, (window.pageYOffset || 0) + d);
         window.scrollTo({ top: y, behavior: 'instant' });
       }
-      if (performance.now() - t0 < 520) requestAnimationFrame(step);
+      // (held while the rows move, not for a set 520ms from the opening: the new opening's fitting can hold the page a
+      // moment, and the list then moved after the hold had let go, the titles over the opened one slipping down — "sometimes
+      // on archive things move slightly on hover", 2026-12-18: up to 1.2s for the move to start, 250ms of stillness to end)
+      var now = performance.now();
+      if (Math.abs(d) >= 0.5 || Math.abs(r.getBoundingClientRect().top - top0) >= 0.5) moved = now;
+      if (now - t0 < 2000 && (moved ? now - moved < 250 : now - t0 < 1200)) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   };
@@ -697,6 +702,7 @@
     // letters, so the block, centred by its lines, stood low; nudged by the difference, --peek-nudge — "make sure ink is vertically
     // centered in body text column", 2026-10-24)
     var inkCtx = document.createElement('canvas').getContext('2d');
+    var peekFill = 0, peekNudge = null;
     var baseOf = function (el, atEnd) {
       var m = document.createElement('span');
       m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
@@ -740,9 +746,14 @@
       // gone: "remove title from the body preview", 2026-10-24; Read on, under it, before)
       var top = by ? baseOf(by, false) - inkOf(by, by.textContent.toUpperCase()).actualBoundingBoxAscent
         : baseOf(firstP, false) - inkOf(firstP, lineOf(firstP, false)).actualBoundingBoxAscent;
-      var foot = baseOf(lastP, true) + Math.max(0, inkOf(lastP, lineOf(lastP, true)).actualBoundingBoxDescent);
+      var foot = baseOf(lastP, true) + Math.max(0, inkOf(lastP, lineOf(lastP, true)).actualBoundingBoxDescent) + peekFill;
       var k = peek.getBoundingClientRect();
-      peek.style.setProperty('--peek-nudge', Math.round((k.top + k.bottom) / 2 - (top + foot) / 2) + 'px'); // (whole pixels, the rule under the author and date on one row)
+      // (the same nudge kept from post to post where the new one is within 2px of it: the letters' heights told a pixel
+      // either way each time, the opening stepping by it, 2026-12-18)
+      var nudge = Math.round((k.top + k.bottom) / 2 - (top + foot) / 2);
+      if (peekNudge != null && Math.abs(nudge - peekNudge) <= 2) nudge = peekNudge;
+      peekNudge = nudge;
+      peek.style.setProperty('--peek-nudge', nudge + 'px'); // (whole pixels, the rule under the author and date on one row)
     };
     var showPeek = function (r) {
       if (!peekData) { peekWant = r; return; }
@@ -780,8 +791,17 @@
       var pcs = getComputedStyle(peek), pad = (parseFloat(pcs.paddingTop) || 0) + (parseFloat(pcs.paddingBottom) || 0);
       var hcs = getComputedStyle(peekHead), hH = !peekHead.getClientRects().length ? 0 : peekHead.getBoundingClientRect().height + (parseFloat(hcs.marginTop) || 0) + (parseFloat(hcs.marginBottom) || 0); // (none for a hidden head, whose margins still read)
       peekBody.style.maxHeight = Math.max(0, peek.clientHeight - pad - head0 - hH) + 'px';
+      var room = parseFloat(peekBody.style.maxHeight) || 0;
       fitPeek();
       peekBody.style.maxHeight = '';
+      // (an opening that falls a few lines short of the room (its last short paragraph dropped, or a line the cut left) keeps the full one's place, the room's foot left empty,
+      // rather than the block re-centred half a line up or down for each post — "sometimes on archive things move slightly
+      // on hover", 2026-12-18; a short opening is still centred)
+      peekBody.style.paddingBottom = '';
+      var plh = peekBody.firstElementChild ? parseFloat(getComputedStyle(peekBody.firstElementChild).lineHeight) || 19 : 19;
+      var slack = room - peekBody.getBoundingClientRect().height;
+      peekFill = slack > 0.5 && slack < plh * 5 ? slack : 0;
+      if (peekFill) peekBody.style.paddingBottom = peekFill + 'px';
       inkPeek();
     };
     // (the entry the hand last came onto stays lit — its title in the red, its date, its tag — when the hand leaves it,
