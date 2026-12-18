@@ -804,6 +804,16 @@
     afterFilter.push(showTop);
     showTop();
     addEventListener('resize', function () { if (peekAt) showPeek(peekAt); });
+    // (the whole opening's column a way into the post it shows, as its title is — "Have the whole body text column be
+    // clickable", 2026-12-18; a modified click or the middle button to a new tab, as a link would)
+    var peekGo = function (ev) {
+      var u = peekAt && peekAt.getAttribute('href');
+      if (!u || (ev.type === 'click' && ev.button !== 0)) return;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.type === 'auxclick') { window.open(u, '_blank', 'noopener'); return; }
+      location.href = u;
+    };
+    peek.addEventListener('click', peekGo);
+    peek.addEventListener('auxclick', function (ev) { if (ev.button === 1) peekGo(ev); });
     // (and again once the faces are in: the dek's Garamond, come late, can take a line more than the fallback it was fitted
     // in, and the opening under it then ran under the bottom band — "Add left aligned deks to the top of the body column",
     // 2026-12-17)
