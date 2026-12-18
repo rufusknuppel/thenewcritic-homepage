@@ -65,7 +65,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=35652e2a">
+<link rel="stylesheet" href="style.css?v=9e373696">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -780,6 +780,21 @@
       return;
     }
   });
+})();
+(function () {
+  function go(ev) {
+    var para = ev.target.closest && ev.target.closest('.tri-body p');
+    if (!para) return;
+    var card = para.closest('.tri'), a = card && card.querySelector('a.tri-title');
+    var u = a && a.getAttribute('href');
+    if (!u || (ev.type === 'click' && ev.button !== 0)) return;
+    var sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed && String(sel).trim() && para.closest('.tri-body').contains(sel.anchorNode)) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.type === 'auxclick') { window.open(u, '_blank', 'noopener'); return; }
+    location.href = u;
+  }
+  document.addEventListener('click', go);
+  document.addEventListener('auxclick', function (ev) { if (ev.button === 1) go(ev); });
 })();
 
 </script>
