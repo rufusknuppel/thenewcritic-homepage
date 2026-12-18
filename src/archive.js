@@ -642,10 +642,7 @@
           if (prev) prev.forEach(function (e) { e.style.zIndex = '-2'; });
           // (the page's first cover there at once, not faded in: it comes with the page)
           var firstOne = duoOn < 0;
-          // (the last cover out before the new one comes in, never the two at once — "Don't have the slivers overlap at all on
-          // archive", 2026-12-18: the boxes dip to the duotone's own deep ink between them, style.css THE COVERS ONE AT A TIME)
-          if (prev && !firstOne) prev.forEach(function (e) { e.style.transition = 'opacity 300ms cubic-bezier(0.4, 0, 1, 1)'; e.classList.remove('is-on'); });
-          back.forEach(function (e) { e.style.zIndex = '-1'; e.style.transition = firstOne ? 'none' : 'opacity 450ms cubic-bezier(0, 0, 0.2, 1) 300ms'; void e.offsetWidth; e.classList.add('is-on'); });
+          back.forEach(function (e) { e.style.zIndex = '-1'; if (firstOne) e.style.transition = 'none'; void e.offsetWidth; e.classList.add('is-on'); });
           if (firstOne) requestAnimationFrame(function () { requestAnimationFrame(function () { back.forEach(function (e) { e.style.transition = ''; }); }); });
           duoOn = nb;
           boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
