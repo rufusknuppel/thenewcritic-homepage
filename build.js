@@ -6548,13 +6548,15 @@ function arcIndexSection(p) {
 const ARC_SUBJECTS = { 'jasmine-suns-project-of-self-transformation': 'Jasmine Sun' };
 function arcIndexRest(key, p) {
   if (key === 'postscript' && (ARC_SUBJECTS[slugOf(p.link)] || p.psName)) return escapeHtml(ARC_SUBJECTS[slugOf(p.link)] || p.psName);
-  if (key === 'contra' && /^contra\s+\S/i.test(p.subtitle || '')) return contraWorkDek(p.subtitle.replace(/^contra\s+/i, ''));
+  // (the work its whole dek since the dek lost its "Contra" — "The work under review", 2026-12-18)
+  if (key === 'contra' && (p.subtitle || '').trim()) return contraWorkDek(p.subtitle.trim().replace(/^contra\s+/i, ''));
   return '';
 }
 // a post's dek as the front page's cards set it, a contra's the work it answers
 function arcDek(p) {
   const sub = (p.subtitle || '').trim();
-  return !sub ? '' : arcIndexSection(p) === 'contra' ? contraWorkDek(capDek(sub)) : escapeHtml(capDek(sub));
+  // (none for a contra since: its title is the work, which its dek only repeated — "The work under review", 2026-12-18)
+  return !sub || arcIndexSection(p) === 'contra' ? '' : escapeHtml(capDek(sub));
 }
 function renderArchiveIndexSection(key, label, posts) {
   // (no letters and no A to Z since — "Remove the alphabetical", 2026-10-23: the titles newest first, as the feed has them)
