@@ -383,6 +383,12 @@
     r.addEventListener('mouseleave', function () { waiting = false; clearTimeout(openT); });
     r.addEventListener('focus', function () { open(0); });
   });
+  // (the opened title's date and dek no way into the post — only its title, and its writer into the search: "Want no
+  // pointer on date or dek", 2026-12-18)
+  arc.addEventListener('click', function (e) {
+    var m = e.target.closest && e.target.closest('.arc-ix-more');
+    if (m && !e.target.closest('.arc-ix-meta__by')) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   // (a writer in a title's opened meta pressed fills the search with them, as the preview's and the writers' column's names
   // do, instead of following the title's link — "Author should hover so that writer can be selected", 2026-12-17)
   arc.addEventListener('click', function (e) {
