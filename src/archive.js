@@ -542,6 +542,7 @@
     // (placed again as the window changes size — the boxes do too)
     var duoRT = 0;
     addEventListener('resize', function () { clearTimeout(duoRT); duoRT = setTimeout(function () { if (duoOn >= 0) duoPlace(duoSets[duoOn]); }, 60); });
+    var duoOffT = 0;
     var duoPeek = function (src) {
       if ((src || '') === duoSrc) return;
       duoSrc = src || '';
@@ -557,8 +558,12 @@
           duoDim = [im.naturalWidth || 1, im.naturalHeight || 1];
           back.forEach(function (e) { var u = 'url("' + src.replace(/"/g, '%22') + '")'; e.style.backgroundImage = u; });
           duoPlace(back);
-          back.forEach(function (e) { e.classList.add('is-on'); });
-          if (front) front.forEach(function (e) { e.classList.remove('is-on'); });
+          // (the new cover faded in over the old, which stays whole under it till the fade is done, so the boxes never thin to
+          // their cream midway — "Want transition between image backgrounds to be slightly smoother, less flashy", 2026-12-18)
+          back.forEach(function (e) { e.style.zIndex = '-1'; e.classList.add('is-on'); });
+          if (front) front.forEach(function (e) { e.style.zIndex = '-2'; });
+          clearTimeout(duoOffT);
+          duoOffT = setTimeout(function () { if (front) front.forEach(function (e) { if (duoSets[duoOn] !== front) e.classList.remove('is-on'); }); }, 760);
           duoOn = nb;
           boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
         });
