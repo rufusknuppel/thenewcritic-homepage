@@ -291,7 +291,31 @@
     openItem = r;
     if (r.classList.contains('is-open')) return;
     clearTimeout(r.__shutT);
+    // (opening as another shuts, it waits for that one's words to fade so the two rooms move together — "why do elements
+    // below move down before moving back up?", 2026-12-18: style.css THE HAND-OVER IN STEP)
+    var swap = !!(prev && prev !== r && prev.classList.contains('is-closing'));
+    r.classList.toggle('is-swap', swap);
     r.classList.remove('is-closing'); r.classList.add('is-open');
+    // (the two rooms' heights set and moved by the one transition, the shutting one's down as the opening one's up, so the
+    // list under them only ever moves one way: a grid row's 0fr–1fr doesn't grow as it shrinks, and two of them in step
+    // still left a dip)
+    if (swap) {
+      var a = prev.querySelector('.arc-ix-more'), b = r.querySelector('.arc-ix-more');
+      if (a && b) {
+        var ha = a.getBoundingClientRect().height, hb = b.scrollHeight;
+        [a, b].forEach(function (m) { m.style.transition = 'none'; m.style.overflow = 'hidden'; });
+        a.style.height = ha + 'px'; b.style.height = '0px';
+        prev.classList.add('is-swap-out');
+        void a.offsetHeight;
+        [a, b].forEach(function (m) { m.style.transition = 'height 260ms cubic-bezier(0.4, 0, 0.2, 1) 160ms'; });
+        a.style.height = '0px'; b.style.height = hb + 'px';
+        clearTimeout(b.__swapT);
+        b.__swapT = setTimeout(function () {
+          [a, b].forEach(function (m) { m.style.transition = m.style.height = m.style.overflow = ''; });
+          prev.classList.remove('is-swap-out');
+        }, 440);
+      }
+    }
   };
   items.forEach(function (r) {
     var openT = 0;
