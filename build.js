@@ -6629,7 +6629,9 @@ function renderArchivePage(posts) {
   const writersHtml = `<nav class="arc-who" id="writers" aria-label="The writers"><h2 class="arc-ix-sec__name arc-who__name">Writers</h2>`
     + `<ul class="arc-who__list">${writers.map((n) => `<li><button class="arc-who__w" type="button" data-name="${escapeHtml(n)}">${escapeHtml(n)}</button></li>`).join('')}</ul></nav>`;
   const used = new Set(posts.flatMap((p) => kickerCategories(p.kicker)));
-  const cats = ARC_CATEGORIES.filter((c) => used.has(c.toLowerCase()));
+  // (Editors' Notes left out of the search's topics — "Remove editor's notes from the search list", 2026-12-18; its posts
+  // stay in their own section)
+  const cats = ARC_CATEGORIES.filter((c) => used.has(c.toLowerCase()) && !/^editors/i.test(c));
   const catsHtml = !cats.length ? '' : `<nav class="arc-cats" aria-label="Categories"><ul class="arc-cats__list">${cats.map((c) => /^editors/i.test(c)
     // (Editors' Notes among the topics keeps the whole Editors' Notes section, not only the posts its kicker names — six,
     // not two, 2026-12-17)
