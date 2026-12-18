@@ -70,6 +70,14 @@
     });
     grps.forEach(function (g) { g.hidden = !g.querySelector('.arc-ix-item:not([hidden])'); });
     secs.forEach(function (s) { s.hidden = !s.querySelector('.arc-ix-item:not([hidden])'); });
+    // (the first entry shown under a section's name stands as far below it as it does when opened, whether it is or not —
+    // "I like the spacing in the above photo being standard between setion titles and first entries", 2026-12-18; style.css
+    // THE FIRST ENTRY'S ROOM UNDER ITS SECTION. Not under a contra's tag, which keeps its own spacing)
+    items.forEach(function (r) { r.classList.remove('is-lead'); });
+    secs.forEach(function (s) {
+      var f = s.querySelector('.arc-ix-item:not([hidden])');
+      if (f && !f.parentNode.querySelector('.arc-ix-grp__tag')) f.classList.add('is-lead');
+    });
     say(shown, typed);
     if (clear) clear.hidden = !(sec || topic || words.length);
     tagAs.forEach(function (t) { var v = t.getAttribute('data-v'), k = t.getAttribute('data-kind'); var on = (k === 'section' ? sec : topic) === v; t.classList.toggle('is-on', on); if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
