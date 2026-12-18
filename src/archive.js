@@ -632,7 +632,7 @@
     var duoPeek = function (src, hand) {
       if ((src || '') === duoSrc) return;
       duoSrc = src || '';
-      if (!src) { duoSets.forEach(function (set) { set.forEach(function (e) { e.classList.remove('is-on'); }); }); duoOn = -1; boxes.forEach(function (bx) { bx.classList.remove('has-duo'); }); return; }
+      if (!src) { duoSets.forEach(function (set) { set.forEach(function (e) { e.classList.remove('is-on'); }); }); duoOn = -1; boxes.forEach(function (bx) { bx.classList.remove('has-duo'); }); if (peekBody) { clearTimeout(peekFadeT); peekBody.classList.remove('is-fading'); } return; }
       var im = new Image();
       im.crossOrigin = 'anonymous'; // (the same fetch as duoPick's, so the picture is loaded once)
       var go = function () {
@@ -657,6 +657,7 @@
           if (firstOne) requestAnimationFrame(function () { requestAnimationFrame(function () { back.forEach(function (e) { e.style.transition = ''; }); }); });
           duoOn = nb;
           boxes.forEach(function (bx) { bx.classList.add('has-duo'); });
+          if (peekBody && peekBody.classList.contains('is-fading')) { clearTimeout(peekFadeT); peekBody.classList.remove('is-fading'); }
         });
       };
       // (the picture decoded before either box takes it, so both boxes' layers are painted from the first frame of the fade
@@ -848,14 +849,20 @@
     };
     // (the next opening faded in as its title opens, over the same 450ms — "fading in/out the body text", then "have body
     // and expansion appear together all in one motion", 2026-12-17: a title the hand only passes over changes nothing)
+    var peekFadeT = 0;
     var peekTo = function (r) {
       if (!peekData || peekAt === r || !peekBody) { showPeek(r); return; }
       var d = peekData[r.getAttribute('data-slug')];
       if (!d || !(d.p || d).length) return;
+      // (the words faded in as the covers are — when their fade begins, the picture loaded and decoded, duoPeek — not ahead
+      // of them: "The two images seem to move at different time", 2026-12-18; at once where the cover doesn't change)
+      var src0 = duoSrc;
       peekBody.classList.add('is-fading');
+      clearTimeout(peekFadeT);
       showPeek(r);
       void peekBody.offsetWidth;
-      peekBody.classList.remove('is-fading');
+      if (duoSrc === src0) peekBody.classList.remove('is-fading');
+      else peekFadeT = setTimeout(function () { peekBody.classList.remove('is-fading'); }, 1500);
     };
     onOpen.push(function (r) { light(r); peekTo(r); });
     // (the openings fetched once the page is in — archive-peek.json, beside the page — and the entry under the hand
