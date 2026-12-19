@@ -307,24 +307,24 @@
   // from where it stood when this one opened)
   var px = -1, py = -1, lockX = -1, lockY = -1;
   document.addEventListener('mousemove', function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
-  // (let go the moment the reader scrolls — the wheel, a touch, a key — so the hold never pulls the page back against them:
-  // "Page is skipping around", 2026-12-19)
+  // (the page scrolled by just what the room closing above moves the opened title in the page — its place in the document,
+  // not on the screen — so the reader's own scrolling adds to it rather than being pulled back, and the list doesn't slide
+  // up under a reader scrolling down as the room above closes: "Page is skipping around", then "Scrolling down while a title
+  // above you closes still slides the list up", 2026-12-19; a new hold ends the last)
   var holdGen = 0;
-  ['wheel', 'touchmove', 'keydown'].forEach(function (t) { addEventListener(t, function () { holdGen++; }, { passive: true }); });
   var hold = function (r) {
-    var top0 = r.getBoundingClientRect().top, t0 = performance.now(), moved = 0, gen = ++holdGen;
+    var docOf = function () { return r.getBoundingClientRect().top + (window.pageYOffset || 0); };
+    var doc0 = docOf(), comp = 0, t0 = performance.now(), moved = 0, gen = ++holdGen;
     var step = function () {
       if (gen !== holdGen) return;
-      var d = r.getBoundingClientRect().top - top0;
-      if (Math.abs(d) >= 0.5) {
-        var y = Math.max(0, (window.pageYOffset || 0) + d);
-        window.scrollTo({ top: y, behavior: 'instant' });
+      var dd = docOf() - doc0, now = performance.now();
+      if (Math.abs(dd - comp) >= 0.5) {
+        window.scrollBy({ top: dd - comp, behavior: 'instant' });
+        comp = dd; moved = now;
       }
-      // (held while the rows move, not for a set 520ms from the opening: the new opening's fitting can hold the page a
-      // moment, and the list then moved after the hold had let go, the titles over the opened one slipping down — "sometimes
-      // on archive things move slightly on hover", 2026-12-18: up to 1.2s for the move to start, 250ms of stillness to end)
-      var now = performance.now();
-      if (Math.abs(d) >= 0.5 || Math.abs(r.getBoundingClientRect().top - top0) >= 0.5) moved = now;
+      // (held while the rows move, not for a set time from the opening: the new opening's fitting can hold the page a
+      // moment — "sometimes on archive things move slightly on hover", 2026-12-18: up to 1.2s for the move to start, 250ms
+      // of stillness to end)
       if (now - t0 < 2000 && (moved ? now - moved < 250 : now - t0 < 1200)) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -700,15 +700,30 @@
       p.appendChild(mark);
     };
     var cutPara = function (p, foot) {
-      var html = p.innerHTML, words = (p.textContent.match(/\S+/g) || []).length;
-      var lo = 0, hi = words;
+      // (the words that fit found by measuring the whole paragraph as set, once — each word's last line box from a Range —
+      // not by cutting and setting it again for each guess: every guess relaid the page, and the opening froze the page
+      // for about 0.4s — "some titles freeze the page for about half a second when they open", 2026-12-19; the … costs the
+      // line nothing and the lines before the cut break as they did, so the count is the same)
+      var html = p.innerHTML, ws = [], tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), t, rng = document.createRange();
+      while ((t = tw.nextNode())) { var re = /\S+/g, m; while ((m = re.exec(t.nodeValue))) ws.push([t, m.index, m.index + m[0].length]); }
+      var fits = function (i) {
+        rng.setStart(ws[i][0], ws[i][1]); rng.setEnd(ws[i][0], ws[i][2]);
+        var rs = rng.getClientRects(), r = rs.length ? rs[rs.length - 1] : rng.getBoundingClientRect();
+        return r.bottom <= foot + 0.5;
+      };
+      var lo = 0, hi = ws.length;
       while (lo < hi) {
         var mid = (lo + hi + 1) >> 1;
-        cutTo(p, html, mid);
-        if (p.getBoundingClientRect().bottom > foot + 0.5) hi = mid - 1; else lo = mid;
+        if (fits(mid - 1)) lo = mid; else hi = mid - 1;
       }
       if (!lo) return false;
+      // (then set, and a word or two more tried as set: a line can take one more once the words after it are gone)
       cutTo(p, html, lo);
+      for (var more = 0; more < 2 && lo < ws.length; more++) {
+        cutTo(p, html, lo + 1);
+        if (p.getBoundingClientRect().bottom > foot + 0.5) { cutTo(p, html, lo); break; }
+        lo++;
+      }
       var mk = p.querySelector('.cut-mark'), h0 = p.getBoundingClientRect().height;
       mk.classList.add('is-set');
       if (p.getBoundingClientRect().height > h0 + 1) mk.classList.remove('is-set');
@@ -742,7 +757,27 @@
     // centered in body text column", 2026-10-24)
     var inkCtx = document.createElement('canvas').getContext('2d');
     var peekFill = 0, peekNudge = null;
+    // (read from a Range over the first or last letter — its box's top plus its font's ascent — not from a mark put in and
+      // taken out, which relaid the page each time: "some titles freeze the page", 2026-12-19; the mark as before where
+      // there's no letter to read)
+    var baseRng = document.createRange();
     var baseOf = function (el, atEnd) {
+      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t, hit = null;
+      while ((t = tw.nextNode())) {
+        if (t.parentNode.closest && t.parentNode.closest('.cut-mark')) continue;
+        if (/\S/.test(t.nodeValue)) { hit = t; if (!atEnd) break; }
+      }
+      if (hit) {
+        var v = hit.nodeValue, i = atEnd ? v.search(/\S\s*$/) : v.search(/\S/);
+        baseRng.setStart(hit, i); baseRng.setEnd(hit, i + 1);
+        var rr = baseRng.getClientRects(), r0 = rr.length ? rr[0] : null;
+        if (r0 && r0.height) {
+          var cs = getComputedStyle(hit.parentNode);
+          inkCtx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+          var fm = inkCtx.measureText(v.charAt(i));
+          if (fm.fontBoundingBoxAscent != null) return r0.top + fm.fontBoundingBoxAscent * (r0.height / (fm.fontBoundingBoxAscent + fm.fontBoundingBoxDescent));
+        }
+      }
       var m = document.createElement('span');
       m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
       if (atEnd) el.appendChild(m); else el.insertBefore(m, el.firstChild);
