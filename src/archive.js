@@ -868,14 +868,9 @@
       var room = parseFloat(peekBody.style.maxHeight) || 0;
       fitPeek();
       peekBody.style.maxHeight = '';
-      // (an opening that falls a few lines short of the room (its last short paragraph dropped, or a line the cut left) keeps the full one's place, the room's foot left empty,
-      // rather than the block re-centred half a line up or down for each post — "sometimes on archive things move slightly
-      // on hover", 2026-12-18; a short opening is still centred)
-      peekBody.style.paddingBottom = '';
-      var plh = peekBody.firstElementChild ? parseFloat(getComputedStyle(peekBody.firstElementChild).lineHeight) || 19 : 19;
-      var slack = room - peekBody.getBoundingClientRect().height;
-      peekFill = slack > 0.5 && slack < plh * 5 ? slack : 0;
-      if (peekFill) peekBody.style.paddingBottom = peekFill + 'px';
+      // (centred in the column again, the room's foot not kept empty for a short one — "Want body text vertically centered in
+      // colum", 2026-12-19, over the fixed top of the day before)
+      peekFill = 0;
       inkPeek();
     };
     // (the entry the hand last came onto stays lit — its title in the red, its date, its tag — when the hand leaves it,
