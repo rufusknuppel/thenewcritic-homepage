@@ -121,3 +121,42 @@
   document.addEventListener('auxclick', function (ev) { if (ev.button === 1) go(ev); });
 })();
 
+
+// THE WORDMARK AND THE MEDALLION WITHOUT A HOVER (2026-12-19 — "Don't have wordmark/logo hover"): the name and the bird
+// marks take no hand — style.css gives them pointer-events: none, so no :hover rule and no hand-in/hand-out script lights
+// them, however many there are — and a click that lands on one is handed to it here, so each still opens what it opened,
+// with the hand still a pointer over it.
+(function () {
+  var SEL = 'main .op-band a.op-tnc, main .op-band a.op-bird, main .op-band a.op-secs__med, main .op-band a.op-secs__bird-a, a.content-name, a.band-logo, a.wm-stack, a.topbar-wordmark, a.rail-swallow';
+  var shown = function (el) {
+    for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
+      var cs = getComputedStyle(e);
+      if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.5) return false;
+    }
+    return true;
+  };
+  var at = function (x, y) {
+    var els = document.querySelectorAll(SEL);
+    for (var i = 0; i < els.length; i++) {
+      var parts = [els[i]].concat([].slice.call(els[i].querySelectorAll('svg, img')));
+      for (var j = 0; j < parts.length; j++) {
+        var r = parts[j].getBoundingClientRect();
+        if (r.width && r.height && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && shown(els[i])) return els[i];
+      }
+    }
+    return null;
+  };
+  document.addEventListener('click', function (e) {
+    if (e.button !== 0 || !e.isTrusted) return;
+    var a = at(e.clientX, e.clientY);
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, metaKey: e.metaKey, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey }));
+  }, true);
+  var raf = 0, mx = 0, my = 0, de = document.documentElement;
+  document.addEventListener('mousemove', function (e) {
+    mx = e.clientX; my = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; de.classList.toggle('nc-mark-hand', !!at(mx, my)); });
+  }, { passive: true });
+})();
