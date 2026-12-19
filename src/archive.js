@@ -307,9 +307,14 @@
   // from where it stood when this one opened)
   var px = -1, py = -1, lockX = -1, lockY = -1;
   document.addEventListener('mousemove', function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
+  // (let go the moment the reader scrolls — the wheel, a touch, a key — so the hold never pulls the page back against them:
+  // "Page is skipping around", 2026-12-19)
+  var holdGen = 0;
+  ['wheel', 'touchmove', 'keydown'].forEach(function (t) { addEventListener(t, function () { holdGen++; }, { passive: true }); });
   var hold = function (r) {
-    var top0 = r.getBoundingClientRect().top, t0 = performance.now(), moved = 0;
+    var top0 = r.getBoundingClientRect().top, t0 = performance.now(), moved = 0, gen = ++holdGen;
     var step = function () {
+      if (gen !== holdGen) return;
       var d = r.getBoundingClientRect().top - top0;
       if (Math.abs(d) >= 0.5) {
         var y = Math.max(0, (window.pageYOffset || 0) + d);
