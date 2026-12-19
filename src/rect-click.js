@@ -135,13 +135,21 @@
     }
     return true;
   };
+  // (nothing laid over the mark — the party notice, or any other fixed layer — loses its click or its hand to it: the
+  // notice's top lay over the name, 2026-12-19)
+  var covered = function (x, y, a) {
+    var h = document.elementFromPoint(x, y);
+    if (!h || h.contains(a)) return false;
+    for (var e = h; e && e.nodeType === 1; e = e.parentElement) { if (e.contains(a)) return false; if (getComputedStyle(e).position === 'fixed') return true; }
+    return false;
+  };
   var at = function (x, y) {
     var els = document.querySelectorAll(SEL);
     for (var i = 0; i < els.length; i++) {
       var parts = [els[i]].concat([].slice.call(els[i].querySelectorAll('svg, img')));
       for (var j = 0; j < parts.length; j++) {
         var r = parts[j].getBoundingClientRect();
-        if (r.width && r.height && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && shown(els[i])) return els[i];
+        if (r.width && r.height && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && shown(els[i])) return covered(x, y, els[i]) ? null : els[i];
       }
     }
     return null;
@@ -152,6 +160,14 @@
     if (!a) return;
     e.preventDefault(); e.stopPropagation();
     a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, metaKey: e.metaKey, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey }));
+  }, true);
+  // (a middle click opens the mark's page in a new tab, as a link's does)
+  document.addEventListener('auxclick', function (e) {
+    if (e.button !== 1 || !e.isTrusted) return;
+    var a = at(e.clientX, e.clientY);
+    if (!a || !a.href) return;
+    e.preventDefault(); e.stopPropagation();
+    window.open(a.href, '_blank', 'noopener');
   }, true);
   var raf = 0, mx = 0, my = 0, de = document.documentElement;
   document.addEventListener('mousemove', function (e) {
