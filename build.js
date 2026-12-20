@@ -6393,8 +6393,8 @@ function renderAboutPage(founders = []) {
   const ul = (items) => `<ul class="abo-list abo-list--dots">${items.map((g) => `<li>${E(g)}</li>`).join('')}</ul>`;
   const sub = (label, inner) => `<div class="abo-part"><p class="abo-role">${E(label)}</p>${inner}</div>`;
   const cards = [
-    card('mission', 'What is The New Critic trying to achieve?', `<div class="abo-body abo-body--long">
-        ${P(E('We believe most good magazines are organized around the urgency of a question. For us, that is, ') + '<em>How should we live as young Americans?</em>' + E(' We attempt to answer this question as best we know how: publishing a magazine of long-form reporting on ideas in the world, interviews with peers who represent certain values and sects in our society, and unsparing criticism of our generation’s cultural output. We believe that ideas have real power in shaping the nature of the future, the world we will inherit, and the reality that surrounds us. We strive to publish all manner of writers — but our writing must always exhibit style, struggle, and transformation. We challenge our writers to work themselves out of cynicism and security and into the wild and unknown through conversations, travel, and long-form. For this reason, we often publish writers who have never written or reported before.'))}
+    card('mission', 'What is The New Critic?', `<div class="abo-body abo-body--long">
+        ${'<p id="about">' + E('The New Critic is the young American magazine. We publish essays, interviews, and criticism by and for generation z. We believe most good magazines are organized around the urgency of a question. For us, that is, ') + '<em>How should we live as young Americans?</em>' + E(' We attempt to answer this question as best we know how: publishing a magazine of long-form reporting on ideas in the world, interviews with peers who represent certain values and sects in our society, and unsparing criticism of our generation’s cultural output. We believe that ideas have real power in shaping the nature of the future, the world we will inherit, and the reality that surrounds us. We strive to publish all manner of writers — but our writing must always exhibit style, struggle, and transformation. We challenge our writers to work themselves out of cynicism and security and into the wild and unknown through conversations, travel, and long-form. For this reason, we often publish writers who have never written or reported before.') + '</p>'}
         ${P(E('If all goes well over the next few years, The New Critic will be a new institution in its own right — we’ll employ a staff, maintain offices around the country, and host parties all over the world. Print editions of the magazine will follow our newsletters to subscribers’ doors. Our reporting will be read by tens of millions of readers. The New Critic essay will be a recognizable and aspirational form, and the thinking exhibited in our pages will be a widely imitated and desirous mode. Our generation of writers will be professionally, financially, and creatively flourishing. A younger generation will look up to magazine writing as a noble and worthy career path in a time of great upheaval and tumult. We will continue to publish unknown and unpublished writers, minting new ideas and talents. We’ll pay somewhere between $2 and $10 a word.'))}
       </div>`),
     card('writers', 'For writers', `<div class="abo-body abo-body--long">
@@ -6447,7 +6447,6 @@ function renderAboutPage(founders = []) {
     ${cMasthead}
     </div>
     <div class="abo-c abo-c--m">
-    <p class="abo-lead" id="about">The New Critic is the young American magazine. We publish essays, interviews, and criticism by and for generation z.</p>
     ${cMission}
     ${cWriters}
     </div>
