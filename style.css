@@ -37910,3 +37910,6 @@ body.about-page .abo-body--long .abo-part > p.abo-role{ text-align: center; text
 body.about-page .abo-body--long .abo-list--dots{ list-style: disc; display: block; margin: 12px 0 0; padding: 0 0 0 19.2px; text-align: left; }
 body.about-page .abo-body--long .abo-list--dots li + li{ margin-top: 4.8px; }
 body.about-page .abo-body--long p.abo-close{ text-align: center; text-align-last: center; margin-top: 33.6px; font-style: italic; }
+/* (a paragraph with the editors' address in it set flush left, not justified: the address can't break, and the line before
+   it stretched wide) */
+body.about-page .abo-body--long p:not(.abo-role):not(.abo-close):has(a.abo-whole){ text-align: left; }
