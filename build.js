@@ -295,15 +295,6 @@ function tlmWords() {
 // side of Critic"), as tall as the capitals, half a word space either side ("Revert to previous positioning but cut space
 // in half on either side of bird"); in
 // the opening's name and the band's small one alike, and counted in the line's width so each fits as before.
-// The About page's medallion under "What is The New Critic?": the official
-// charcoal outline medallion (brand exports, medallion-outline-charcoal.svg),
-// ring and bird exactly as drawn — "bird should have outline", 2026-12-20.
-const ABOUT_MEDAL = (() => {
-  const f = path.join(__dirname, 'assets', 'medallion-outline.svg');
-  if (!fs.existsSync(f)) return '';
-  return fs.readFileSync(f, 'utf8').trim().replace('<svg ', '<svg class="abo-medal__svg" focusable="false" ');
-})();
-
 const NAME_BIRD = (() => {
   const f = path.join(__dirname, 'assets', 'bird-column.svg');
   const own = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
@@ -6408,8 +6399,7 @@ function renderAboutPage(founders = [], subscribeCover = '') {
     card('mission', 'What is The New Critic?', `<div class="abo-body abo-body--long">
         ${'<p>' + E('The New Critic is the young American magazine. We believe most good magazines are organized around the urgency of a question. For us, that is, ') + '<em>How should we live as young Americans?</em>' + E(' We attempt to answer this question as best we know how: publishing a magazine of long-form reporting on ideas in the world, interviews with peers who represent certain values and sects in our society, and unsparing criticism of our generation’s cultural output. We believe that ideas have real power in shaping the nature of the future, the world we will inherit, and the reality that surrounds us. We strive to publish all manner of writers — but our writing must always exhibit style, struggle, and transformation. We challenge our writers to work themselves out of cynicism and security and into the wild and unknown through conversations, travel, and long-form. For this reason, we often publish writers who have never written or reported before.') + '</p>'}
         ${P(E('If all goes well over the next few years, The New Critic will be a new institution in its own right — we’ll employ a staff, maintain offices around the country, and host parties all over the world. Print editions of the magazine will follow our newsletters to subscribers’ doors. Our reporting will be read by tens of millions of readers. The New Critic essay will be a recognizable and aspirational form, and the thinking exhibited in our pages will be a widely imitated and desirous mode. Our generation of writers will be professionally, financially, and creatively flourishing. A younger generation will look up to magazine writing as a noble and worthy career path in a time of great upheaval and tumult. We will continue to publish unknown and unpublished writers, minting new ideas and talents. We’ll pay somewhere between $2 and $10 a word.'))}
-      </div>
-      ${ABOUT_MEDAL ? `<div class="abo-medal" aria-hidden="true">${ABOUT_MEDAL}</div>` : ''}`),
+      </div>`),
     card('support', 'Support The New Critic', `<div class="abo-body abo-body--long">
         ${P(`${E('If you believe in the mission of our magazine (especially if you are wealthy and young) and are interested in sponsoring or supporting our work in any capacity, email')} ${mail}.`) + P(E('Current projects in need of funding include:')) + ul(['Launching a print edition of The New Critic', 'Sponsoring in-person events and parties', 'Covering reporting costs for tranches of stories', 'Expanding our staff'])}
       </div>`),
