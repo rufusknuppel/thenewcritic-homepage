@@ -109,6 +109,7 @@
     queued = false;
     const end = foot.getBoundingClientRect().top;
     for (const e of cols) {
+      const st = e.scrollTop;
       e.style.removeProperty('height');
       if (!wide.matches) continue;
       const k = getComputedStyle(e);
@@ -119,6 +120,7 @@
       }, parseFloat(k.paddingTop) + parseFloat(k.paddingBottom));
       const h = Math.min(full, end - top);
       if (need > full - foot.offsetHeight && h < full) e.style.setProperty('height', `${Math.max(h, 120)}px`, 'important');
+      if (e.scrollTop !== st) e.scrollTop = st;
     }
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(fit); } };
