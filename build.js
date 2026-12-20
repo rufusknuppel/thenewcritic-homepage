@@ -6409,7 +6409,7 @@ function renderAboutPage(founders = [], subscribeCover = '') {
         ${sub('Criticism · $500', P(E('A rare review of a generationally important work. Only a couple thousand words. Spare no punches and defend the gates of excellence. We look for reviews that stand on their own merits, rather than play off their subject.')))}
       </div>`),
     card('subscribe', `<a href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<div class="abo-body abo-body--long">
-        ${sub('Annual · $50 / year', ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']) + '<p class="abo-sale"><em>' + E('Sale until Jan\u00a09,\u00a02027!') + '</em></p>', `<a class="abo-tier" href="${SITE_URL}/subscribe" rel="noopener">Annual · <s class="abo-was">$50</s> $30 / year</a>`)}
+        ${sub('Annual · $50 / year', ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']) + '<p class="abo-sale"><em>' + E('Sale lasts until Jan\u00a09,\u00a02027!') + '</em></p>', `<a class="abo-tier" href="${SITE_URL}/subscribe" rel="noopener">Annual · <s class="abo-was">$50</s> $30 / year</a>`)}
         ${sub('Patrons · $250 / year', ul(['All the benefits of Annual subscribers', 'ChatTNC, patron\u2011only threads with essayists', 'Plus-ones to New Critic parties and events']), `<a class="abo-tier" href="${SITE_URL}/subscribe" rel="noopener">Patrons · $250 / year</a>`)}
         ${sub('Benefactors · $1,000+', P(E('Benefactors enable our most vital work\u00a0— like covering reporting costs and commissions. If they choose, the names of benefactors will be listed on our site.')) + P(`${E('Write to us, at')} ${mail}${E(', if you are interested in becoming a benefactor.')}`), '<a class="abo-tier" href="mailto:editors@thenewcritic.com">Benefactors · $1,000+</a>')}
       </div>`),
@@ -6756,6 +6756,7 @@ function renderArchivePage(posts) {
   <div class="arc-main">
     <div class="arc-find-row">
       <label class="arc-find"><span class="arc-find__label">Search the archive</span><input class="arc-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></label>
+      <button class="arc-find-close" type="button" aria-label="Close search" aria-expanded="false"><svg viewBox="0 0 14 8" width="14" height="8" aria-hidden="true" focusable="false"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
       <button class="arc-clear" type="button" hidden>Clear</button>
       ${catsHtml}
     </div>
