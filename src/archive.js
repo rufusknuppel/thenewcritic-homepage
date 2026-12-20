@@ -1011,3 +1011,12 @@
   var off = function () { if (!phone.matches) setOpen(false); };
   if (phone.addEventListener) phone.addEventListener('change', off); else phone.addListener(off);
 })();
+
+// (iPhones zoom into a field whose type is under 16px when it's pressed; the search's words are the band's small
+// capitals ("text typed in search should be white and the same size as search", 2026-12-20), so on an iPhone the
+// page is held at its own scale — pinching still zooms there, Safari ignores the cap for the hand)
+(function () {
+  if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return;
+  var m = document.querySelector('meta[name="viewport"]');
+  if (m && !/maximum-scale/.test(m.content)) m.content += ', maximum-scale=1';
+})();
