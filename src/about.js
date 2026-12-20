@@ -36,7 +36,7 @@
   // (#about, which named the opening line, lands on what the magazine is, the card those words now open — 2026-12-20)
   var hashId = location.hash.slice(1) === 'about' ? 'mission' : location.hash.slice(1);
   var named = hashId ? document.getElementById(hashId) : null;
-  if (named && ['about', 'mission', 'writers', 'subscribe', 'masthead', 'contact'].indexOf(named.id) >= 0) {
+  if (named && ['about', 'mission', 'support', 'writers', 'subscribe', 'masthead', 'contact'].indexOf(named.id) >= 0) {
     var land = function () { named.scrollIntoView({ block: 'start', behavior: 'instant' }); };
     var tries = 0, settle = setInterval(function () { land(); if (++tries >= 6) clearInterval(settle); }, 250);
     ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { clearInterval(settle); }, { once: true, passive: true }); });
@@ -93,4 +93,27 @@
   addEventListener('load', place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   place();
+})();
+
+// SUBSCRIBE FITTED TO THE MASTHEAD'S HEIGHT (2026-12-20 — "I want the subscribe column to fit in the masthead column
+// height"): from 1024 the Subscribe card is a window-tall box (style.css); its heading and words are zoomed down in 2%
+// steps till they fit inside it, no further than 70% (past that the box scrolls inside, as the masthead's can).
+(function () {
+  var card = document.getElementById('subscribe');
+  if (!card) return;
+  var parts = [].slice.call(card.children);
+  function fit() {
+    parts.forEach(function (el) { el.style.zoom = ''; });
+    if (innerWidth < 1024) return;
+    var z = 1;
+    while (card.scrollHeight > card.clientHeight + 1 && z > 0.7) {
+      z = Math.round((z - 0.02) * 100) / 100;
+      parts.forEach(function (el) { el.style.zoom = z; });
+    }
+  }
+  var t = 0;
+  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 60); });
+  addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
 })();

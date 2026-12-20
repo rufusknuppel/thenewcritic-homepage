@@ -6399,7 +6399,9 @@ function renderAboutPage(founders = [], subscribeCover = '') {
     card('mission', 'What is The New Critic?', `<div class="abo-body abo-body--long">
         ${'<p>' + E('The New Critic is the young American magazine. We believe most good magazines are organized around the urgency of a question. For us, that is, ') + '<em>How should we live as young Americans?</em>' + E(' We attempt to answer this question as best we know how: publishing a magazine of long-form reporting on ideas in the world, interviews with peers who represent certain values and sects in our society, and unsparing criticism of our generation’s cultural output. We believe that ideas have real power in shaping the nature of the future, the world we will inherit, and the reality that surrounds us. We strive to publish all manner of writers — but our writing must always exhibit style, struggle, and transformation. We challenge our writers to work themselves out of cynicism and security and into the wild and unknown through conversations, travel, and long-form. For this reason, we often publish writers who have never written or reported before.') + '</p>'}
         ${P(E('If all goes well over the next few years, The New Critic will be a new institution in its own right — we’ll employ a staff, maintain offices around the country, and host parties all over the world. Print editions of the magazine will follow our newsletters to subscribers’ doors. Our reporting will be read by tens of millions of readers. The New Critic essay will be a recognizable and aspirational form, and the thinking exhibited in our pages will be a widely imitated and desirous mode. Our generation of writers will be professionally, financially, and creatively flourishing. A younger generation will look up to magazine writing as a noble and worthy career path in a time of great upheaval and tumult. We will continue to publish unknown and unpublished writers, minting new ideas and talents. We’ll pay somewhere between $2 and $10 a word.'))}
-        ${sub('More ways to support The New Critic', P(`${E('If you believe in the mission of our magazine (especially if you are wealthy and young), and are interested in sponsoring or supporting our work in some other capacity, email')} ${mail}.`) + P(E('Current projects in need of funding include:')) + ul(['Launching a print edition of The New Critic', 'Sponsoring in-person events and parties', 'Covering reporting costs for tranches of stories', 'Expanding our staff']))}
+      </div>`),
+    card('support', 'Support The New Critic', `<div class="abo-body abo-body--long">
+        ${P(`${E('If you believe in the mission of our magazine (especially if you are wealthy and young), and are interested in sponsoring or supporting our work in some other capacity, email')} ${mail}.`) + P(E('Current projects in need of funding include:')) + ul(['Launching a print edition of The New Critic', 'Sponsoring in-person events and parties', 'Covering reporting costs for tranches of stories', 'Expanding our staff'])}
       </div>`),
     card('writers', 'For writers · rates and guidelines', `<div class="abo-body abo-body--long">
         ${sub('Reported essays · $2,000', P(E('The crown jewel of our writing. Leave your sanctum and set out into the world. Seek communion with your subject and confrontation with yourself. Speak to others and change your mind. Write yourself out of cynicism and into the unknown. A feature, almost always more than 3,000 words. In special circumstances, The New Critic will cover your travel and expenses — pitch us on any kind of reporting trip!')))}
@@ -6427,7 +6429,7 @@ function renderAboutPage(founders = [], subscribeCover = '') {
   // middle (Contact too, "Move contact to middle column"), Subscribe on the right in a cream column ("Move The New Critic is the Young American magazine above
   // the achieve", then "move masthead to the left column. Make subscribe column cream background too", 2026-12-20); under 1024 one column, in the order the cards always read (style.css
   // THE ABOUT PAGE IN THREE COLUMNS)
-  const [cMission, cWriters, cSubscribe, cMasthead, cContact] = cards;
+  const [cMission, cSupport, cWriters, cSubscribe, cMasthead, cContact] = cards;
   // THE BIRD OVER SUBSCRIBE (2026-11-15 — "Add bird on about page above Subscribe"): the front page's column bird
   // (assets/bird-column.svg), in the page's ink, centred between the magazine's line and the first card
   const birdSvg = fs.existsSync(path.join(__dirname, 'assets', 'bird-column.svg')) ? fs.readFileSync(path.join(__dirname, 'assets', 'bird-column.svg'), 'utf8') : '';
@@ -6450,6 +6452,7 @@ function renderAboutPage(founders = [], subscribeCover = '') {
     </div>
     <div class="abo-c abo-c--m">
     ${cMission}
+    ${cSupport}
     ${cWriters}
     ${cContact}
     </div>
