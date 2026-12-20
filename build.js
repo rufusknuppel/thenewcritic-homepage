@@ -7344,7 +7344,7 @@ async function main() {
   // 64px rendering; the old white bird on black, FAVICON_B64, kept for nothing)
   fs.copyFileSync(path.join(__dirname, 'assets', 'favicon.png'), path.join(OUT_DIR, 'favicon.png'));
   fs.copyFileSync(path.join(__dirname, 'assets', 'party-flyer.jpg'), path.join(OUT_DIR, 'party-flyer.jpg')); // (the party flyer over the front page)
-  for (const f of ['about-blue.jpg', 'about-teal.jpg']) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(OUT_DIR, f)); // (the flyer's painting in About's two colours, under its coloured columns)
+  fs.copyFileSync(path.join(__dirname, 'assets', 'about-blue.jpg'), path.join(OUT_DIR, 'about-blue.jpg')); // (the flyer's painting in About's blue, behind the masthead)
   fs.copyFileSync(path.join(__dirname, 'assets', 'favicon.svg'), path.join(OUT_DIR, 'favicon.svg'));
   // (The band's bird mask and its assets/bird.png copy are retired, 2026-09-17.)
   // ONE LINE SAYS WHETHER THE BUILD IS WHOLE (2026-09-17): the pages
