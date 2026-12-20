@@ -94,3 +94,21 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   place();
 })();
+
+// SUBSCRIBE KEPT IN VIEW (2026-12-20 — the support section moved out, Subscribe's words ended well before its column):
+// from 1024 the Subscribe card stays pinned under the band as the page scrolls, as the masthead does, over the teal
+// column, but only where all of it fits on the screen (html.abo-sub-pin, style.css); a taller card scrolls as before.
+(function () {
+  var card = document.getElementById('subscribe');
+  if (!card) return;
+  var root = document.documentElement;
+  function check() {
+    var band = parseFloat(getComputedStyle(root).getPropertyValue('--arc-band')) || 0;
+    var fits = innerWidth >= 1024 && card.offsetHeight + band + 81 <= innerHeight;
+    root.classList.toggle('abo-sub-pin', fits);
+  }
+  addEventListener('resize', check);
+  addEventListener('load', check);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+  check();
+})();
