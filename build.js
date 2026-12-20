@@ -6405,7 +6405,7 @@ function renderAboutPage(founders = []) {
       </div>`),
     card('subscribe', `<a href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<div class="abo-body abo-body--long">
         ${P(E('A strong base of paying subscribers has allowed us the ultimate freedom to act independently and discerningly as editors. We strive to be beholden only to quality, and paying readers support our ability to take the risks that make for terrific, exhilarating writing!'))}
-        ${P(E('Until midnight on January 9, 2027, annual paid subscriptions will remain on sale at our $30 annual rate. Lock in this price forever as an early reader! On January 10, annual subscriptions will rise to $50 a year.'))}
+        ${P('<em>' + E('Until midnight on January 9, 2027, annual paid subscriptions will remain on sale at our $30 annual rate. Lock in this price forever as an early reader! On January 10, annual subscriptions will rise to $50 a year.') + '</em>')}
         ${sub('Annual', P(E('For $50 a year, New Critic paid subscribers get access to:')) + ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']))}
         ${sub('Patrons', P(E('For $250 a year, patrons receive:')) + ul(['All the benefits of Annual subscribers', 'Access to patron-only chat threads with essayists', 'Plus-ones to New Critic parties and events']))}
         ${sub('Benefactors', P(`${E('For $1,000 or more, benefactors enable our most vital work — like covering reporting costs and commissions. If they choose, the names of benefactors will be listed on our site. Write to us, at')} ${mail}${E(', if you are interested in becoming a benefactor.')}`))}
