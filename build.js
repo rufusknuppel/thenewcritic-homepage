@@ -6421,8 +6421,8 @@ function renderAboutPage(founders = []) {
       </div>`),
   ];
   // THE ABOUT PAGE IN THREE COLUMNS (2026-12-20 — "Arrange the about page in three columns"): from 1024 up the archive's
-  // three boxes over again — what the magazine is after and the writers' rates on the left, the opening line, Subscribe and
-  // Contact in the middle, the masthead on the right; under 1024 one column, in the order the cards always read (style.css
+  // three boxes over again — the opening line, what the magazine is after and the writers' rates on the left ("Move The New
+  // Critic is the Young American magazine above the achieve", 2026-12-20), Subscribe and Contact in the middle, the masthead on the right; under 1024 one column, in the order the cards always read (style.css
   // THE ABOUT PAGE IN THREE COLUMNS)
   const [cMission, cWriters, cSubscribe, cMasthead, cContact] = cards;
   // THE BIRD OVER SUBSCRIBE (2026-11-15 — "Add bird on about page above Subscribe"): the front page's column bird
@@ -6443,11 +6443,11 @@ function renderAboutPage(founders = []) {
   ${aboutBird}
   <div class="abo-col abo-cols">
     <div class="abo-c abo-c--l">
+    <p class="abo-lead" id="about">The New Critic is the young American magazine. We publish essays, interviews, and criticism by and for generation z.</p>
     ${cMission}
     ${cWriters}
     </div>
     <div class="abo-c abo-c--m">
-    <p class="abo-lead" id="about">The New Critic is the young American magazine. We publish essays, interviews, and criticism by and for generation z.</p>
     ${cSubscribe}
     ${cContact}
     </div>
