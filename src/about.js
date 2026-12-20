@@ -94,3 +94,36 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   place();
 })();
+
+// THE SIDE COLUMNS IN A SHORT WINDOW (2026-12-20 — "If viewport is too short and side columns are getting cut off.
+// have them scroll"): from 1024 up Masthead and Subscribe are window-tall sticky boxes that scroll inside; as the
+// footer arrives it would push them up under the header, so a column whose words don't fit is shortened to end
+// where the footer starts, keeping its heading in view and its last line reachable.
+(() => {
+  const foot = document.querySelector('footer.nc-foot');
+  const cols = ['#masthead', '#subscribe'].map((s) => document.querySelector(s)).filter(Boolean);
+  if (!foot || !cols.length) return;
+  const wide = matchMedia('(min-width: 1024px)');
+  let queued = false;
+  const fit = () => {
+    queued = false;
+    const end = foot.getBoundingClientRect().top;
+    for (const e of cols) {
+      e.style.removeProperty('height');
+      if (!wide.matches) continue;
+      const k = getComputedStyle(e);
+      const full = e.offsetHeight, top = parseFloat(k.top) || 0;
+      const need = [...e.children].reduce((n, x) => {
+        const c = getComputedStyle(x);
+        return c.position === 'absolute' ? n : n + x.offsetHeight + parseFloat(c.marginTop) + parseFloat(c.marginBottom);
+      }, parseFloat(k.paddingTop) + parseFloat(k.paddingBottom));
+      const h = Math.min(full, end - top);
+      if (need > full - foot.offsetHeight && h < full) e.style.setProperty('height', `${Math.max(h, 120)}px`, 'important');
+    }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(fit); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  addEventListener('load', ask);
+  fit();
+})();
