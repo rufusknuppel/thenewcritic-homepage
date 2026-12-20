@@ -6399,7 +6399,7 @@ function renderAboutPage(founders = []) {
       </div>`),
     card('writers', 'Commissioning rates and submission guidelines', `<div class="abo-body abo-body--long">
         ${sub('Reported essays — $2,000', P(E('The crown jewel of our writing. Leave your sanctum and set out into the world. Seek communion with your subject and confrontation with yourself. Speak to others and change your mind. Write yourself out of cynicism and into the unknown. A feature, almost always more than 3,000 words. In special circumstances, The New Critic will cover your travel and expenses — pitch us on any kind of reporting trip!')))}
-        ${sub('Essays — $1,000', P(E('Infrequently, we will publish polemics, commentary, and personal narratives — these essays usually require some extraordinary or unusual voice, style, or point of view.')))}
+        ${sub('Other essays — $1,000', P(E('Infrequently, we will publish polemics, commentary, and personal narratives — these essays usually require some extraordinary or unusual voice, style, or point of view.')))}
         ${sub('Criticism — $500', P(E('A rare review of a generationally important work. Only a couple thousand words. Spare no punches and defend the gates of excellence. We look for reviews that stand on their own merits, rather than play off their subject.')))}
       </div>`),
     card('subscribe', `<a href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<div class="abo-body abo-body--long">
