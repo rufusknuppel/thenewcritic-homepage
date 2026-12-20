@@ -109,11 +109,7 @@
     if (innerWidth < 1024) return;
     // (the spacing closed up first, so the words need shrink less — "too small at 1024x768" at 70%)
     if (card.scrollHeight > card.clientHeight + 1) card.classList.add('is-tight');
-    var z = 1;
-    while (card.scrollHeight > card.clientHeight + 1 && z > 0.85) {
-      z = Math.round((z - 0.02) * 100) / 100;
-      parts.forEach(function (el) { el.style.zoom = z; });
-    }
+    // (the words keep their size — "keep fonts the same size"; what still doesn't fit scrolls inside the box)
   }
   var t = 0;
   addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 60); });
