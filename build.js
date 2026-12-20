@@ -6384,10 +6384,33 @@ function renderAboutPage(founders = []) {
       <h2 class="abo-title" id="abo-${key}">${title}</h2>
       ${inner}
     </section>`;
+  // THE ABOUT PAGE'S WORDS (2026-12-20 — "Update about with this text"): what the magazine is after, what it pays its
+  // writers, and how to subscribe, in Rufus's words, each a card as the page's others are; a tier, a kind of piece or a
+  // list's head a small label (.abo-role, the masthead's), its words under it
+  const P = (t) => `<p>${t}</p>`;
+  const E = (t) => escapeHtml(t);
+  const mail = '<a class="abo-whole" href="mailto:editors@thenewcritic.com">editors@thenewcritic.com</a>';
+  const ul = (items) => `<ul class="abo-list abo-list--dots">${items.map((g) => `<li>${E(g)}</li>`).join('')}</ul>`;
+  const sub = (label, inner) => `<div class="abo-part"><p class="abo-role">${E(label)}</p>${inner}</div>`;
   const cards = [
-    card('subscribe', `<a href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<div class="abo-body">
-        <p>${escapeHtml(SUBSCRIBE_PITCH)}</p>
-        <ol class="abo-list">${SUBSCRIBE_GETS.map((g) => `<li>${escapeHtml(g)}</li>`).join('')}</ol>
+    card('mission', 'What is The New Critic trying to achieve?', `<div class="abo-body abo-body--long">
+        ${P(E('We believe most good magazines are organized around the urgency of a question. For us, that is, How should we live as young Americans? We attempt to answer this question as best we know how: publishing a magazine of long-form reporting on ideas in the world, interviews with peers who represent certain values and sects in our society, and unsparing criticism of our generation’s cultural output. We strive to publish all manner of writers — but the writing we publish always exhibits style, struggle, and transformation. We challenge our writers to work themselves out of cynicism and security and into the wild and unknown through conversations, travel, and long-form. For this reason, we often publish writers who have never written or reported before.'))}
+        ${P(E('If all goes well over the next few years, The New Critic will be a new institution in its own right — we’ll employ a staff, maintain offices around the country, and host parties all over the world. Print editions of the magazine will follow our newsletters to subscribers’ doors. Our reporting will be read by tens of millions of readers. The New Critic essay will be a recognizable and aspirational form, and the thinking exhibited in our pages will be a widely imitated and desirous mode. Our generation of writers will be professionally, financially, and creatively flourishing. A younger generation will look up to magazine writing as a noble and worthy career path in a time of great upheaval and tumult. We will continue to publish unknown and unpublished writers, minting new ideas and talents. We’ll pay somewhere between $2 and $10 a word.'))}
+      </div>`),
+    card('writers', 'For writers', `<div class="abo-body abo-body--long">
+        ${P(E('Commissioning rates and submission guidelines. Below we clarify what we are looking for from our contributors.'))}
+        ${sub('Reported essays — $2,000', P(E('The crown jewel of our writing. Leave your sanctum and set out into the world. Seek communion with your subject and confrontation with yourself. Speak to others and change your mind. Write yourself out of cynicism and into the unknown. A feature, almost always more than 3,000 words. In special circumstances, The New Critic will cover your travel and expenses — pitch us on any kind of reporting trip!')))}
+        ${sub('Essays — $1,000', P(E('Infrequently, we will publish polemics, commentary, and personal narratives — these essays usually require some extraordinary or unusual voice, style, or point of view.')))}
+        ${sub('Criticism — $500', P(E('A rare review of a generationally important work. Only a couple thousand words. Spare no punches and defend the gates of excellence. We look for reviews that stand on their own merits, rather than play off their subject.')))}
+      </div>`),
+    card('subscribe', `<a href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<div class="abo-body abo-body--long">
+        ${P(E('A strong base of paying subscribers has allowed us the ultimate freedom to act independently and discerningly as editors. We strive to be beholden only to quality, and paying readers support our ability to take the risks that make for terrific, exhilarating writing!'))}
+        ${P(E('Until midnight on January 9, 2027, annual paid subscriptions will remain on sale at our $30 annual rate. Lock in this price forever as an early reader! On January 10, annual subscriptions will rise to $50 a year.'))}
+        ${sub('Annual', P(E('For $50 a year, New Critic paid subscribers get access to:')) + ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']))}
+        ${sub('Patrons', P(E('For $250 a year, patrons receive:')) + ul(['All the benefits of Annual subscribers', 'Access to patron-only chat threads with essayists', 'Plus-ones to New Critic parties and events']))}
+        ${sub('Benefactors', P(`${E('For $1,000 or more, benefactors enable our most vital work — like covering reporting costs and commissions. If they choose, the names of benefactors will be listed on our site. Write to us, at')} ${mail}${E(', if you are interested in becoming a benefactor.')}`))}
+        ${sub('More ways to support The New Critic', P(`${E('Additionally, if you believe in the mission of our magazine (especially if you are wealthy and young), and are interested in sponsoring or supporting our work in some other capacity, email')} ${mail}.`) + P(E('Current projects in need of funding include:')) + ul(['Launching a print edition of The New Critic', 'Sponsoring in-person events and parties', 'Covering reporting costs for tranches of stories', 'Expanding our staff']))}
+        <p class="abo-close"><a href="${SITE_URL}/subscribe" rel="noopener">Subscribe while rates last!</a></p>
       </div>`),
     card('masthead', 'Masthead', `<div class="abo-masthead">
         ${masthead}
