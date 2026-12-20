@@ -6345,7 +6345,10 @@ const ADDITIONAL_PEOPLE_PHOTOS = {
 // closed it is struck — "Remove the manifesto from the About page".) Mended from the old page: no word broken over a
 // line, the address kept whole, the centred paragraphs' lines balanced. The founders' faces come from give.html's signer blocks (written out in main), the rest from
 // assets/people/ (ADDITIONAL_PEOPLE_PHOTOS).
-function renderAboutPage(founders = []) {
+// THE SUBSCRIBE COLUMN'S MOUNTAINS (2026-12-20 — "Use the what was college for? mountains background for the subscribe
+// column"): the cover of the contest's winning address, by its slug, handed to the About page at build time.
+const ABOUT_SUBSCRIBE_COVER_SLUGS = ['what-was-college-for-3ce', 'what-was-college-for'];
+function renderAboutPage(founders = [], subscribeCover = '') {
   const founderLookup = new Map(founders.map((f) => [f.name, f]));
   const surnameOf = (name) => name.trim().split(/\s+/).pop().toLowerCase();
   const mastheadPeople = ABOUT_PEOPLE
@@ -6450,7 +6453,7 @@ function renderAboutPage(founders = []) {
     ${cWriters}
     ${cContact}
     </div>
-    <div class="abo-c abo-c--r">
+    <div class="abo-c abo-c--r"${subscribeCover ? ` style="--abo-sub-img: url(&quot;${escapeHtml(subscribeCover)}&quot;)"` : ''}>
     ${cSubscribe}
     </div>
   </div>
@@ -7304,7 +7307,13 @@ async function main() {
     // (the deks' opening On and Contra in lower case on the front page — "lowercase on and contra on homepage", "the
     // deks only", 2026-10-24; the cards' deks are the copies the overlays and the hidden twins are made from)
     'index.html': html,
-    'about.html': renderAboutPage(founders),
+    'about.html': renderAboutPage(founders, (() => {
+      for (const slug of ABOUT_SUBSCRIBE_COVER_SLUGS) {
+        const p = allPosts.find((q) => q && q.image && slugOf(q.link) === slug);
+        if (p) return cdnVariant(p.image, 1200) || p.image;
+      }
+      return '';
+    })()),
     'archive.html': renderArchivePage(archivePool),
     // (the store shut for now, its address sent home — "Make the store not reachable, write (Coming Soon) next to it", 2026-11-05;
     // renderStorePage(await loadStore()) here again, and the nav's links back, to open it)
