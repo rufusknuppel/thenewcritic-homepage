@@ -6394,7 +6394,7 @@ function renderAboutPage(founders = []) {
   const sub = (label, inner) => `<div class="abo-part"><p class="abo-role">${E(label)}</p>${inner}</div>`;
   const cards = [
     card('mission', 'What is The New Critic trying to achieve?', `<div class="abo-body abo-body--long">
-        ${P(E('We believe most good magazines are organized around the urgency of a question. For us, that is, How should we live as young Americans? We attempt to answer this question as best we know how: publishing a magazine of long-form reporting on ideas in the world, interviews with peers who represent certain values and sects in our society, and unsparing criticism of our generation’s cultural output. We believe that ideas have real power in shaping the nature of the future, the world we will inherit, and the reality that surrounds us. We strive to publish all manner of writers — but our writing must always exhibit style, struggle, and transformation. We challenge our writers to work themselves out of cynicism and security and into the wild and unknown through conversations, travel, and long-form. For this reason, we often publish writers who have never written or reported before.'))}
+        ${P(E('We believe most good magazines are organized around the urgency of a question. For us, that is, ') + '<em>How should we live as young Americans?</em>' + E(' We attempt to answer this question as best we know how: publishing a magazine of long-form reporting on ideas in the world, interviews with peers who represent certain values and sects in our society, and unsparing criticism of our generation’s cultural output. We believe that ideas have real power in shaping the nature of the future, the world we will inherit, and the reality that surrounds us. We strive to publish all manner of writers — but our writing must always exhibit style, struggle, and transformation. We challenge our writers to work themselves out of cynicism and security and into the wild and unknown through conversations, travel, and long-form. For this reason, we often publish writers who have never written or reported before.'))}
         ${P(E('If all goes well over the next few years, The New Critic will be a new institution in its own right — we’ll employ a staff, maintain offices around the country, and host parties all over the world. Print editions of the magazine will follow our newsletters to subscribers’ doors. Our reporting will be read by tens of millions of readers. The New Critic essay will be a recognizable and aspirational form, and the thinking exhibited in our pages will be a widely imitated and desirous mode. Our generation of writers will be professionally, financially, and creatively flourishing. A younger generation will look up to magazine writing as a noble and worthy career path in a time of great upheaval and tumult. We will continue to publish unknown and unpublished writers, minting new ideas and talents. We’ll pay somewhere between $2 and $10 a word.'))}
       </div>`),
     card('writers', 'For writers', `<div class="abo-body abo-body--long">
@@ -6421,8 +6421,9 @@ function renderAboutPage(founders = []) {
       </div>`),
   ];
   // THE ABOUT PAGE IN THREE COLUMNS (2026-12-20 — "Arrange the about page in three columns"): from 1024 up the archive's
-  // three boxes over again — the opening line, what the magazine is after and the writers' rates on the left ("Move The New
-  // Critic is the Young American magazine above the achieve", 2026-12-20), Subscribe and Contact in the middle, the masthead on the right; under 1024 one column, in the order the cards always read (style.css
+  // three boxes over again — the masthead on the left, the opening line, what the magazine is after and the writers' rates in the
+  // middle, Subscribe and Contact on the right in a cream column ("Move The New Critic is the Young American magazine above
+  // the achieve", then "move masthead to the left column. Make subscribe column cream background too", 2026-12-20); under 1024 one column, in the order the cards always read (style.css
   // THE ABOUT PAGE IN THREE COLUMNS)
   const [cMission, cWriters, cSubscribe, cMasthead, cContact] = cards;
   // THE BIRD OVER SUBSCRIBE (2026-11-15 — "Add bird on about page above Subscribe"): the front page's column bird
@@ -6443,17 +6444,18 @@ function renderAboutPage(founders = []) {
   ${aboutBird}
   <div class="abo-col abo-cols">
     <div class="abo-c abo-c--l">
+    ${cMasthead}
+    </div>
+    <div class="abo-c abo-c--m">
     <p class="abo-lead" id="about">The New Critic is the young American magazine. We publish essays, interviews, and criticism by and for generation z.</p>
     ${cMission}
     ${cWriters}
     </div>
-    <div class="abo-c abo-c--m">
+    <div class="abo-c abo-c--r">
     ${cSubscribe}
     ${cContact}
     </div>
-    <div class="abo-c abo-c--r">
-    ${cMasthead}
-    </div>
+  </div>
   </div>
 </section>`,
     script: 'src/about.js',
