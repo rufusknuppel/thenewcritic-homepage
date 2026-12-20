@@ -65,7 +65,7 @@
 <link rel="preconnect" href="https://substackcdn.com">
 <link rel="stylesheet" href="https://use.typekit.net/fnn8swo.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=04a770c9">
+<link rel="stylesheet" href="style.css?v=980c23b2">
 <style>:root{--colo-span:9.3564;--band-span:7.7356;--wm-space:0.3601;--bird-ar:0.9738}</style>
 <style>html.fonts-loading body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>
@@ -409,6 +409,7 @@
   <div class="arc-main">
     <div class="arc-find-row">
       <label class="arc-find"><span class="arc-find__label">Search the archive</span><input class="arc-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></label>
+      <button class="arc-find-close" type="button" aria-label="Close search" aria-expanded="false"><svg viewBox="0 0 14 8" width="14" height="8" aria-hidden="true" focusable="false"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
       <button class="arc-clear" type="button" hidden>Clear</button>
       <nav class="arc-cats" aria-label="Categories"><ul class="arc-cats__list"><li><a class="arc-cat" href="#topic=ai" data-kind="topic" data-v="ai">AI</a></li><li><a class="arc-cat" href="#topic=arts" data-kind="topic" data-v="arts">Arts</a></li><li><a class="arc-cat" href="#topic=culture" data-kind="topic" data-v="culture">Culture</a></li><li><a class="arc-cat" href="#topic=encounters" data-kind="topic" data-v="encounters">Encounters</a></li><li><a class="arc-cat" href="#topic=ideas" data-kind="topic" data-v="ideas">Ideas</a></li><li><a class="arc-cat" href="#topic=letters" data-kind="topic" data-v="letters">Letters</a></li><li><a class="arc-cat" href="#topic=politics" data-kind="topic" data-v="politics">Politics</a></li><li><a class="arc-cat" href="#topic=school" data-kind="topic" data-v="school">School</a></li><li><a class="arc-cat" href="#topic=sex" data-kind="topic" data-v="sex">Sex</a></li><li><a class="arc-cat" href="#topic=sports" data-kind="topic" data-v="sports">Sports</a></li><li><a class="arc-cat" href="#topic=technology" data-kind="topic" data-v="technology">Technology</a></li><li><a class="arc-cat" href="#topic=the%20internet" data-kind="topic" data-v="the internet">The Internet</a></li></ul></nav>
     </div>
@@ -1751,6 +1752,39 @@ window.ncSubW = window.ncSubW || function (nav) {
     mn.style.marginBottom = (Math.ceil(b) - b).toFixed(3) + 'px';
   };
   new ResizeObserver(seat).observe(mn);
+})();
+(function () {
+  var row = document.querySelector('.arc-find-row');
+  if (!row) return;
+  var search = row.querySelector('.arc-search'), close = row.querySelector('.arc-find-close');
+  var phone = matchMedia('(max-width: 1023.98px)');
+  var setOpen = function (on) {
+    row.classList.toggle('is-find-open', !!on);
+    document.documentElement.classList.toggle('arc-find-open', !!on);
+    if (close) close.setAttribute('aria-expanded', on ? 'true' : 'false');
+  };
+  var open = function () { if (phone.matches) setOpen(true); };
+  if (search) {
+    search.addEventListener('focus', open);
+    search.addEventListener('click', open);
+    search.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  }
+  if (close) close.addEventListener('click', function (e) {
+    e.preventDefault();
+    setOpen(false);
+    if (search) search.blur();
+  });
+  document.addEventListener('click', function (e) {
+    if (!row.classList.contains('is-find-open') || row.contains(e.target)) return;
+    setOpen(false);
+  });
+  var off = function () { if (!phone.matches) setOpen(false); };
+  if (phone.addEventListener) phone.addEventListener('change', off); else phone.addListener(off);
+})();
+(function () {
+  if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return;
+  var m = document.querySelector('meta[name="viewport"]');
+  if (m && !/maximum-scale/.test(m.content)) m.content += ', maximum-scale=1';
 })();
 
 </script>
