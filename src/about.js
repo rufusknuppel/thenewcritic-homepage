@@ -94,26 +94,3 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   place();
 })();
-
-// SUBSCRIBE FITTED TO THE MASTHEAD'S HEIGHT (2026-12-20 — "I want the subscribe column to fit in the masthead column
-// height"): from 1024 the Subscribe card is a window-tall box (style.css); its heading and words are closed up, then
-// zoomed down in 2% steps till they fit inside it, no further than 85% (past that the box scrolls inside, as the
-// masthead's can).
-(function () {
-  var card = document.getElementById('subscribe');
-  if (!card) return;
-  var parts = [].slice.call(card.children);
-  function fit() {
-    parts.forEach(function (el) { el.style.zoom = ''; });
-    card.classList.remove('is-tight');
-    if (innerWidth < 1024) return;
-    // (the spacing closed up first, so the words need shrink less — "too small at 1024x768" at 70%)
-    if (card.scrollHeight > card.clientHeight + 1) card.classList.add('is-tight');
-    // (the words keep their size — "keep fonts the same size"; what still doesn't fit scrolls inside the box)
-  }
-  var t = 0;
-  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 60); });
-  addEventListener('load', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  fit();
-})();
