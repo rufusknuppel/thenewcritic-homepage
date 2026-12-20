@@ -5834,7 +5834,8 @@ function partyFlyerHtml(open = false) {
 </script>`;
 }
 
-function renderPageShell({ currentKey, title, description, bodyHtml, extraScripts = '', bodyClass = '', ogImage, bare = false, preMain = '', party = false }) {
+// Every page's link-preview description is the tagline alone ("Want all links shared to say only The Young American Magazine in the description", 2026-12-20).
+function renderPageShell({ currentKey, title, bodyHtml, extraScripts = '', bodyClass = '', ogImage, bare = false, preMain = '', party = false }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -5842,9 +5843,9 @@ function renderPageShell({ currentKey, title, description, bodyHtml, extraScript
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 ${resizeHushScript()}
 <meta name="theme-color" content="#FDFDFB">
-<title>${escapeHtml(title)} — ${escapeHtml(SITE_NAME)}</title>${description ? `
-<meta name="description" content="${escapeHtml(description)}">` : ''}
-${ogTags({ title: `${title} — ${SITE_NAME}`, description, pagePath: `/${currentKey}.html`, image: ogImage })}
+<title>${escapeHtml(title)} — ${escapeHtml(SITE_NAME)}</title>
+<meta name="description" content="${escapeHtml(SITE_TAGLINE)}">
+${ogTags({ title: `${title} — ${SITE_NAME}`, description: SITE_TAGLINE, pagePath: `/${currentKey}.html`, image: ogImage })}
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="favicon.png?v=3" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="favicon.png?v=3">
@@ -6439,7 +6440,6 @@ function renderAboutPage(founders = [], subscribeCover = '') {
   return renderFrontPage({
     currentKey: 'about',
     title: 'About',
-    description: 'The New Critic is the young American magazine. Essays, interviews, and criticism by and for generation z.',
     bodyClass: 'about-page',
     bodyHtml: `<section class="abo" aria-label="About The New Critic">
   ${aboutBird}
@@ -6520,12 +6520,12 @@ const FRONT_HOME = (SITE_LINKS.find((l) => l.key === 'home') || {}).href || './'
 function toFront(html) {
   return html.replace(/href="#top"/g, `href="${FRONT_HOME}"`).replace(/to the top of the front page/g, 'to the front page');
 }
-function renderFrontPage({ currentKey, title, description, bodyClass, bodyHtml, script = '' }) {
+function renderFrontPage({ currentKey, title, bodyClass, bodyHtml, script = '' }) {
   // (the band's rule along its foot in the markup — the front page's script draws it there)
   const band = toFront(opBand(currentKey, { asFront: true })).replace(/<\/div><\/div>$/, '<span class="nc-band-dash" aria-hidden="true"></span></div></div>');
   const js = ['src/front-head.js', 'src/band-fit.js'].concat(script ? [script] : [])
     .map((f) => `<script>\n${slimJs(fs.readFileSync(path.join(__dirname, f), 'utf8'))}\n</script>`).join('\n');
-  return renderPageShell({ currentKey, title, description, preMain: toFront(contentNameBlock()), bodyHtml: `${band}\n${bodyHtml}`, bodyClass, bare: true, party: true, extraScripts: js });
+  return renderPageShell({ currentKey, title, preMain: toFront(contentNameBlock()), bodyHtml: `${band}\n${bodyHtml}`, bodyClass, bare: true, party: true, extraScripts: js });
 }
 // THE STORE (2026-10-23 — "I want it to be on thenewcritic.com/store", "I want the store to have a charcoal
 // background"): About's page — the front page's name and band over it — on the dark ground whatever the reader's
@@ -6535,7 +6535,6 @@ function renderStorePage(store) {
   return renderFrontPage({
     currentKey: 'store',
     title: 'Store',
-    description: 'Shirts, hats and other goods from The New Critic, the young American magazine.',
     bodyClass: 'about-page store-page',
     bodyHtml: renderStoreBody(store),
     script: 'src/store-bag.js',
@@ -6749,7 +6748,6 @@ function renderArchivePage(posts) {
   return renderFrontPage({
     currentKey: 'archive',
     title: 'Archive',
-    description: `Every post in ${SITE_NAME}, by section, title to title.`,
     bodyClass: 'archive-page',
     script: 'src/archive.js',
     bodyHtml: `<section class="arc arc--whole arc--index" aria-label="Every post">
