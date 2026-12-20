@@ -4820,9 +4820,9 @@ ${ogTags({
     pagePath: '/',
     image: lead?.image,
   })}
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="favicon.png?v=2" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="favicon.png?v=2">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="favicon.png?v=3">
 ${leadPreload}
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5845,9 +5845,9 @@ ${resizeHushScript()}
 <title>${escapeHtml(title)} — ${escapeHtml(SITE_NAME)}</title>${description ? `
 <meta name="description" content="${escapeHtml(description)}">` : ''}
 ${ogTags({ title: `${title} — ${SITE_NAME}`, description, pagePath: `/${currentKey}.html`, image: ogImage })}
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="favicon.png?v=2" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="favicon.png?v=2">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="favicon.png?v=3">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://substackcdn.com">
