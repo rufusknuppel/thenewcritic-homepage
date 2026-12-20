@@ -6419,7 +6419,12 @@ function renderAboutPage(founders = []) {
         <p>To pitch, submit, or place an inquiry, email <a class="abo-whole" href="mailto:editors@thenewcritic.com">editors@thenewcritic.com</a>.</p>
         <p>Subscribe to our <a href="https://substack.com/@thenewcritic" rel="noopener" target="_blank">Substack</a>.<br>Follow us on <a href="https://www.instagram.com/the_newcritic/" rel="noopener" target="_blank">Instagram</a>.</p>
       </div>`),
-  ].join('\n    ');
+  ];
+  // THE ABOUT PAGE IN THREE COLUMNS (2026-12-20 — "Arrange the about page in three columns"): from 1024 up the archive's
+  // three boxes over again — what the magazine is after and the writers' rates on the left, the opening line, Subscribe and
+  // Contact in the middle, the masthead on the right; under 1024 one column, in the order the cards always read (style.css
+  // THE ABOUT PAGE IN THREE COLUMNS)
+  const [cMission, cWriters, cSubscribe, cMasthead, cContact] = cards;
   // THE BIRD OVER SUBSCRIBE (2026-11-15 — "Add bird on about page above Subscribe"): the front page's column bird
   // (assets/bird-column.svg), in the page's ink, centred between the magazine's line and the first card
   const birdSvg = fs.existsSync(path.join(__dirname, 'assets', 'bird-column.svg')) ? fs.readFileSync(path.join(__dirname, 'assets', 'bird-column.svg'), 'utf8') : '';
@@ -6435,10 +6440,20 @@ function renderAboutPage(founders = []) {
     description: 'The New Critic is the young American magazine. Essays, interviews, and criticism by and for generation z.',
     bodyClass: 'about-page',
     bodyHtml: `<section class="abo" aria-label="About The New Critic">
-  <p class="abo-lead" id="about">The New Critic is the young American magazine. We publish essays, interviews, and criticism by and for generation z.</p>
   ${aboutBird}
-  <div class="abo-col">
-    ${cards}
+  <div class="abo-col abo-cols">
+    <div class="abo-c abo-c--l">
+    ${cMission}
+    ${cWriters}
+    </div>
+    <div class="abo-c abo-c--m">
+    <p class="abo-lead" id="about">The New Critic is the young American magazine. We publish essays, interviews, and criticism by and for generation z.</p>
+    ${cSubscribe}
+    ${cContact}
+    </div>
+    <div class="abo-c abo-c--r">
+    ${cMasthead}
+    </div>
   </div>
 </section>`,
     script: 'src/about.js',
