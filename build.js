@@ -5772,7 +5772,7 @@ function partyBannerHtml() {
 function partyFlyerHtml(open = false) {
   return `<svg class="nc-flyer__defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="nc-flyer-duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.1334 0.4488 0.0453 0 0.3725 0.0809 0.2721 0.0275 0 0.6196 0.0792 0.2664 0.0269 0 0.6275 0 0 0 1 0"/></filter></svg>
 <div class="nc-flyer" id="nc-flyer" role="dialog" aria-modal="true" aria-label="The New Critic party — January 9, Chinatown, New York" hidden>
-<div class="nc-flyer__box"><a class="nc-flyer__a" href="${PARTY_URL}" target="_blank" rel="noopener"><img class="nc-flyer__img" src="party-flyer.jpg" width="1080" height="1627" alt="The New Critic — January 9th, Chinatown, NY, 8pm to midnight, featuring Sasha Crush, dancing and an open bar, free for paid subscribers. Register for the party." decoding="async"><img class="nc-flyer__duo" src="party-flyer.jpg" width="1080" height="1627" alt="" aria-hidden="true" decoding="async"><span class="nc-flyer__cta" aria-hidden="true">Register now!</span></a></div>
+<div class="nc-flyer__box"><a class="nc-flyer__a" href="${PARTY_URL}" target="_blank" rel="noopener"><img class="nc-flyer__img" src="party-flyer.jpg" width="1080" height="1627" alt="The New Critic — January 9, Chinatown, NY, 8pm to midnight, featuring Sasha Crush, dancing and an open bar, free for paid subscribers. Register for the party." decoding="async"><img class="nc-flyer__duo" src="party-flyer.jpg" width="1080" height="1627" alt="" aria-hidden="true" decoding="async"><span class="nc-flyer__cta" aria-hidden="true">Register now!</span></a></div>
 </div>
 <script>
 (function () {
