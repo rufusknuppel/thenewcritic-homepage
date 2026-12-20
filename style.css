@@ -38001,3 +38001,7 @@ html:not(#nc-pal0):not(#nc-pal1):not(#nc-pal2):not(#nc-pal3):not(#nc-pal4):not(#
 
 /* 2026-12-20 — ABOUT: THE MASTHEAD ALL PAINTING ("Make the whole column the image tho"): the whole flyer painting, its
    words painted out (cv2 inpaint), as tall as the box is, so it covers the box edge to edge and loses little. */
+
+/* 2026-12-20 — ABOUT: THE RATES UNDER THEIR HEADING AS CLOSE AS ANY SECTION'S WORDS (the intro sentence gone, the first
+   rate's 33.6px top left the gap under "Commissioning rates…" ~10px looser than the other headings'). */
+body.about-page .abo-body--long > .abo-part:first-child{ margin-top: 0; }
