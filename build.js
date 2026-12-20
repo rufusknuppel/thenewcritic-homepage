@@ -6416,12 +6416,12 @@ function renderAboutPage(founders = []) {
       </div>`),
     card('contact', 'Contact', `<div class="abo-body">
         <p>To pitch, submit, or place an inquiry, email <a class="abo-whole" href="mailto:editors@thenewcritic.com">editors@thenewcritic.com</a>.</p>
-        <p>Subscribe to our <a href="https://substack.com/@thenewcritic" rel="noopener" target="_blank">Substack</a>.<br>Follow us on <a href="https://www.instagram.com/the_newcritic/" rel="noopener" target="_blank">Instagram</a>.</p>
+        <p>Subscribe to our <a href="https://substack.com/@thenewcritic" rel="noopener" target="_blank">Substack</a>.<br>Follow us on <a href="https://www.instagram.com/the_newcritic/" rel="noopener" target="_blank">Instagram</a> or <a href="https://x.com/the_newcritic" rel="noopener" target="_blank">X</a>.</p>
       </div>`),
   ];
   // THE ABOUT PAGE IN THREE COLUMNS (2026-12-20 — "Arrange the about page in three columns"): from 1024 up the archive's
   // three boxes over again — the masthead on the left, the opening line, what the magazine is after and the writers' rates in the
-  // middle, Subscribe and Contact on the right in a cream column ("Move The New Critic is the Young American magazine above
+  // middle (Contact too, "Move contact to middle column"), Subscribe on the right in a cream column ("Move The New Critic is the Young American magazine above
   // the achieve", then "move masthead to the left column. Make subscribe column cream background too", 2026-12-20); under 1024 one column, in the order the cards always read (style.css
   // THE ABOUT PAGE IN THREE COLUMNS)
   const [cMission, cWriters, cSubscribe, cMasthead, cContact] = cards;
@@ -6448,10 +6448,10 @@ function renderAboutPage(founders = []) {
     <div class="abo-c abo-c--m">
     ${cMission}
     ${cWriters}
+    ${cContact}
     </div>
     <div class="abo-c abo-c--r">
     ${cSubscribe}
-    ${cContact}
     </div>
   </div>
   </div>
