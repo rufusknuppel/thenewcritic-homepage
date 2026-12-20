@@ -6420,7 +6420,7 @@ function renderAboutPage(founders = [], subscribeCover = '') {
       </div>`),
     card('subscribe', `<a href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<div class="abo-body abo-body--long">
         ${sub('Annual · $50 / year', ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']) + '<p class="abo-sale"><em>' + E('Sale until Jan\u00a09,\u00a02027!') + '</em></p>', 'Annual · <s class="abo-was">$50</s> $30 / year')}
-        ${sub('Patrons · $250 / year', ul(['All the benefits of Annual subscribers', 'ChatTNC, patron-only threads with essayists', 'Plus-ones to New Critic parties and events']))}
+        ${sub('Patrons · $250 / year', ul(['All the benefits of Annual subscribers', 'ChatTNC, patron\u2011only threads with essayists', 'Plus-ones to New Critic parties and events']))}
         ${sub('Benefactors · $1,000+', P(E('Benefactors enable our most vital work — like covering reporting costs and commissions. If they choose, the names of benefactors will be listed on our site.')) + P(`${E('Write to us, at')} ${mail}${E(', if you are interested in becoming a benefactor.')}`))}
       </div>`),
     card('masthead', 'Masthead', `<div class="abo-masthead">
