@@ -48,7 +48,7 @@
 // horizontally centered in the groupings"): a name's face still comes up on its own side under the hand, the sides
 // alternating, but stands level with the middle of its group's names ("Like this but for every entry", Rufus's picture of the founders), and across in the middle of the margin
 // between the group's names and the box's edge on that side. All one size, down to fit the tightest margin (68 at
-// most), and left out where under 44 would fit. Placed against the masthead box (position: absolute in it, style.css), again on resize and
+// most), and left out where under 40 would fit. Placed against the masthead box (position: absolute in it, style.css), again on resize and
 // once the fonts are in.
 (function () {
   var box = document.getElementById('masthead');
@@ -81,7 +81,7 @@
     var size = Math.min(68, Math.floor(Math.min.apply(null, spots.map(function (o) { return o.gap; }).concat([Infinity])) - 16));
     spots.forEach(function (o) {
       var f = o.f;
-      if (size < 44) { f.style.display = 'none'; return; }
+      if (size < 40) { f.style.display = 'none'; return; }
       f.style.display = '';
       f.style.width = f.style.height = size + 'px';
       f.style.left = Math.round(o.cx - size / 2) + 'px';
