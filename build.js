@@ -6419,7 +6419,7 @@ function renderAboutPage(founders = [], subscribeCover = '') {
         ${sub('Criticism · $500', P(E('A rare review of a generationally important work. Only a couple thousand words. Spare no punches and defend the gates of excellence. We look for reviews that stand on their own merits, rather than play off their subject.')))}
       </div>`),
     card('subscribe', `<a href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<div class="abo-body abo-body--long">
-        ${sub('Annual · $50 / year', '<p class="abo-sale"><em>' + E('Sale until Jan\u00a09,\u00a02027') + '</em></p>' + ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']), 'Annual · <s class="abo-was">$50</s> $30 / year')}
+        ${sub('Annual · $50 / year', '<p class="abo-sale"><em>' + E('Sale until Jan\u00a09,\u00a02027!') + '</em></p>' + ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']), 'Annual · <s class="abo-was">$50</s> $30 / year')}
         ${sub('Patrons · $250 / year', ul(['All the benefits of Annual subscribers', 'Patron-only chat threads with essayists', 'Plus-ones to New Critic parties and events']))}
         ${sub('Benefactors · $1,000+', P(`${E('Benefactors enable our most vital work — like covering reporting costs and commissions. If they choose, the names of benefactors will be listed on our site. Write to us, at')} ${mail}${E(', if you are interested in becoming a benefactor.')}`))}
       </div>`),
@@ -7362,7 +7362,7 @@ async function main() {
   // 64px rendering; the old white bird on black, FAVICON_B64, kept for nothing)
   fs.copyFileSync(path.join(__dirname, 'assets', 'favicon.png'), path.join(OUT_DIR, 'favicon.png'));
   fs.copyFileSync(path.join(__dirname, 'assets', 'party-flyer.jpg'), path.join(OUT_DIR, 'party-flyer.jpg')); // (the party flyer over the front page)
-  fs.copyFileSync(path.join(__dirname, 'assets', 'about-blue.jpg'), path.join(OUT_DIR, 'about-blue.jpg')); // (the flyer's painting in About's blue, behind the masthead)
+  fs.copyFileSync(path.join(__dirname, 'assets', 'about-flyer.jpg'), path.join(OUT_DIR, 'about-flyer.jpg')); // (the flyer's painting in About's blue, behind the masthead)
   fs.copyFileSync(path.join(__dirname, 'assets', 'favicon.svg'), path.join(OUT_DIR, 'favicon.svg'));
   // (The band's bird mask and its assets/bird.png copy are retired, 2026-09-17.)
   // ONE LINE SAYS WHETHER THE BUILD IS WHOLE (2026-09-17): the pages
