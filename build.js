@@ -6407,7 +6407,7 @@ function renderAboutPage(founders = [], subscribeCover = '') {
         ${sub('Criticism · $500', P(E('A rare review of a generationally important work. Only a couple thousand words. Spare no punches and defend the gates of excellence. We look for reviews that stand on their own merits, rather than play off their subject.')))}
       </div>`),
     card('subscribe', `<a href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<div class="abo-body abo-body--long">
-        ${P(E('A strong base of paying subscribers has allowed us the ultimate freedom to act independently and discerningly as editors. We strive to be beholden only to quality, and paying readers support our ability to take the risks that make for terrific, exhilarating writing!'))}
+        ${P(E('A strong base of paying subscribers allows us the ultimate freedom to act independently and discerningly as editors, taking the risks that make for terrific, exhilarating writing!'))}
         ${P('<em>' + E('Until midnight on January 9, 2027, annual paid subscriptions will remain on sale at our $30 annual rate. Lock in this price forever as an early reader! On January 10, annual subscriptions will rise to $50 a year.') + '</em>')}
         ${sub('Annual · $50 / year', ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']), 'Annual · <s class="abo-was">$50</s> $30 / year')}
         ${sub('Patrons · $250 / year', ul(['All the benefits of Annual subscribers', 'Access to patron-only chat threads with essayists', 'Plus-ones to New Critic parties and events']))}
