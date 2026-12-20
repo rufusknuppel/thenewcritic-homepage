@@ -6412,7 +6412,7 @@ function renderAboutPage(founders = [], subscribeCover = '') {
     card('subscribe', `<a href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<div class="abo-body abo-body--long">
         ${P(E('A strong base of paying subscribers allows us the ultimate freedom to act independently and discerningly as editors, taking the risks that make for terrific, exhilarating writing!'))}
         ${sub('Annual · $50 / year', P('<em>' + E('Lock in our $30 price forever! Sale until Jan 9, 2027.') + '</em>') + ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']), 'Annual · <s class="abo-was">$50</s> $30 / year')}
-        ${sub('Patrons · $250 / year', ul(['All the benefits of Annual subscribers', 'Access to patron-only chat threads with essayists', 'Plus-ones to New Critic parties and events']))}
+        ${sub('Patrons · $250 / year', ul(['All the benefits of Annual subscribers', 'Patron-only chat threads with essayists', 'Plus-ones to New Critic parties and events']))}
         ${sub('Benefactors · $1,000+', P(`${E('Benefactors enable our most vital work — like covering reporting costs and commissions. If they choose, the names of benefactors will be listed on our site. Write to us, at')} ${mail}${E(', if you are interested in becoming a benefactor.')}`))}
       </div>`),
     card('masthead', 'Masthead', `<div class="abo-masthead">
