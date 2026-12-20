@@ -6756,6 +6756,7 @@ function renderArchivePage(posts) {
   <div class="arc-main">
     <div class="arc-find-row">
       <label class="arc-find"><span class="arc-find__label">Search the archive</span><input class="arc-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></label>
+      <button class="arc-find-close" type="button" aria-label="Close search" aria-expanded="false"><svg viewBox="0 0 14 8" width="14" height="8" aria-hidden="true" focusable="false"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
       <button class="arc-clear" type="button" hidden>Clear</button>
       ${catsHtml}
     </div>

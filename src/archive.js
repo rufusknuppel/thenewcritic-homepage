@@ -977,3 +977,37 @@
   };
   new ResizeObserver(seat).observe(mn);
 })();
+
+// THE SEARCH BAND OPENED ON A PHONE (2026-12-20 — "When someone presses search, should expand bottom band, and show
+// sections like the column on the archive, give an option of a down caret in the top right corner in line with search
+// to close"): under 1024 the search is the bottom band; pressing it opens the band upward over the list with the
+// topics under the field, as the desktop's search column has them, and the caret at its top right closes it again.
+(function () {
+  var row = document.querySelector('.arc-find-row');
+  if (!row) return;
+  var search = row.querySelector('.arc-search'), close = row.querySelector('.arc-find-close');
+  var phone = matchMedia('(max-width: 1023.98px)');
+  var setOpen = function (on) {
+    row.classList.toggle('is-find-open', !!on);
+    document.documentElement.classList.toggle('arc-find-open', !!on);
+    if (close) close.setAttribute('aria-expanded', on ? 'true' : 'false');
+  };
+  var open = function () { if (phone.matches) setOpen(true); };
+  if (search) {
+    search.addEventListener('focus', open);
+    search.addEventListener('click', open);
+    search.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  }
+  if (close) close.addEventListener('click', function (e) {
+    e.preventDefault();
+    setOpen(false);
+    if (search) search.blur();
+  });
+  // (a post or writer pressed in the list closes it; a topic pressed in it keeps it open to pick another)
+  document.addEventListener('click', function (e) {
+    if (!row.classList.contains('is-find-open') || row.contains(e.target)) return;
+    setOpen(false);
+  });
+  var off = function () { if (!phone.matches) setOpen(false); };
+  if (phone.addEventListener) phone.addEventListener('change', off); else phone.addListener(off);
+})();
