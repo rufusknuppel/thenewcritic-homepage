@@ -33,7 +33,9 @@
   // till the reader moves
   // (the parts by their own ids since the line of them went — "Remove the band under the top band on the about page",
   // 2026-10-25)
-  var named = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  // (#about, which named the opening line, lands on what the magazine is, the card those words now open — 2026-12-20)
+  var hashId = location.hash.slice(1) === 'about' ? 'mission' : location.hash.slice(1);
+  var named = hashId ? document.getElementById(hashId) : null;
   if (named && ['about', 'mission', 'writers', 'subscribe', 'masthead', 'contact'].indexOf(named.id) >= 0) {
     var land = function () { named.scrollIntoView({ block: 'start', behavior: 'instant' }); };
     var tries = 0, settle = setInterval(function () { land(); if (++tries >= 6) clearInterval(settle); }, 250);
