@@ -344,7 +344,7 @@ module.exports = {
     author: 'Matthew Adelstein, Noah Birnbaum, Amos Wollen',
   },
   'end-times': {
-    kicker: 'The Culture of the Arts',
+    kicker: 'The Culture of Arts',
     author: 'Zayd Vlach',
   },
   'finding-a-scene-among-the-corporate': {
