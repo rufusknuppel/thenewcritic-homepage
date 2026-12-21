@@ -93,7 +93,13 @@ function handleWwwHome(request, url) {
   const isRead = request.method === 'GET' || request.method === 'HEAD';
   if (url.pathname === '/' && isRead && onlyUtm) {
     // 302 while it's new, so no browser remembers it if it's undone.
-    return Response.redirect(APEX_HOME + url.search, 302);
+    // The from=www tag matters: until 2026-12-21 the bare domain 301'd to
+    // www, and browsers keep that 301 for thenewcritic.com/ itself. Sending
+    // them back to that exact address would loop (apex -> www -> apex);
+    // a different address isn't in their cache, so it reaches this build.
+    const qs = new URLSearchParams(url.search);
+    qs.set('from', 'www');
+    return Response.redirect(APEX_HOME + '?' + qs.toString(), 302);
   }
   return fetch(request);
 }
