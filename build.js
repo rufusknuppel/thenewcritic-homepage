@@ -616,7 +616,7 @@ function contentNameBlock() {
     .replace(/(tnc-words__grp--critic"><span class="tnc-words__row">[\s\S]*?<\/svg>)/, (m) => m + after);
   const lw = bandBlockLineW() + (NAME_BIRD ? 0.5 * NAME_SP * WM_SPACE : 0);
   return cn.replace('<a class="content-name content-name--stamp"', '<a class="content-name content-name--stamp content-name--block"')
-    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${bandBlockLineW().toFixed(4)}; --cn-lwb0: ${bandBlockLineW().toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words}</span></a>`);
+    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${bandBlockLineW().toFixed(4)}; --cn-lwbn: ${bandBlockLineW(NAME_SP, false).toFixed(4)}; --cn-lwb0: ${bandBlockLineW().toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words}</span></a>`);
 }
 function contentName() {
   const TNC_MARK = TNC_BOX;
