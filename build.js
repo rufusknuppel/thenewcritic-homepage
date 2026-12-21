@@ -3175,11 +3175,10 @@ function coverUnderPair(post, { authorPrefix = '', cat = '' } = {}) {
 // the foot's left) — seatMatterMeta ranges all four on the picture's
 // edges. They stood up the frame's sides as stacks of capitals before.
 function sideStacksHtml(post) {
-  const line = (text, cls, href) => text
-    ? `<p class="cover-meta cover-meta--kick cover-meta--corner cover-meta--${cls}"><span class="cover-kicker"><a href="${escapeHtml(href)}">${escapeHtml(text)}</a></span></p>`
-    : '';
   // (no date in the corner since — "Remove the date from the site", 2026-10-23; the fitter seats what stands)
-  return line(post.kicker, 'ckick', archiveHref(post, 'kicker'));
+  // (a topic a link, as the kicker under the title has it — "The Culture of Sex should be a template for how other
+  // kickers should work too", 2026-12-21: kickerLinks)
+  return post.kicker ? `<p class="cover-meta cover-meta--kick cover-meta--corner cover-meta--ckick"><span class="cover-kicker">${kickerLinks(post)}</span></p>` : '';
 }
 // THE FRAME'S HEAD BAND carries the byline at its left (seatMatterMeta
 // seats it); the date, the kicker and Preview take the other corners.
@@ -3409,7 +3408,7 @@ function renderDuoHalf(post, { tag, btnLabel, btnHref, sectionBtn = true, showAr
     ? post.previewParagraphs
     : (post.preview ? [post.preview] : []);
   const previewHtml = previewParas.length
-    ? `<div class="card-preview-block"><div class="plate-curtain">${post.kicker ? `<a class="plate-title" href="${escapeHtml(archiveHref(post, 'kicker'))}">${escapeHtml(post.kicker)}</a>` : ''}<div class="card-preview-cols">${previewParas
+    ? `<div class="card-preview-block"><div class="plate-curtain">${post.kicker ? `<span class="plate-title plate-title--topics">${kickerLinks(post)}</span>` : ''}<div class="card-preview-cols">${previewParas
         .map((p) => `<p class="card-preview">${emHtml(p)}</p>`)
         .join('')}</div><p class="plate-more"><span class="plate-close" role="button" tabindex="0">Close Preview</span></p></div></div>`
     : '';
