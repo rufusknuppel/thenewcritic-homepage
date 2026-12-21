@@ -10,19 +10,22 @@ No framework, no npm dependencies — one Node script, zero `npm install`.
   changing. All real posts, comments, likes, paywalls, and Substack's
   discovery network live there permanently. Its DNS record (a proxied
   CNAME to `target.substack-custom-domains.com`) must never be touched.
-- `thenewcritic.com` (the bare apex) currently **301-redirects to `www`**
-  via a Cloudflare Redirect Rule named `apex to www`. This is deliberate:
-  the apex shows Substack until the user pulls the big trigger (below).
-  The only apex path that does not redirect is `/give*`, which the
-  `give-redirect` Worker serves.
-- The built homepage is live but unlinked: `dist/` is pushed to the
-  `gh-pages` branch and served by GitHub Pages at
-  `https://rufusknuppel.github.io/thenewcritic-homepage/`.
-- `cloudflare/worker.js` is the edge router that would put this build on
-  the apex: front-door paths (the files `build.js` emits) proxy to GitHub
-  Pages, everything else proxies to Substack. Its code is deployed to the
-  Cloudflare Worker named `thenewcritic`, but that Worker has **no route
-  and no custom domain**, so it does nothing today.
+- **Switched 2026-12-21.** `thenewcritic.com/*` routes to the
+  `cloudflare/worker.js` Worker (`thenewcritic`): `/`, `/about`,
+  `/archive` and the build's files come from GitHub Pages
+  (`https://rufusknuppel.github.io/thenewcritic-homepage/`, the
+  `gh-pages` branch); every other apex path 301s to the same path on
+  `www`. A second route, `www.thenewcritic.com/` (no `*`, so Substack's
+  homepage only), 302s to `thenewcritic.com/?from=www` so the logo/Home
+  link on a post lands here (the `from=www` dodges browsers' cached
+  301 from the old redirect, which would otherwise loop). `/?r=…` and
+  any query on www stay on Substack (a no-`*` route doesn't match a
+  query). The Redirect Rule `apex to www` is kept, **disabled**, as the
+  undo. `/give*` is still the `give-redirect` Worker. Web Analytics is
+  auto-installed on the zone, so `CF_WEB_ANALYTICS_TOKEN` stays empty.
+- The dashboard's own API works from a signed-in dash.cloudflare.com tab
+  (`fetch('/api/v4/…')`): that's how the Worker was deployed and the
+  routes added, since the forms resist automation.
 - The apex DNS A record points at a dead EC2 host that answers every path
   with an empty 200. It is harmless because the Redirect Rule (and, after
   the switch, the Worker route) answers before the origin is contacted.
@@ -31,8 +34,8 @@ No framework, no npm dependencies — one Node script, zero `npm install`.
   `https://www.thenewcritic.com/p/...` — this page is a front door, not a
   replacement reading experience.
 
-## The big trigger (switching the apex to this build)
-Do NOT do this unless the user explicitly asks to flip the apex. It is two
+## The big trigger (done 2026-12-21; kept as the record and the undo)
+It was three
 dashboard changes on the `thenewcritic.com` zone, in this order:
 1. Workers & Pages → `thenewcritic` → Domains → Add Route:
    `thenewcritic.com/*` (exactly that — no leading `*.`, which would
