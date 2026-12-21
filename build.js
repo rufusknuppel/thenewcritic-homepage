@@ -1192,6 +1192,14 @@ const CONTRA_MANUAL_PREVIEWS = new Map([
   [`seem-pretty`, `Singer-songwriter phenom Olivia Rodrigo's revamped website features a collaged e-bedroom setting, replete with pink guitar, pink laptop computer, and diary with pink key and lock. There is a bookshelf which, once clicked, allows one to purchase Rodrigo's CDs. If you press the red bra spilling out of the hand-drawn dresser drawer, the website takes you straight to Rodrigo's online store. In honor of her new album, Instagram released a custom Rodrigo-designed typeface to every one of its 3 billion monthly active users. YouTube provides a custom pink yarn ball cursor anytime you watch one of her music videos. It's a veritable fangirl's wonderland. It seems the entire internet has conspired to promote you seem pretty sad for a girl so in love.`],
 ]);
 
+// Posts kept off this site entirely (homepage, archive, every list) though
+// they stay on Substack — announcements and the like. Keyed by slug.
+// "I just sent out the announcement email. Don't add this one to the site.",
+// 2026-12-21.
+const OFF_SITE_SLUGS = new Set([
+  'new-year-new-critic',
+]);
+
 // Extract the slug from a canonical post URL (/p/<slug>).
 function slugOf(link) {
   return (link || '').replace(/^.*\/p\//, '').replace(/[?#].*$/, '');
@@ -7139,8 +7147,9 @@ async function main() {
     fetchFeed(FEED_URL),
     fetchFullArchive(),
   ]);
-  const items = parseItems(xml);
-  const archive = await addPostsTheArchiveLags(archiveListed, items);
+  const items = parseItems(xml).filter((i) => !OFF_SITE_SLUGS.has(slugOf(i.link)));
+  const archive = (await addPostsTheArchiveLags(archiveListed, items))
+    .filter((p) => !OFF_SITE_SLUGS.has(p.slug) && !OFF_SITE_SLUGS.has(slugOf(p.canonical_url)));
   for (const p of archive) if (p.canonical_url && p.slug) SLUG_BY_LINK.set(p.canonical_url, p.slug);
   console.log(`Parsed ${items.length} posts from feed.`);
   if (items.length === 0) {
