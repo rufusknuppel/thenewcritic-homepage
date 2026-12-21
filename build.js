@@ -1127,6 +1127,15 @@ const CF_WEB_ANALYTICS_TOKEN = '';
 // (cloudflare/worker.js), GitHub Pages and serve.js all answer the bare name
 // with the .html file, and the old .html addresses still work (the Worker
 // 301s them to the bare name on the live domain).
+// The Worker sends Substack's homepage (and its logo clicks) here as
+// /?from=www, a different address from the one browsers may still have
+// cached as a 301 to www (see cloudflare/worker.js). Once the page is here
+// the tag has done its job, so it comes off the address bar.
+const FROM_WWW_SCRIPT = `<script>(function(){try{var u=new URL(location.href);if(u.searchParams.get('from')!=='www')return;u.searchParams.delete('from');history.replaceState(history.state,'',u.pathname+(u.searchParams.toString()?'?'+u.searchParams:'')+u.hash);}catch(e){}})();</script>`;
+function withFromWwwStrip(html, filename) {
+  if (filename !== 'index.html') return html;
+  return html.replace(/<meta charset=[^>]*>/i, (m) => m + FROM_WWW_SCRIPT);
+}
 function cleanPageLinks(html) {
   return html
     .replace(/(["'=(])(about|archive)\.html(?=[#"'?)])/g, '$1$2')
@@ -7365,7 +7374,7 @@ async function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const [filename, content] of Object.entries(pages)) {
-    fs.writeFileSync(path.join(OUT_DIR, filename), cleanPageLinks(withAnalytics(markMega(holdFirstCovers(content, filename)), filename)), 'utf8');
+    fs.writeFileSync(path.join(OUT_DIR, filename), withFromWwwStrip(cleanPageLinks(withAnalytics(markMega(holdFirstCovers(content, filename)), filename)), filename), 'utf8');
     console.log(`Wrote ${path.join(OUT_DIR, filename)}`);
   }
   fs.writeFileSync(path.join(OUT_DIR, 'archive-peek.json'), archivePeekJson(archivePool), 'utf8');
