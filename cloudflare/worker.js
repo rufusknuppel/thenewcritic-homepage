@@ -20,6 +20,9 @@
 //   thenewcritic.com/*       — exactly that; never a leading '*', which
 //                              would also catch www and all of Substack
 //   www.thenewcritic.com/    — no trailing '*': the homepage only
+//   www.thenewcritic.com/p/* — posts, for the logo click (see
+//                              handleWwwPage); fail-open, so if the
+//                              Worker can't run, Substack answers as usual
 // The Redirect Rule `apex to www` must be off, or the first route never
 // sees traffic. thenewcritic.com/give* stays on the give-redirect Worker
 // (the more specific route wins).
@@ -104,6 +107,24 @@ function handleWwwHome(request, url) {
   return fetch(request);
 }
 
+// www.thenewcritic.com/p/* — Substack's post pages, routed here only so
+// the masthead logo leads home. Substack's page is a single-page app: a
+// click on its logo changes the address in the page without loading
+// www.thenewcritic.com/ from the network, so the route above never sees
+// it. This adds one small script to the post's HTML that catches a plain
+// left-click on any link to this site's "/" (no query) and loads the
+// custom homepage instead. Nothing else in the page or the request is
+// touched; anything that isn't an HTML page passes through untouched.
+const HOME_CLICK_SCRIPT = `<script>(function(){addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!=='_self'))return;var u=new URL(a.href,location.href);if(u.host!==location.host||u.pathname!=='/'||u.search)return;e.preventDefault();e.stopImmediatePropagation();location.href='${APEX_HOME}?from=www';},true);})();</script>`;
+async function handleWwwPage(request) {
+  const res = await fetch(request);
+  const type = res.headers.get('content-type') || '';
+  if (request.method !== 'GET' || !type.includes('text/html')) return res;
+  return new HTMLRewriter()
+    .on('head', { element(el) { el.append(HOME_CLICK_SCRIPT, { html: true }); } })
+    .transform(res);
+}
+
 async function handleApex(request, url) {
   const pathname = url.pathname === '' ? '/' : url.pathname;
   const isRead = request.method === 'GET' || request.method === 'HEAD';
@@ -120,7 +141,9 @@ async function handleApex(request, url) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.hostname === 'www.thenewcritic.com') return handleWwwHome(request, url);
+    if (url.hostname === 'www.thenewcritic.com') {
+      return url.pathname === '/' ? handleWwwHome(request, url) : handleWwwPage(request);
+    }
     return handleApex(request, url);
   },
 };
