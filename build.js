@@ -6406,7 +6406,7 @@ function renderAboutPage(founders = [], subscribeCover = '') {
     card('support', 'Support The New Critic', `<div class="abo-body abo-body--long">
         ${P(`${E('If you believe in the mission of our magazine (especially if you are wealthy and young) and are interested in sponsoring or supporting our work in any capacity, email')} ${mail}.`) + P(E('Current projects in need of funding include:')) + ul(['Launching a print edition of The New Critic', 'Sponsoring in-person events and parties', 'Covering reporting costs for tranches of stories', 'Expanding our staff'])}
       </div>`),
-    card('writers', 'For writers · rates and guidelines', `<div class="abo-body abo-body--long">
+    card('writers', 'For Writers · Rates and Guidelines', `<div class="abo-body abo-body--long">
         ${sub('Reported essays · $2,000', P(E('The crown jewel of our writing. Leave your sanctum and set out into the world. Seek communion with your subject and confrontation with yourself. Speak to others and change your mind. Write yourself out of cynicism and into the unknown. A feature, almost always more than 3,000 words. In special circumstances, The New Critic will cover your travel and expenses — pitch us on any kind of reporting trip!')))}
         ${sub('Other essays · $1,000', P(E('Infrequently, we will publish polemics, commentary, and personal narratives — these essays usually require some extraordinary or unusual voice, style, or point of view.')))}
         ${sub('Criticism · $500', P(E('A rare review of a generationally important work. Only a couple thousand words. Spare no punches and defend the gates of excellence. We look for reviews that stand on their own merits, rather than play off their subject.')))}
