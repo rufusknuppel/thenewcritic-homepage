@@ -125,8 +125,16 @@ async function handleWwwPage(request) {
     .transform(res);
 }
 
+// The pages' old .html addresses, sent to the clean ones so the address bar
+// reads thenewcritic.com/about. (The fragment, #section=… etc., is kept by
+// the browser across the redirect.)
+const CLEAN_REDIRECTS = { '/index.html': '/', '/about.html': '/about', '/archive.html': '/archive' };
+
 async function handleApex(request, url) {
   const pathname = url.pathname === '' ? '/' : url.pathname;
+  if (CLEAN_REDIRECTS[pathname]) {
+    return Response.redirect('https://thenewcritic.com' + CLEAN_REDIRECTS[pathname] + url.search, 301);
+  }
   const isRead = request.method === 'GET' || request.method === 'HEAD';
   const ghPath = isRead ? githubPathFor(pathname) : null;
   if (ghPath) {

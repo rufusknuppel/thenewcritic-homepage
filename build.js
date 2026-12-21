@@ -1121,6 +1121,17 @@ const OUT_DIR = path.join(__dirname, 'dist');
 // lives here. Empty = no beacon. The beacon only loads on the real domain,
 // so the github.io preview and localhost aren't counted.
 const CF_WEB_ANALYTICS_TOKEN = '';
+// CLEAN ADDRESSES ("Should just say /about and /archive not .html", 2026-12-21):
+// every link the pages make to about.html / archive.html, in markup or in an
+// inlined script's string, is written as about / archive. thenewcritic.com
+// (cloudflare/worker.js), GitHub Pages and serve.js all answer the bare name
+// with the .html file, and the old .html addresses still work (the Worker
+// 301s them to the bare name on the live domain).
+function cleanPageLinks(html) {
+  return html
+    .replace(/(["'=(])(about|archive)\.html(?=[#"'?)])/g, '$1$2')
+    .replace(/(thenewcritic\.com\/)(about|archive)\.html\b/g, '$1$2');
+}
 const ANALYTICS_PAGES = new Set(['index.html', 'about.html', 'archive.html']);
 function withAnalytics(html, filename) {
   if (!CF_WEB_ANALYTICS_TOKEN || !ANALYTICS_PAGES.has(filename)) return html;
@@ -7354,7 +7365,7 @@ async function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const [filename, content] of Object.entries(pages)) {
-    fs.writeFileSync(path.join(OUT_DIR, filename), withAnalytics(markMega(holdFirstCovers(content, filename)), filename), 'utf8');
+    fs.writeFileSync(path.join(OUT_DIR, filename), cleanPageLinks(withAnalytics(markMega(holdFirstCovers(content, filename)), filename)), 'utf8');
     console.log(`Wrote ${path.join(OUT_DIR, filename)}`);
   }
   fs.writeFileSync(path.join(OUT_DIR, 'archive-peek.json'), archivePeekJson(archivePool), 'utf8');

@@ -20,7 +20,10 @@ No framework, no npm dependencies — one Node script, zero `npm install`.
   link on a post lands here (the `from=www` dodges browsers' cached
   301 from the old redirect, which would otherwise loop). `/?r=…` and
   any query on www stay on Substack (a no-`*` route doesn't match a
-  query). The Redirect Rule `apex to www` is kept, **disabled**, as the
+  query). `/p/*` on www also runs the Worker (fail-open) only to add a
+  tiny script so Substack's in-page logo click loads this build. The
+  pages link to `/about` and `/archive` (`cleanPageLinks` in build.js);
+  the Worker 301s the old `.html` addresses to them. The Redirect Rule `apex to www` is kept, **disabled**, as the
   undo. `/give*` is still the `give-redirect` Worker. Web Analytics is
   auto-installed on the zone, so `CF_WEB_ANALYTICS_TOKEN` stays empty.
 - The dashboard's own API works from a signed-in dash.cloudflare.com tab
