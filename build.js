@@ -1115,6 +1115,21 @@ const FEATURED_COUNT = 1;
 const LIST_COUNT = 14;
 const OUT_DIR = path.join(__dirname, 'dist');
 
+// Cloudflare Web Analytics (cookieless). The token is the site tag from the
+// dashboard: Analytics & Logs -> Web Analytics -> thenewcritic.com -> Manage
+// site -> JS snippet's "token". It is public (it sits in every page), so it
+// lives here. Empty = no beacon. The beacon only loads on the real domain,
+// so the github.io preview and localhost aren't counted.
+const CF_WEB_ANALYTICS_TOKEN = '';
+const ANALYTICS_PAGES = new Set(['index.html', 'about.html', 'archive.html']);
+function withAnalytics(html, filename) {
+  if (!CF_WEB_ANALYTICS_TOKEN || !ANALYTICS_PAGES.has(filename)) return html;
+  const cfg = JSON.stringify(JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN }));
+  const tag = `<script>(function(){if(location.hostname!=='thenewcritic.com')return;var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',${cfg});document.body.appendChild(b);})();</script>`;
+  const i = html.lastIndexOf('</body>');
+  return i < 0 ? html + tag : html.slice(0, i) + tag + html.slice(i);
+}
+
 const SECTIONS = [
   { slug: 'essays', label: 'Essays', cardCount: 6 },
   { slug: 'postscript', label: 'Postscript', cardCount: 3 },
@@ -7339,7 +7354,7 @@ async function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const [filename, content] of Object.entries(pages)) {
-    fs.writeFileSync(path.join(OUT_DIR, filename), markMega(holdFirstCovers(content, filename)), 'utf8');
+    fs.writeFileSync(path.join(OUT_DIR, filename), withAnalytics(markMega(holdFirstCovers(content, filename)), filename), 'utf8');
     console.log(`Wrote ${path.join(OUT_DIR, filename)}`);
   }
   fs.writeFileSync(path.join(OUT_DIR, 'archive-peek.json'), archivePeekJson(archivePool), 'utf8');

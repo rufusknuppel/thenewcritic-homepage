@@ -8,39 +8,50 @@
 //     magazine — every post, comment, like, paywall, and Substack's own
 //     discovery network lives there permanently and is not moving.
 //
-// Only the exact front-door paths this repo's build.js actually emits
-// (see the `pages` map in build.js and the contents of dist/) are routed
-// to GitHub Pages. Everything else — /p/*, Substack's own /archive,
-// /about, /feed, comments, likes, sitemap.xml, etc. — is proxied straight
-// through to Substack, so thenewcritic.com never bounces the visitor to
-// a different address bar for content this site doesn't generate.
+// On the bare domain, the build's pages (/, /about, /archive) and files
+// are served from GitHub Pages. Everything else — /p/*, /subscribe,
+// /feed, sign-in, comments — is 301-redirected to the same address on
+// www, so readers always use Substack on its own domain.
 //
-// Deploy: Cloudflare dashboard -> Workers & Pages -> Create Worker ->
-// paste this file -> Deploy -> add a route thenewcritic.com/* pointing
-// at it (Custom Domains tab, or a Route under the zone).
+// On www, only the homepage reaches this Worker (see handleWwwHome): the
+// logo/Home link on a Substack post comes back to the custom homepage.
+//
+// Routes (zone thenewcritic.com, both to this Worker):
+//   thenewcritic.com/*       — exactly that; never a leading '*', which
+//                              would also catch www and all of Substack
+//   www.thenewcritic.com/    — no trailing '*': the homepage only
+// The Redirect Rule `apex to www` must be off, or the first route never
+// sees traffic. thenewcritic.com/give* stays on the give-redirect Worker
+// (the more specific route wins).
+//
+// Deploy: Workers & Pages -> thenewcritic -> Edit code -> paste -> Deploy.
 
 const GITHUB_ORIGIN = 'https://rufusknuppel.github.io/thenewcritic-homepage';
 const SUBSTACK_ORIGIN = 'https://www.thenewcritic.com';
 
-// Exact paths this repo's build.js writes to dist/.
-const STATIC_PAGES = new Set([
-  '/', '/index.html',
-  '/about.html',
-  '/archive.html',
-  '/archive-peek.json',
-  '/store', '/store.html',
-  '/style.css',
-  '/bird-mark.png',
-  '/bird.png',
-  '/favicon.png',
-]);
+// Clean addresses for the build's pages. The .html names keep working too.
+const CLEAN_PAGES = {
+  '/': '/index.html',
+  '/about': '/about.html',
+  '/about/': '/about.html',
+  '/archive': '/archive.html',
+  '/archive/': '/archive.html',
+  '/store': '/store.html',
+};
 
 // Directories build.js copies wholesale into dist/.
 const STATIC_PREFIXES = ['/fonts/', '/people/'];
 
-function isGithubPath(pathname) {
-  if (STATIC_PAGES.has(pathname)) return true;
-  return STATIC_PREFIXES.some((p) => pathname.startsWith(p));
+// Paths worth asking GitHub Pages for: the clean pages, the copied
+// directories, and any top-level file with an extension (index.html,
+// style.css, favicon.svg, archive-peek.json, party-flyer.jpg, ...). That
+// way a new file in dist/ is served without editing this list. A path
+// GitHub doesn't have (404) falls through to Substack like any other.
+function githubPathFor(pathname) {
+  if (CLEAN_PAGES[pathname]) return CLEAN_PAGES[pathname];
+  if (STATIC_PREFIXES.some((p) => pathname.startsWith(p))) return pathname;
+  if (/^\/[^/]+\.[A-Za-z0-9]+$/.test(pathname)) return pathname;
+  return null;
 }
 
 async function proxy(request, origin, pathname, search) {
@@ -49,44 +60,61 @@ async function proxy(request, origin, pathname, search) {
   // request)`: that form copies the incoming Host header, and Cloudflare
   // honours a Host override on subrequests to hostnames it serves — so the
   // subrequest was routed back to this same Worker and died with error
-  // 1042 instead of ever reaching GitHub or Substack.
+  // 1042 instead of ever reaching GitHub.
   const headers = new Headers(request.headers);
-  headers.delete('host');
-  headers.delete('cf-connecting-ip');
-  headers.delete('cf-ray');
-  headers.delete('cf-visitor');
-  headers.delete('cf-ipcountry');
-  headers.delete('x-forwarded-proto');
-  headers.delete('x-real-ip');
+  for (const h of ['host', 'cf-connecting-ip', 'cf-ray', 'cf-visitor', 'cf-ipcountry', 'x-forwarded-proto', 'x-real-ip', 'cookie']) {
+    headers.delete(h);
+  }
   const method = request.method.toUpperCase();
-  const hasBody = method !== 'GET' && method !== 'HEAD';
-  const res = await fetch(upstream, {
-    method,
-    headers,
-    body: hasBody ? request.body : undefined,
-    // Hand Substack's redirects back to the browser untouched rather than
-    // following them inside the Worker.
-    redirect: 'manual',
-  });
-  // Strip backend-identifying headers before handing the response back;
-  // everything else (content-type, cache-control, etc.) passes through.
+  const res = await fetch(upstream, { method: method === 'HEAD' ? 'HEAD' : 'GET', headers, redirect: 'manual' });
   const out = new Headers(res.headers);
   out.delete('server');
   return new Response(res.body, { status: res.status, headers: out });
 }
 
+// Everything on the bare domain the build doesn't serve goes to the same
+// address on www, where Substack lives. A redirect, not a proxy: Substack's
+// sign-in, paid checkout and cookies only work on www, and posts shouldn't
+// exist at two addresses.
+function toSubstack(url) {
+  return Response.redirect(SUBSTACK_ORIGIN + url.pathname + url.search, 301);
+}
+
+// www.thenewcritic.com/ — Substack's own homepage, which the masthead logo
+// and Home tab on every post link to. Routed here by the exact (no '*')
+// route `www.thenewcritic.com/`, so nothing else on www ever reaches this
+// Worker. A bare visit, or one carrying only utm_ tags, goes to the custom
+// homepage; anything with Substack's own parameters (?r= referrals, the
+// post-subscribe welcome, ...) passes straight through to Substack.
+const APEX_HOME = 'https://thenewcritic.com/';
+function handleWwwHome(request, url) {
+  const keys = [...url.searchParams.keys()];
+  const onlyUtm = keys.every((k) => k.startsWith('utm_'));
+  const isRead = request.method === 'GET' || request.method === 'HEAD';
+  if (url.pathname === '/' && isRead && onlyUtm) {
+    // 302 while it's new, so no browser remembers it if it's undone.
+    return Response.redirect(APEX_HOME + url.search, 302);
+  }
+  return fetch(request);
+}
+
+async function handleApex(request, url) {
+  const pathname = url.pathname === '' ? '/' : url.pathname;
+  const isRead = request.method === 'GET' || request.method === 'HEAD';
+  const ghPath = isRead ? githubPathFor(pathname) : null;
+  if (ghPath) {
+    // GitHub Pages serves this repo as a project page, so every file
+    // actually lives one path segment down.
+    const res = await proxy(request, GITHUB_ORIGIN, '/thenewcritic-homepage' + ghPath, url.search);
+    if (res.status !== 404) return res;
+  }
+  return toSubstack(url);
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const pathname = url.pathname === '' ? '/' : url.pathname;
-
-    if (isGithubPath(pathname)) {
-      // GitHub Pages serves this repo as a project page, so every asset
-      // actually lives one path segment down.
-      const ghPath = pathname === '/' ? '/index.html' : pathname;
-      return proxy(request, GITHUB_ORIGIN, '/thenewcritic-homepage' + ghPath, url.search);
-    }
-
-    return proxy(request, SUBSTACK_ORIGIN, pathname, url.search);
+    if (url.hostname === 'www.thenewcritic.com') return handleWwwHome(request, url);
+    return handleApex(request, url);
   },
 };

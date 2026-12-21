@@ -42,9 +42,16 @@ dashboard changes on the `thenewcritic.com` zone, in this order:
 2. Rules → Redirect Rules → disable (or delete) `apex to www`. Redirect
    Rules run before Workers, so while it is active the Worker never sees
    apex traffic.
+3. (After 1–2 check out) Add a second Route to `thenewcritic`:
+   `www.thenewcritic.com/` with NO trailing `*` — Substack's homepage
+   only, so the logo/Home link on a post lands on this build. The Worker
+   passes `/?r=…` and other Substack parameters through to Substack.
+Apex paths the build doesn't serve 301 to the same path on `www` (not
+proxied: Substack sign-in and checkout only work on `www`). Cloudflare
+Web Analytics: set `CF_WEB_ANALYTICS_TOKEN` in `build.js`.
 Then verify from a terminal: `/`, `/style.css`, `/essays.html` should
-return the build (GitHub headers), `/p/anything` and `/feed` should come
-from Substack, `/give` should still be the custom give page, and
+return the build (GitHub headers), `/p/anything` and `/feed` should 301
+to `www`, `/give` should still be the custom give page, and
 `www.thenewcritic.com/` must still say `x-served-by: Substack`.
 Reverting is the same two steps backwards.
 
