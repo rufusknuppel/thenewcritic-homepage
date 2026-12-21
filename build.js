@@ -462,8 +462,10 @@ function siteFooter() {
   ].map(([href, label]) => `<a class="nc-foot__a" href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${label}</a>`).join(', ');
   return `<i class="nc-vr" aria-hidden="true"></i><i class="nc-vr nc-vr--2" aria-hidden="true"></i><footer class="nc-foot" aria-label="Colophon">`
     // (the name out of the colophon, the line of socials, copyright and Est. alone under its rule — "Remove the wordmark from the footer", 2026-11-05)
-    + `<div class="nc-foot__band"><p class="nc-foot__soc">${socials}</p><p class="nc-foot__copy"><span class="nc-foot__a">Est. May 2025</span></p><p class="nc-foot__est"><span class="nc-foot__a">© The New Critic, Inc.</span></p></div>`
+    + `<div class="nc-foot__band"><p class="nc-foot__soc">${socials}</p><p class="nc-foot__copy"><span class="nc-foot__a nc-foot__date">Est. May 2025</span><span class="nc-foot__a nc-foot__tag">The Young American Magazine</span></p><p class="nc-foot__est"><span class="nc-foot__a">© The New Critic, Inc.</span></p></div>`
     // (the middle Est. May 2025 since — "swap out the tagline in the colophon for EST. MAY 2025", 2026-12-02)
+    // (and at tablet width The Young American Magazine in its place, centred between the socials and the copyright —
+    // "replace the est. with The Young American Magazine", 2026-12-21; style.css shows one or the other)
     // (the copyright at the right since, where Est. stood, and the middle The Young American's Magazine — "Replace EST
     // with the copyright, replace copyright with The Young American's Magazine", 2026-12-01)
     // (the name back, under the line and mirrored top to bottom — "Add the wordmark back to the footer under the colophon but mirror it vertically", 2026-11-06)
@@ -616,7 +618,7 @@ function contentNameBlock() {
     .replace(/(tnc-words__grp--critic"><span class="tnc-words__row">[\s\S]*?<\/svg>)/, (m) => m + after);
   const lw = bandBlockLineW() + (NAME_BIRD ? 0.5 * NAME_SP * WM_SPACE : 0);
   return cn.replace('<a class="content-name content-name--stamp"', '<a class="content-name content-name--stamp content-name--block"')
-    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${bandBlockLineW().toFixed(4)}; --cn-lwb0: ${bandBlockLineW().toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words}</span></a>`);
+    .replace(/<\/a>$/, `<span class="content-name__block" style="--cn-lwb: ${bandBlockLineW().toFixed(4)}; --cn-lwbn: ${bandBlockLineW(NAME_SP, false).toFixed(4)}; --cn-lwb0: ${bandBlockLineW().toFixed(4)}; --cn-tlmk: ${tlmK.toFixed(5)}">${words}</span></a>`);
 }
 function contentName() {
   const TNC_MARK = TNC_BOX;
@@ -2332,10 +2334,20 @@ function authorDisplay(post, caps = true) {
 // A KICKER OF TWO TOPICS ("Arts & Letters") LINKED A TOPIC A WORD (2026-12-18 — "Arts & Letters, Arts and Letters should
 // hover separately"): each topic its own link into the archive narrowed to it (src/archive.js reads a kicker's topics
 // split at the &), the & between them plain; a kicker of one topic is the one link it was.
+// (a kicker written as a phrase of topics — "The Culture of Sex" — linked a topic a word the same way, the words between
+// them plain: "The Culture of Sex should hover "Culture" and "Sex" indepdently", 2026-12-21; build.js KICKER_TOPIC_RE)
 function kickerLinks(post) {
-  const parts = (post.kicker || '').split(/\s*&\s*/).filter(Boolean);
-  if (parts.length < 2) return `<a href="${escapeHtml(archiveHref(post, 'kicker'))}">${escapeHtml(post.kicker || '')}</a>`;
-  return parts.map((c) => `<a href="archive.html#topic=${encodeURIComponent(c.toLowerCase())}">${escapeHtml(c)}</a>`).join(' <span class="kick-amp">&amp;</span> ');
+  const k = post.kicker || '';
+  const hits = [...k.matchAll(KICKER_TOPIC_RE)];
+  if (!hits.length || (hits.length === 1 && hits[0][0].length === k.trim().length)) return `<a href="${escapeHtml(archiveHref(post, 'kicker'))}">${escapeHtml(k)}</a>`;
+  let out = '', at = 0;
+  for (const m of hits) {
+    if (m.index > at) out += `<span class="kick-amp">${escapeHtml(k.slice(at, m.index))}</span>`;
+    out += `<a href="archive.html#topic=${encodeURIComponent(topicOfWord(m[1]))}">${escapeHtml(m[0])}</a>`;
+    at = m.index + m[0].length;
+  }
+  if (at < k.length) out += `<span class="kick-amp">${escapeHtml(k.slice(at))}</span>`;
+  return out;
 }
 
 function archiveHref(post, key) {
@@ -3178,11 +3190,10 @@ function coverUnderPair(post, { authorPrefix = '', cat = '' } = {}) {
 // the foot's left) — seatMatterMeta ranges all four on the picture's
 // edges. They stood up the frame's sides as stacks of capitals before.
 function sideStacksHtml(post) {
-  const line = (text, cls, href) => text
-    ? `<p class="cover-meta cover-meta--kick cover-meta--corner cover-meta--${cls}"><span class="cover-kicker"><a href="${escapeHtml(href)}">${escapeHtml(text)}</a></span></p>`
-    : '';
   // (no date in the corner since — "Remove the date from the site", 2026-10-23; the fitter seats what stands)
-  return line(post.kicker, 'ckick', archiveHref(post, 'kicker'));
+  // (a topic a link, as the kicker under the title has it — "The Culture of Sex should be a template for how other
+  // kickers should work too", 2026-12-21: kickerLinks)
+  return post.kicker ? `<p class="cover-meta cover-meta--kick cover-meta--corner cover-meta--ckick"><span class="cover-kicker">${kickerLinks(post)}</span></p>` : '';
 }
 // THE FRAME'S HEAD BAND carries the byline at its left (seatMatterMeta
 // seats it); the date, the kicker and Preview take the other corners.
@@ -3412,7 +3423,7 @@ function renderDuoHalf(post, { tag, btnLabel, btnHref, sectionBtn = true, showAr
     ? post.previewParagraphs
     : (post.preview ? [post.preview] : []);
   const previewHtml = previewParas.length
-    ? `<div class="card-preview-block"><div class="plate-curtain">${post.kicker ? `<a class="plate-title" href="${escapeHtml(archiveHref(post, 'kicker'))}">${escapeHtml(post.kicker)}</a>` : ''}<div class="card-preview-cols">${previewParas
+    ? `<div class="card-preview-block"><div class="plate-curtain">${post.kicker ? `<span class="plate-title plate-title--topics">${kickerLinks(post)}</span>` : ''}<div class="card-preview-cols">${previewParas
         .map((p) => `<p class="card-preview">${emHtml(p)}</p>`)
         .join('')}</div><p class="plate-more"><span class="plate-close" role="button" tabindex="0">Close Preview</span></p></div></div>`
     : '';
@@ -4585,7 +4596,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // sizes hint two thirds of the window since the pictures grew to it — "fix the image on freakshow", 2026-12-02, a
     // 489-wide file stretched over 732)
     const k = kindOf(p);
-    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${/\/p\/freak-show(?:[/?#]|$)/.test(p.link || '') ? ' tri--half' : ''}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-lw:${triLongestWord(p.title || '')};--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${/\/p\/(?:freak-show|what-was-college-for-3ce)(?:[/?#]|$)/.test(p.link || '') ? ' tri--half' : ''}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-lw:${triLongestWord(p.title || '')};--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head"><a class="tri-title" href="${href}">${triTitleHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${p.kicker ? `<p class="tri-by tri-by--kick">${kickerLinks(p)}</p>` : ''}${sec || on ? `<p class="tri-by tri-by--sec">${sec ? `<a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a>` : ''}${sec && on ? '<span class="tri-by__dot" aria-hidden="true"> · </span>' : ''}${on ? `<span class="tri-by__when"><a href="${escapeHtml(archiveHref(p, 'date'))}"${tsAttr(p)}>${escapeHtml(on)}</a></span>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t, j) => `<p>${j ? emHtml(t) : triLeadCaps(t)}</p>`).join('')}</div>
@@ -4835,9 +4846,9 @@ ${ogTags({
     pagePath: '/',
     image: lead?.image,
   })}
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="favicon.png?v=2" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="favicon.png?v=2">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="favicon.png?v=3">
 ${leadPreload}
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5849,7 +5860,8 @@ function partyFlyerHtml(open = false) {
 </script>`;
 }
 
-function renderPageShell({ currentKey, title, description, bodyHtml, extraScripts = '', bodyClass = '', ogImage, bare = false, preMain = '', party = false }) {
+// Every page's link-preview description is the tagline alone ("Want all links shared to say only The Young American Magazine in the description", 2026-12-20).
+function renderPageShell({ currentKey, title, bodyHtml, extraScripts = '', bodyClass = '', ogImage, bare = false, preMain = '', party = false }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -5857,12 +5869,12 @@ function renderPageShell({ currentKey, title, description, bodyHtml, extraScript
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 ${resizeHushScript()}
 <meta name="theme-color" content="#FDFDFB">
-<title>${escapeHtml(title)} — ${escapeHtml(SITE_NAME)}</title>${description ? `
-<meta name="description" content="${escapeHtml(description)}">` : ''}
-${ogTags({ title: `${title} — ${SITE_NAME}`, description, pagePath: `/${currentKey}.html`, image: ogImage })}
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="favicon.png?v=2" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="favicon.png?v=2">
+<title>${escapeHtml(title)} — ${escapeHtml(SITE_NAME)}</title>
+<meta name="description" content="${escapeHtml(SITE_TAGLINE)}">
+${ogTags({ title: `${title} — ${SITE_NAME}`, description: SITE_TAGLINE, pagePath: `/${currentKey}.html`, image: ogImage })}
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="favicon.png?v=3">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://substackcdn.com">
@@ -6412,21 +6424,21 @@ function renderAboutPage(founders = [], subscribeCover = '') {
   const sub = (label, inner, labelHtml) => `<div class="abo-part"><p class="abo-role">${labelHtml || E(label)}</p>${inner}</div>`;
   const cards = [
     card('mission', 'What is The New Critic?', `<div class="abo-body abo-body--long">
-        ${'<p>' + E('The New Critic is the young American magazine. We believe most good magazines are organized around the urgency of a question. For us, that is, ') + '<em>How should we live as young Americans?</em>' + E(' We attempt to answer this question as best we know how: publishing a magazine of long-form reporting on ideas in the world, interviews with peers who represent certain values and sects in our society, and unsparing criticism of our generation’s cultural output. We believe that ideas have real power in shaping the nature of the future, the world we will inherit, and the reality that surrounds us. We strive to publish all manner of writers — but our writing must always exhibit style, struggle, and transformation. We challenge our writers to work themselves out of cynicism and security and into the wild and unknown through conversations, travel, and long-form. For this reason, we often publish writers who have never written or reported before.') + '</p>'}
-        ${P(E('If all goes well over the next few years, The New Critic will be a new institution in its own right — we’ll employ a staff, maintain offices around the country, and host parties all over the world. Print editions of the magazine will follow our newsletters to subscribers’ doors. Our reporting will be read by tens of millions of readers. The New Critic essay will be a recognizable and aspirational form, and the thinking exhibited in our pages will be a widely imitated and desirous mode. Our generation of writers will be professionally, financially, and creatively flourishing. A younger generation will look up to magazine writing as a noble and worthy career path in a time of great upheaval and tumult. We will continue to publish unknown and unpublished writers, minting new ideas and talents. We’ll pay somewhere between $2 and $10 a word.'))}
+        ${P(E('The New Critic is the young American magazine. We believe that ideas have real power in shaping the nature of the future, the world we will inherit, and the reality that surrounds us. We seek to impress upon these ideas as best we know how, by publishing a magazine of long-form reporting, interviews with our most provocative and beguiling peers, and unsparing criticism of our generation’s cultural output. We aim to do so with care and without ideology; we only require that our pieces exhibit style, struggle, and transformation. We challenge our writers to work themselves out of cynicism and security and into the unknown through conversation, travel, and writing at length; for this reason, we often publish writers who have never written or reported before.'))}
+        ${P(E('If all goes well over the next few years, The New Critic will employ a staff, maintain offices around the country, and host parties all over the world. The New Critic essay will be a recognizable and aspirational form. We will pay somewhere between $2 and $10 a word, and we will continue to mint new ideas and fresh talents. We want The New Critic to support a generation of writers in their professional, financial, and creative flourishing. In a time of great upheaval and tumult, we hope a younger generation will look to The New Critic and find in magazine writing a noble career worthy of pursuit.'))}
       </div>`),
     card('support', 'Support The New Critic', `<div class="abo-body abo-body--long">
-        ${P(`${E('If you believe in the mission of our magazine (especially if you are wealthy and young) and are interested in sponsoring or supporting our work in any capacity, email')} ${mail}.`) + P(E('Current projects in need of funding include:')) + ul(['Launching a print edition of The New Critic', 'Sponsoring in-person events and parties', 'Covering reporting costs for tranches of stories', 'Expanding our staff'])}
+        ${P(`${E('If you believe in the mission of our magazine and are interested in sponsoring or supporting our work in any capacity, email')} ${mail}.`) + P(E('Current projects in need of funding include:')) + ul(['Launching a print edition of The New Critic', 'Sponsoring in-person events and parties', 'Covering reporting costs for tranches of stories', 'Expanding our staff'])}
       </div>`),
-    card('writers', 'For writers · rates and guidelines', `<div class="abo-body abo-body--long">
+    card('writers', 'For Writers · Rates and Guidelines', `<div class="abo-body abo-body--long">
         ${sub('Reported essays · $2,000', P(E('The crown jewel of our writing. Leave your sanctum and set out into the world. Seek communion with your subject and confrontation with yourself. Speak to others and change your mind. Write yourself out of cynicism and into the unknown. A feature, almost always more than 3,000 words. In special circumstances, The New Critic will cover your travel and expenses — pitch us on any kind of reporting trip!')))}
         ${sub('Other essays · $1,000', P(E('Infrequently, we will publish polemics, commentary, and personal narratives — these essays usually require some extraordinary or unusual voice, style, or point of view.')))}
         ${sub('Criticism · $500', P(E('A rare review of a generationally important work. Only a couple thousand words. Spare no punches and defend the gates of excellence. We look for reviews that stand on their own merits, rather than play off their subject.')))}
       </div>`),
     card('subscribe', `<a href="${SITE_URL}/subscribe" rel="noopener">Subscribe</a>`, `<div class="abo-body abo-body--long">
-        ${sub('Annual · $50 / year', ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']) + '<p class="abo-sale"><em>' + E('Sale until Jan\u00a09,\u00a02027!') + '</em></p>', `<a class="abo-tier" href="${SITE_URL}/subscribe" rel="noopener">Annual · <s class="abo-was">$50</s> $30 / year</a>`)}
-        ${sub('Patrons · $250 / year', ul(['All the benefits of Annual subscribers', 'ChatTNC, patron\u2011only threads with essayists', 'Plus-ones to New Critic parties and events']), `<a class="abo-tier" href="${SITE_URL}/subscribe" rel="noopener">Patrons · $250 / year</a>`)}
-        ${sub('Benefactors · $1,000+', P(E('Benefactors enable our most vital work\u00a0— like covering reporting costs and commissions. If they choose, the names of benefactors will be listed on our site.')) + P(`${E('Write to us, at')} ${mail}${E(', if you are interested in becoming a benefactor.')}`), '<a class="abo-tier" href="mailto:editors@thenewcritic.com">Benefactors · $1,000+</a>')}
+        ${sub('Annual · $50 / year', ul(['Postscript, our interview series', 'Contra, our criticism section', 'Exclusive New Critic parties and events']) + '<p class="abo-sale"><em>' + E('Sale lasts until Jan\u00a09,\u00a02027!') + '</em></p>', `<a class="abo-tier" href="${SITE_URL}/subscribe" rel="noopener">Annual · <s class="abo-was">$50</s> $30 / year</a>`)}
+        ${sub('Patron · $250 / year', `<ul class="abo-list abo-list--dots"><li>${E('All the benefits of our Annual tier')}</li><li>${E('Plus-ones to New Critic parties and events')}</li><li><a href="https://substack.com/chat/group/75d477e7-1ab3-4f99-a08f-e7f8eec2009e" rel="noopener">ChatTNC</a>${E(', patron\u2011only threads with New Critic editors and essayists')}</li></ul>`, `<a class="abo-tier" href="${SITE_URL}/subscribe" rel="noopener">Patron · $250 / year</a>`)}
+        ${sub('Benefactor · $1,000+', P(E('Benefactors enable our most vital work, like covering reporting costs and commissions. If they choose, the names of benefactors will be listed on our site.')) + P(`${E('Write to us, at')} ${mail}${E(', if you are interested in becoming a benefactor.')}`), '<a class="abo-tier" href="mailto:editors@thenewcritic.com">Benefactor · $1,000+</a>')}
       </div>`),
     card('masthead', 'Masthead', `<div class="abo-masthead">
         ${masthead}
@@ -6454,7 +6466,6 @@ function renderAboutPage(founders = [], subscribeCover = '') {
   return renderFrontPage({
     currentKey: 'about',
     title: 'About',
-    description: 'The New Critic is the young American magazine. Essays, interviews, and criticism by and for generation z.',
     bodyClass: 'about-page',
     bodyHtml: `<section class="abo" aria-label="About The New Critic">
   ${aboutBird}
@@ -6485,7 +6496,9 @@ function renderAboutPage(founders = [], subscribeCover = '') {
 const LEDGER_FEATURE_SLUGS = {
   lead: 'pdoom',
   pair: ['curtis-yarvin-jr'],
-  close: 'freak-show',
+  // (Benjamin Samuels's What Was College For? where Freak Show stood — "Replace freak show with what was college for", "On the
+  // homepage", "The Ben Samuels", 2026-12-21)
+  close: 'what-was-college-for-3ce',
   // (two more after them — "Add two more entries to the editor's picks: End Times and Notes on Camp", 2026-11-06)
   // (End Times the site's last post — "Make end times the last post on the site", 2026-11-06)
   // (Beyond Pain after Freak Show, ahead of these two — "move beyond pain between freak show and notes on camp", 2026-11-06)
@@ -6522,8 +6535,13 @@ const LEDGER_FEATURE_SLUGS = {
 // are shown, so one joins the list the day a post is given it.
 // (A to Z since — "Order themes alphabetically, group like meta on homepage", 2026-12-17)
 // (Editors' Notes out of the topics for an hour, into a line of sections over them, and back since that line went — 2026-12-17)
-const ARC_CATEGORIES = ['AI', 'Arts', 'Culture', 'Editors’ Notes', 'Encounters', 'Ideas', 'Letters', 'Love', 'Politics', 'School', 'Sex', 'Sports', 'Technology', 'The Internet'];
-const kickerCategories = (k) => (k || '').split(/\s*&\s*/).map((c) => c.trim().toLowerCase()).filter(Boolean);
+// (the doc's new list, and kickers written as phrases of them — "The Culture of Sex", "Sports on the Internet",
+// "Politics & Americana" — each topic its own word in the phrase: "Update post kickers", "And topics/categories",
+// "The Culture of Sex should hover "Culture" and "Sex" indepdently", 2026-12-21. Art, in "The Art of the Internet", is Arts.)
+const ARC_CATEGORIES = ['AI', 'Americana', 'Arts', 'Culture', 'Editors’ Notes', 'Health', 'Internet', 'Letters', 'Politics', 'Religion', 'School', 'Sex', 'Sports', 'Technology'];
+const KICKER_TOPIC_RE = /\b(AI|Americana|Arts?|Culture|Editors[’']?\s+Notes|Health|Internet|Letters|Politics|Religion|School|Sex|Sports|Technology)\b/gi;
+const topicOfWord = (w) => { const l = w.toLowerCase().replace(/'/g, '’'); return l === 'art' ? 'arts' : l.replace(/\s+/g, ' '); };
+const kickerCategories = (k) => [...new Set([...(k || '').matchAll(KICKER_TOPIC_RE)].map((m) => topicOfWord(m[1])))];
 const ARC_SECTIONS = [['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['editors', 'Editors’ Notes']];
 // THE FRONT PAGE'S HEAD ON A PAGE OF ITS OWN (2026-10-22 — the archive's first, then About's, "Redesign the about page in
 // the same was as the archive redesign", "have white background and keep current features, but update with new
@@ -6535,12 +6553,12 @@ const FRONT_HOME = (SITE_LINKS.find((l) => l.key === 'home') || {}).href || './'
 function toFront(html) {
   return html.replace(/href="#top"/g, `href="${FRONT_HOME}"`).replace(/to the top of the front page/g, 'to the front page');
 }
-function renderFrontPage({ currentKey, title, description, bodyClass, bodyHtml, script = '' }) {
+function renderFrontPage({ currentKey, title, bodyClass, bodyHtml, script = '' }) {
   // (the band's rule along its foot in the markup — the front page's script draws it there)
   const band = toFront(opBand(currentKey, { asFront: true })).replace(/<\/div><\/div>$/, '<span class="nc-band-dash" aria-hidden="true"></span></div></div>');
   const js = ['src/front-head.js', 'src/band-fit.js'].concat(script ? [script] : [])
     .map((f) => `<script>\n${slimJs(fs.readFileSync(path.join(__dirname, f), 'utf8'))}\n</script>`).join('\n');
-  return renderPageShell({ currentKey, title, description, preMain: toFront(contentNameBlock()), bodyHtml: `${band}\n${bodyHtml}`, bodyClass, bare: true, party: true, extraScripts: js });
+  return renderPageShell({ currentKey, title, preMain: toFront(contentNameBlock()), bodyHtml: `${band}\n${bodyHtml}`, bodyClass, bare: true, party: true, extraScripts: js });
 }
 // THE STORE (2026-10-23 — "I want it to be on thenewcritic.com/store", "I want the store to have a charcoal
 // background"): About's page — the front page's name and band over it — on the dark ground whatever the reader's
@@ -6550,7 +6568,6 @@ function renderStorePage(store) {
   return renderFrontPage({
     currentKey: 'store',
     title: 'Store',
-    description: 'Shirts, hats and other goods from The New Critic, the young American magazine.',
     bodyClass: 'about-page store-page',
     bodyHtml: renderStoreBody(store),
     script: 'src/store-bag.js',
@@ -6640,7 +6657,7 @@ function renderArchiveIndexSection(key, label, posts) {
     const on = arcIndexDate(p);
     return `<a class="arc-ix-item" href="${escapeHtml(p.link)}" rel="noopener"`
       + ` data-title="${escapeHtml(arcIndexKey(p.title))}" data-author="${escapeHtml((p.author || '').toLowerCase())}"`
-      + ` data-kicker="${escapeHtml((p.kicker || ARC_TAGS[slugOf(p.link)] || '').toLowerCase())}" data-section="${key}" data-slug="${escapeHtml(slugOf(p.link))}">`
+      + ` data-kicker="${escapeHtml((p.kicker || ARC_TAGS[slugOf(p.link)] || '').toLowerCase())}" data-cats="${escapeHtml(kickerCategories(p.kicker).join('|'))}" data-section="${key}" data-slug="${escapeHtml(slugOf(p.link))}">`
       + (subj ? `<span class="arc-ix-by arc-ix-by--subj">${subj}</span>` : '')
       + `<span class="arc-ix-by${subj ? ' arc-ix-by--writer' : ''}">${escapeHtml(p.author || '')}</span>`
       + `<span class="arc-ix-title">${rest && !subj ? `<span class="arc-ix-subj">${rest}</span><span class="arc-ix-ttl">${escapeHtml(p.title)}</span>` : escapeHtml(p.title)}</span>`
@@ -6764,13 +6781,13 @@ function renderArchivePage(posts) {
   return renderFrontPage({
     currentKey: 'archive',
     title: 'Archive',
-    description: `Every post in ${SITE_NAME}, by section, title to title.`,
     bodyClass: 'archive-page',
     script: 'src/archive.js',
     bodyHtml: `<section class="arc arc--whole arc--index" aria-label="Every post">
   <div class="arc-main">
     <div class="arc-find-row">
       <label class="arc-find"><span class="arc-find__label">Search the archive</span><input class="arc-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></label>
+      <button class="arc-find-close" type="button" aria-label="Close search" aria-expanded="false"><svg viewBox="0 0 14 8" width="14" height="8" aria-hidden="true" focusable="false"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
       <button class="arc-clear" type="button" hidden>Clear</button>
       ${catsHtml}
     </div>
