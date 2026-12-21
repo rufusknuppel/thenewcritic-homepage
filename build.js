@@ -4581,7 +4581,7 @@ function renderHomepage({ essays = [], postscripts = [], contras = [], archives 
     // sizes hint two thirds of the window since the pictures grew to it — "fix the image on freakshow", 2026-12-02, a
     // 489-wide file stretched over 732)
     const k = kindOf(p);
-    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${/\/p\/freak-show(?:[/?#]|$)/.test(p.link || '') ? ' tri--half' : ''}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-lw:${triLongestWord(p.title || '')};--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
+    return `<article${firstKey ? ` id="tri-${firstKey}"` : ''} class="tri tri--${k}${/\/p\/(?:freak-show|what-was-college-for-3ce)(?:[/?#]|$)/.test(p.link || '') ? ' tri--half' : ''}${odd ? ' tri--odd' : ''}${TRI_DARK && !cream && (k === 'postscript' || k === 'contra' || (i % 2 === 1) !== swap) ? ' tri--dark' : ''}" style="--tri-lw:${triLongestWord(p.title || '')};--tri-ar:${(k === 'contra' ? 1 : k === 'postscript' ? 0.8 : ar).toFixed(4)}">
     <div class="tri-head"><a class="tri-title" href="${href}">${triTitleHtml(p.title || '')}</a>${by ? `<p class="tri-by"><a href="${escapeHtml(archiveHref(p, 'author'))}">${escapeHtml(by)}</a></p>` : ''}${p.kicker ? `<p class="tri-by tri-by--kick">${kickerLinks(p)}</p>` : ''}${sec || on ? `<p class="tri-by tri-by--sec">${sec ? `<a href="archive.html#section=${escapeHtml(sec.toLowerCase())}">${escapeHtml(sec)}</a>` : ''}${sec && on ? '<span class="tri-by__dot" aria-hidden="true"> · </span>' : ''}${on ? `<span class="tri-by__when"><a href="${escapeHtml(archiveHref(p, 'date'))}"${tsAttr(p)}>${escapeHtml(on)}</a></span>` : ''}</p>` : ''}${dek ? `<p class="tri-dek">${dek}</p>` : ''}</div>
     <div class="tri-stage">
     <div class="tri-body" id="tri-body-${i}">${keep.map((t, j) => `<p>${j ? emHtml(t) : triLeadCaps(t)}</p>`).join('')}</div>
@@ -6481,7 +6481,9 @@ function renderAboutPage(founders = [], subscribeCover = '') {
 const LEDGER_FEATURE_SLUGS = {
   lead: 'pdoom',
   pair: ['curtis-yarvin-jr'],
-  close: 'freak-show',
+  // (Benjamin Samuels's What Was College For? where Freak Show stood — "Replace freak show with what was college for", "On the
+  // homepage", "The Ben Samuels", 2026-12-21)
+  close: 'what-was-college-for-3ce',
   // (two more after them — "Add two more entries to the editor's picks: End Times and Notes on Camp", 2026-11-06)
   // (End Times the site's last post — "Make end times the last post on the site", 2026-11-06)
   // (Beyond Pain after Freak Show, ahead of these two — "move beyond pain between freak show and notes on camp", 2026-11-06)
