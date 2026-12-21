@@ -2319,10 +2319,20 @@ function authorDisplay(post, caps = true) {
 // A KICKER OF TWO TOPICS ("Arts & Letters") LINKED A TOPIC A WORD (2026-12-18 — "Arts & Letters, Arts and Letters should
 // hover separately"): each topic its own link into the archive narrowed to it (src/archive.js reads a kicker's topics
 // split at the &), the & between them plain; a kicker of one topic is the one link it was.
+// (a kicker written as a phrase of topics — "The Culture of Sex" — linked a topic a word the same way, the words between
+// them plain: "The Culture of Sex should hover "Culture" and "Sex" indepdently", 2026-12-21; build.js KICKER_TOPIC_RE)
 function kickerLinks(post) {
-  const parts = (post.kicker || '').split(/\s*&\s*/).filter(Boolean);
-  if (parts.length < 2) return `<a href="${escapeHtml(archiveHref(post, 'kicker'))}">${escapeHtml(post.kicker || '')}</a>`;
-  return parts.map((c) => `<a href="archive.html#topic=${encodeURIComponent(c.toLowerCase())}">${escapeHtml(c)}</a>`).join(' <span class="kick-amp">&amp;</span> ');
+  const k = post.kicker || '';
+  const hits = [...k.matchAll(KICKER_TOPIC_RE)];
+  if (!hits.length || (hits.length === 1 && hits[0][0].length === k.trim().length)) return `<a href="${escapeHtml(archiveHref(post, 'kicker'))}">${escapeHtml(k)}</a>`;
+  let out = '', at = 0;
+  for (const m of hits) {
+    if (m.index > at) out += `<span class="kick-amp">${escapeHtml(k.slice(at, m.index))}</span>`;
+    out += `<a href="archive.html#topic=${encodeURIComponent(topicOfWord(m[1]))}">${escapeHtml(m[0])}</a>`;
+    at = m.index + m[0].length;
+  }
+  if (at < k.length) out += `<span class="kick-amp">${escapeHtml(k.slice(at))}</span>`;
+  return out;
 }
 
 function archiveHref(post, key) {
@@ -6509,8 +6519,13 @@ const LEDGER_FEATURE_SLUGS = {
 // are shown, so one joins the list the day a post is given it.
 // (A to Z since — "Order themes alphabetically, group like meta on homepage", 2026-12-17)
 // (Editors' Notes out of the topics for an hour, into a line of sections over them, and back since that line went — 2026-12-17)
-const ARC_CATEGORIES = ['AI', 'Arts', 'Culture', 'Editors’ Notes', 'Encounters', 'Ideas', 'Letters', 'Love', 'Politics', 'School', 'Sex', 'Sports', 'Technology', 'The Internet'];
-const kickerCategories = (k) => (k || '').split(/\s*&\s*/).map((c) => c.trim().toLowerCase()).filter(Boolean);
+// (the doc's new list, and kickers written as phrases of them — "The Culture of Sex", "Sports on the Internet",
+// "Politics & Americana" — each topic its own word in the phrase: "Update post kickers", "And topics/categories",
+// "The Culture of Sex should hover "Culture" and "Sex" indepdently", 2026-12-21. Art, in "The Art of the Internet", is Arts.)
+const ARC_CATEGORIES = ['AI', 'Americana', 'Arts', 'Culture', 'Editors’ Notes', 'Health', 'Internet', 'Letters', 'Politics', 'Religion', 'School', 'Sex', 'Sports', 'Technology'];
+const KICKER_TOPIC_RE = /\b(AI|Americana|Arts?|Culture|Editors[’']?\s+Notes|Health|Internet|Letters|Politics|Religion|School|Sex|Sports|Technology)\b/gi;
+const topicOfWord = (w) => { const l = w.toLowerCase().replace(/'/g, '’'); return l === 'art' ? 'arts' : l.replace(/\s+/g, ' '); };
+const kickerCategories = (k) => [...new Set([...(k || '').matchAll(KICKER_TOPIC_RE)].map((m) => topicOfWord(m[1])))];
 const ARC_SECTIONS = [['essays', 'Essays'], ['postscript', 'Postscript'], ['contra', 'Contra'], ['editors', 'Editors’ Notes']];
 // THE FRONT PAGE'S HEAD ON A PAGE OF ITS OWN (2026-10-22 — the archive's first, then About's, "Redesign the about page in
 // the same was as the archive redesign", "have white background and keep current features, but update with new
@@ -6626,7 +6641,7 @@ function renderArchiveIndexSection(key, label, posts) {
     const on = arcIndexDate(p);
     return `<a class="arc-ix-item" href="${escapeHtml(p.link)}" rel="noopener"`
       + ` data-title="${escapeHtml(arcIndexKey(p.title))}" data-author="${escapeHtml((p.author || '').toLowerCase())}"`
-      + ` data-kicker="${escapeHtml((p.kicker || ARC_TAGS[slugOf(p.link)] || '').toLowerCase())}" data-section="${key}" data-slug="${escapeHtml(slugOf(p.link))}">`
+      + ` data-kicker="${escapeHtml((p.kicker || ARC_TAGS[slugOf(p.link)] || '').toLowerCase())}" data-cats="${escapeHtml(kickerCategories(p.kicker).join('|'))}" data-section="${key}" data-slug="${escapeHtml(slugOf(p.link))}">`
       + (subj ? `<span class="arc-ix-by arc-ix-by--subj">${subj}</span>` : '')
       + `<span class="arc-ix-by${subj ? ' arc-ix-by--writer' : ''}">${escapeHtml(p.author || '')}</span>`
       + `<span class="arc-ix-title">${rest && !subj ? `<span class="arc-ix-subj">${rest}</span><span class="arc-ix-ttl">${escapeHtml(p.title)}</span>` : escapeHtml(p.title)}</span>`

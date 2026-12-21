@@ -53,15 +53,15 @@ module.exports = {
   },
   'good-game-well-played': {
     // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
-    kicker: 'Sports & The Internet',
+    kicker: 'Sports on the Internet',
   },
   'coxon-day': {
     // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
-    kicker: 'AI & Ideas',
+    kicker: 'The Culture of AI',
   },
   'big-time-college-football': {
     // ("Use 'Sporting Memories' for kicker of College football post", 2026-12-02)
-    kicker: 'Sports & Culture',
+    kicker: 'The Culture of Sports',
   },
   // (the paper above and below the drawing cropped out of the frame —
   // "Zoom to remove white border from most recent post", 2026-10-28: the
@@ -69,7 +69,7 @@ module.exports = {
   // clears both edges by ~2% of the box)
   'city-of-magnificent-intentions': {
     // ("Use 'Train the Swamp' as the kicker for The City of Magnificent intentions", 2026-10-28)
-    kicker: 'Politics & Encounters',
+    kicker: 'Politics & Americana',
     boxZoom: 1.18,
     boxPos: '50% 47%',
   },
@@ -87,7 +87,7 @@ module.exports = {
   // 2026-11-04: the drawing stands from rows 34 to 564 of the scan's 608)
   'the-puri-teens': {
     // ("updated some of the kickers" in the shared kickers doc, 2026-12-16)
-    kicker: 'Sex & Culture',
+    kicker: 'The Culture of Sex',
     // (THE over PURI-TEENS, the hyphenated word kept whole on its own line — "I want the puriteens to be The/Puri-Teens", 2026-12-13)
     title: 'The\nPuri-Teens',
     boxZoom: 1.16,
@@ -105,10 +105,10 @@ module.exports = {
   // Middle School' ... I like the current MrBeast 'Becoming a Journalist'
   // 'The Law School Elite'")
   'safe-at-slutcon': {
-    kicker: 'Sex',
+    kicker: 'The Culture of Sex',
   },
   'long-covid': {
-    kicker: 'Culture',
+    kicker: 'The Politics of Health',
     // (the paper above and below the drawing cropped out of the frame, as
     // McNally's — "Do the same with Long Covid", 2026-10-14: the drawing
     // stands from rows 58 to 830 of the scan's 898)
@@ -116,7 +116,7 @@ module.exports = {
     boxPos: '50% 46%',
   },
   'high-school-or-claude': {
-    kicker: 'School & AI',
+    kicker: 'The School of AI',
     // the dek reads "Postscript No. 24 | 14-year-old Eli Goldfine on
     // self-educating through AI"; the card says the name alone
     byline: 'Eli Goldfine',
@@ -125,10 +125,10 @@ module.exports = {
     dekAsIs: 'The 14-year-old on self-educating through AI',
   },
   'manifest-man': {
-    kicker: 'Ideas & Technology',
+    kicker: 'The Culture of Technology',
   },
   'change-my-mind': {
-    kicker: 'Politics',
+    kicker: 'Politics & Culture',
     head: [0.47, 0.43],
     zoom: 1,
     author: 'Shabbos Kestenbaum',
@@ -149,7 +149,7 @@ module.exports = {
     ],
   },
   'luddite-club': {
-    kicker: 'Technology & Culture',
+    kicker: 'The Culture of Technology',
     author: 'Madeline Posner',
   },
   'changing-of-the-guard': {
@@ -161,7 +161,7 @@ module.exports = {
     author: 'Tessa Augsberger',
   },
   'the-blackpill': {
-    kicker: 'Ideas & The Internet',
+    kicker: 'The Culture of the Internet',
     author: 'Jacob Zucker',
   },
   'terms-of-service': {
@@ -189,7 +189,7 @@ module.exports = {
     author: 'The New Critic',
   },
   'last-girl-at-the-beginning-of-history': {
-    kicker: 'Ideas & Politics',
+    kicker: 'Politics & Letters',
     author: 'Mana Afsari',
     head: [0.55, 0.49],
   },
@@ -203,7 +203,7 @@ module.exports = {
     head: [0.60, 0.45],
   },
   'american-berserk': {
-    kicker: 'Encounters',
+    kicker: 'Americana',
     author: 'Samuel Rigg',
   },
   'not-new-york': {
@@ -211,7 +211,7 @@ module.exports = {
     author: 'Declan Rexer',
   },
   'worse-than-you-think': {
-    kicker: 'Ideas & Letters',
+    kicker: 'School & Letters',
     author: 'Clare Ashcraft',
   },
   'collegiate-value': {
@@ -235,31 +235,31 @@ module.exports = {
     author: 'The New Critic',
   },
   'the-great-zombification': {
-    kicker: 'School & AI',
+    kicker: 'AI & School',
     author: 'Owen Yingling',
   },
   'pathological-nostalgia': {
-    kicker: 'Culture & Politics',
+    kicker: 'The Culture of Religion',
     author: 'Aitan Avgar, Milo Tasman',
   },
   'notes-on-camp': {
-    kicker: 'Politics & Encounters',
+    kicker: 'The Politics of Religion',
     author: 'Elan Kluger',
   },
   'pee-1': {
-    kicker: 'School & Culture',
+    kicker: 'Americana',
     author: 'Ryan Merrifield',
   },
   'curtis-yarvin-jr': {
-    kicker: 'Ideas & School',
+    kicker: 'The Politics of Technology',
     author: 'Steven Miller',
   },
   'commute-cursed-by-god': {
-    kicker: 'Encounters',
+    kicker: 'Americana',
     author: 'James Milstead',
   },
   'couch-burning-season': {
-    kicker: 'Culture',
+    kicker: 'School & Americana',
     author: 'Theodore Gary',
   },
   'veritas': {
@@ -267,11 +267,11 @@ module.exports = {
     author: 'Isabel Mehta',
   },
   'beauty-the-last-taboo': {
-    kicker: 'School & Letters',
+    kicker: 'Arts & Letters',
     author: 'Isabel Mehta',
   },
   'monitoring-the-monitoring': {
-    kicker: 'Encounters & Culture',
+    kicker: 'The Culture of Technology',
     author: 'Will Diana',
   },
   'the-new-critic-secession': {
@@ -279,7 +279,7 @@ module.exports = {
     author: 'The New Critic',
   },
   'showing-your-work': {
-    kicker: 'Letters',
+    kicker: 'School & Letters',
     author: 'Josie Barboriak',
   },
   'good-reading-good-thinking-good-writing': {
@@ -291,7 +291,7 @@ module.exports = {
     author: 'Charlotte Hampton, Sarah Miller',
   },
   'chasing-the-story': {
-    kicker: 'School & Letters',
+    kicker: 'The Politics of School',
     author: 'Sarah Miller',
   },
   'ps-the-new-new-critic': {
@@ -299,40 +299,40 @@ module.exports = {
     author: 'The New Critic',
   },
   'the-manifesto-is-dead-the-manifesto': {
-    kicker: 'Politics & Letters',
+    kicker: 'The Politics of Letters',
     author: 'Cathy Li',
   },
   'the-manifesto-with-no-name': {
-    kicker: 'School & Politics',
+    kicker: 'The Politics of School',
     author: 'Ramsey Alsheikh',
   },
   'freak-show': {
-    kicker: 'Culture & The Internet',
+    kicker: 'The Culture of the Internet',
     author: 'Theodore Gary',
   },
   'holy-fool': {
-    kicker: 'Culture & The Internet',
+    kicker: 'The Culture of the Internet',
     author: 'Theodore Gary',
   },
   'experience-is-psychosis': {
-    kicker: 'School & Encounters',
+    kicker: 'School & Americana',
     author: 'Will Diana',
   },
   'strangle-your-idols': {
-    kicker: 'Letters & Encounters',
+    kicker: 'Letters & Americana',
     author: 'Will Diana',
   },
   'pdoom': {
     // ("p(doom) Ideas & Technology", 2026-12-18)
-    kicker: 'Ideas & Technology',
+    kicker: 'The Culture of Technology',
     author: 'Rufus Knuppel',
   },
   'a-cruel-joke-is-still-a-joke': {
-    kicker: 'Encounters',
+    kicker: 'School',
     author: 'Nadav Asal',
   },
   'imagematic-life': {
-    kicker: 'Ideas & Encounters',
+    kicker: 'The Letters of Americana',
     author: 'Grace Caplan',
   },
   'what-troubled-you-in-2025': {
@@ -340,27 +340,27 @@ module.exports = {
     author: 'The New Critic',
   },
   'the-crazy-train': {
-    kicker: 'Ideas',
+    kicker: 'The Culture of AI',
     author: 'Matthew Adelstein, Noah Birnbaum, Amos Wollen',
   },
   'end-times': {
-    kicker: 'Arts & Encounters',
+    kicker: 'The Culture of the Arts',
     author: 'Zayd Vlach',
   },
   'finding-a-scene-among-the-corporate': {
-    kicker: 'Culture & Letters',
+    kicker: 'The Culture of the Arts',
     author: 'Will Diana',
   },
   'in-defense-of-the-personal-essay': {
-    kicker: 'Letters & Culture',
+    kicker: 'Arts & Letters',
     author: 'Everett Yum',
   },
   'great-and-wonderful-days': {
-    kicker: 'Encounters & Culture',
+    kicker: 'The Culture of Religion',
     author: 'Daniel Sandoval',
   },
   'becoming-shrimp-pilled': {
-    kicker: 'Encounters & Ideas',
+    kicker: 'The Culture of Technology',
     author: 'Bentham\'s Bulldog',
   },
   'some-absolutely-original-thing': {
@@ -368,114 +368,114 @@ module.exports = {
     author: 'Sagar Castleman',
   },
   'beyond-pain-an-interview-with-the': {
-    kicker: 'Encounters & Sports',
+    kicker: 'The Culture of Sports',
     author: 'Elan Kluger',
   },
   'blue-guys': {
-    kicker: 'School & Culture',
+    kicker: 'The Culture of School',
     author: 'Theodore Gary',
   },
   'plaster-books-in-a-concrete-prison': {
-    kicker: 'Encounters & Letters',
+    kicker: 'The School of Letters',
     author: 'Jonas Rosenthal',
   },
   'against-the-confessional-essay': {
-    kicker: 'Intimate Arguments',
+    kicker: 'The Arts of Letters',
     author: 'Owen Yingling',
   },
   'in-the-beak-of-the-heron': {
-    kicker: 'Exonerating Loneliness',
+    kicker: 'School & Americana',
     author: 'Will Diana',
   },
   'nietzsche-in-friendship': {
-    kicker: 'Good Friend/Bad Friend',
+    kicker: 'School & Letters',
     author: 'Josie Barboriak',
   },
   'all-of-russells-men': {
-    kicker: 'Christian Conservative Pow-Wow',
+    kicker: 'The Politics of Religion',
     author: 'Elan Kluger',
   },
   'the-lesson-of-charlie-kirk': {
-    kicker: 'The Kirk Assassination',
+    kicker: 'Politics & Culture',
     author: 'John Coleman',
   },
   'the-vagueness-of-her-discontent': {
-    kicker: 'High School English',
+    kicker: 'The School of Letters',
     author: 'Isabel Mehta',
   },
   'learning-the-machine-an-interview': {
-    kicker: 'AI',
+    kicker: 'The Culture of AI',
     author: 'Tessa Augsberger',
   },
   'we-ate-the-gods': {
-    kicker: 'Ideas & Culture',
+    kicker: 'The Culture of Religion',
     author: 'Toni Burns',
   },
   'living-well': {
-    kicker: 'Ideas & Culture',
+    kicker: 'The Culture of Health',
     author: 'Arden Yum',
   },
   'the-loss-of-reciprocity': {
-    kicker: 'Ideas & Culture',
+    kicker: 'Culture',
     author: 'Clare Ashcraft',
   },
   'the-college-combinator-an-interview': {
-    kicker: 'School & Technology',
+    kicker: 'The School of Technology',
     author: 'Elan Kluger',
   },
   'those-halcyon-days': {
-    kicker: 'Ideas & Politics',
+    kicker: 'Politics & Letters',
     author: 'Dylan Partner',
   },
   'the-youth': {
-    kicker: 'School & Encounters',
+    kicker: 'School',
     author: 'Benjamin Samuels',
   },
   'the-disappearing-act': {
-    kicker: 'Encounters',
+    kicker: 'Health',
     author: 'Milla Ben-Ezra',
   },
   'in-need-of-daydreams': {
-    kicker: 'Ideas & Encounters',
+    kicker: 'Letters',
     author: 'Tessa Augsberger',
   },
   'the-attention-seekers': {
-    kicker: 'Encounters & Technology',
+    kicker: 'The School of Technology',
     author: 'George Porteous',
   },
   'true-impressions-of-our-education-e56': {
-    kicker: 'Ideas & School',
+    kicker: 'The Culture of School',
     author: 'Rufus Knuppel',
   },
   'true-impressions-of-our-education': {
-    kicker: 'Ideas & School',
+    kicker: 'The Culture of School',
     author: 'Elan Kluger',
   },
   'from-my-perch-in-the-sandhills': {
-    kicker: 'Encounters',
+    kicker: 'Americana',
     author: 'Brendilou Armstrong',
   },
   'the-abbey-in-kalamazoo': {
-    kicker: 'Encounters',
+    kicker: 'The Religion of Americana',
     author: 'Benjamin Samuels',
   },
   'from-the-mouth-of-the-flytrap': {
-    kicker: 'Sex',
+    kicker: 'Sex & Health',
     author: 'Eva Murillo',
   },
   'two-state-friendship': {
-    kicker: 'Politics',
+    kicker: 'The Politics of Religion',
     author: 'Ramsey Alsheikh',
   },
   'pulling-the-veil-from-the-void': {
-    kicker: 'Technology',
+    kicker: 'The Culture of Technology',
     author: 'Rufus Knuppel',
   },
   'the-striver-class': {
     kicker: 'School',
   },
   'mrbeast-slop-auteur': {
-    kicker: 'Arts & The Internet',
+    kicker: 'The Art of the Internet',
   },
   'present-at-the-creation': {
     // ("For Theo Jaffee, The MTS host", 2026-12-18)

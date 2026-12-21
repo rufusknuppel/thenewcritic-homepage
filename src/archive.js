@@ -72,7 +72,8 @@
       var k = r.getAttribute('data-kicker') || '';
       // (every contra filed under Arts and under Culture as well, its own kicker — Music, Books… — kept: "File all the
       // contras under arts & culture", 2026-12-18)
-      var cats = k.split(/\s*&\s*/);
+      // (the kicker's topics as build.js reads them from its phrase — "The Culture of Sex" under Culture and under Sex)
+      var cats = (r.getAttribute('data-cats') || '').split('|');
       if (r.getAttribute('data-section') === 'contra') cats.push('arts', 'culture');
       var on = (!sec || r.getAttribute('data-section') === sec) && (!topic || k === topic || cats.indexOf(topic) > -1);
       if (on && who) on = /^(essays|contra)$/.test(r.getAttribute('data-section'))
