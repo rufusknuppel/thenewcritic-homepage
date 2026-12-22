@@ -20,6 +20,8 @@
 //   thenewcritic.com/*       — exactly that; never a leading '*', which
 //                              would also catch www and all of Substack
 //   www.thenewcritic.com/    — no trailing '*': the homepage only
+//   www.thenewcritic.com/about, www.thenewcritic.com/archive — exact,
+//                              301 to this build's pages (handleWwwMoved)
 //   www.thenewcritic.com/p/* — posts, for the logo click (see
 //                              handleWwwPage); fail-open, so if the
 //                              Worker can't run, Substack answers as usual
@@ -95,16 +97,34 @@ function handleWwwHome(request, url) {
   const onlyUtm = keys.every((k) => k.startsWith('utm_'));
   const isRead = request.method === 'GET' || request.method === 'HEAD';
   if (url.pathname === '/' && isRead && onlyUtm) {
-    // 302 while it's new, so no browser remembers it if it's undone.
+    // A 301, so search engines list thenewcritic.com instead of Substack's
+    // homepage ("Yes let's do that", 2026-12-22), but one browsers keep for
+    // an hour only, so undoing it in Cloudflare takes effect quickly.
     // The from=www tag matters: until 2026-12-21 the bare domain 301'd to
     // www, and browsers keep that 301 for thenewcritic.com/ itself. Sending
     // them back to that exact address would loop (apex -> www -> apex);
     // a different address isn't in their cache, so it reaches this build.
     const qs = new URLSearchParams(url.search);
     qs.set('from', 'www');
-    return Response.redirect(APEX_HOME + '?' + qs.toString(), 302);
+    return movedHere(APEX_HOME + '?' + qs.toString());
   }
   return fetch(request);
+}
+
+// Moved for good (301), remembered by browsers for an hour (see above).
+function movedHere(location) {
+  return new Response(null, { status: 301, headers: { location, 'cache-control': 'public, max-age=3600' } });
+}
+
+// www.thenewcritic.com/about and /archive — Substack's own About and
+// Archive, replaced by this build's. Exact routes (no '*'), so /about?x or
+// /archive?sort=new stay on Substack. Same from=www tag as the homepage:
+// browsers may still hold the old apex 301s for /about and /archive.
+const WWW_MOVED = { '/about': 'about', '/archive': 'archive' };
+function handleWwwMoved(request, url) {
+  const isRead = request.method === 'GET' || request.method === 'HEAD';
+  if (!isRead || url.search) return fetch(request);
+  return movedHere(APEX_HOME + WWW_MOVED[url.pathname] + '?from=www');
 }
 
 // www.thenewcritic.com/p/* — Substack's post pages, routed here only so
@@ -112,10 +132,10 @@ function handleWwwHome(request, url) {
 // click on its logo changes the address in the page without loading
 // www.thenewcritic.com/ from the network, so the route above never sees
 // it. This adds one small script to the post's HTML that catches a plain
-// left-click on any link to this site's "/" (no query) and loads the
-// custom homepage instead. Nothing else in the page or the request is
+// left-click on any link to this site's "/", "/about" or "/archive" (no
+// query) and loads this build's page instead. Nothing else in the page or the request is
 // touched; anything that isn't an HTML page passes through untouched.
-const HOME_CLICK_SCRIPT = `<script>(function(){addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!=='_self'))return;var u=new URL(a.href,location.href);if(u.host!==location.host||u.pathname!=='/'||u.search)return;e.preventDefault();e.stopImmediatePropagation();location.href='${APEX_HOME}?from=www';},true);})();</script>`;
+const HOME_CLICK_SCRIPT = `<script>(function(){addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!=='_self'))return;var u=new URL(a.href,location.href);var p={'/':'','/about':'about','/archive':'archive'}[u.pathname];if(u.host!==location.host||p===undefined||u.search)return;e.preventDefault();e.stopImmediatePropagation();location.href='${APEX_HOME}'+p+'?from=www';},true);})();</script>`;
 async function handleWwwPage(request) {
   const res = await fetch(request);
   const type = res.headers.get('content-type') || '';
@@ -150,7 +170,9 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     if (url.hostname === 'www.thenewcritic.com') {
-      return url.pathname === '/' ? handleWwwHome(request, url) : handleWwwPage(request);
+      if (url.pathname === '/') return handleWwwHome(request, url);
+      if (WWW_MOVED[url.pathname]) return handleWwwMoved(request, url);
+      return handleWwwPage(request);
     }
     return handleApex(request, url);
   },

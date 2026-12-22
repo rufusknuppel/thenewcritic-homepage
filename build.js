@@ -1133,7 +1133,7 @@ const CF_WEB_ANALYTICS_TOKEN = '';
 // the tag has done its job, so it comes off the address bar.
 const FROM_WWW_SCRIPT = `<script>(function(){try{var u=new URL(location.href);if(u.searchParams.get('from')!=='www')return;u.searchParams.delete('from');history.replaceState(history.state,'',u.pathname+(u.searchParams.toString()?'?'+u.searchParams:'')+u.hash);}catch(e){}})();</script>`;
 function withFromWwwStrip(html, filename) {
-  if (filename !== 'index.html') return html;
+  if (!['index.html', 'about.html', 'archive.html'].includes(filename)) return html;
   return html.replace(/<meta charset=[^>]*>/i, (m) => m + FROM_WWW_SCRIPT);
 }
 function cleanPageLinks(html) {
@@ -5725,6 +5725,10 @@ function ogTags({ title, description, pagePath, image }) {
     `<meta property="og:title" content="${escapeHtml(title)}">`,
     description ? `<meta property="og:description" content="${escapeHtml(description)}">` : '',
     `<meta property="og:url" content="${CANONICAL_ORIGIN}${pagePath}">`,
+    // The address search engines should list for this page (cleanPageLinks
+    // turns /about.html into /about). Substack's own www homepage, About and
+    // Archive 301 here (cloudflare/worker.js), so these are the only copies.
+    `<link rel="canonical" href="${CANONICAL_ORIGIN}${pagePath}">`,
     image ? `<meta property="og:image" content="${escapeHtml(image)}">` : '',
     `<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">`,
   ].filter(Boolean).join('\n');
@@ -7387,6 +7391,12 @@ async function main() {
     console.log(`Wrote ${path.join(OUT_DIR, filename)}`);
   }
   fs.writeFileSync(path.join(OUT_DIR, 'archive-peek.json'), archivePeekJson(archivePool), 'utf8');
+  // For search engines on thenewcritic.com: this build's three pages. The
+  // posts live on www.thenewcritic.com, which has Substack's own robots.txt
+  // and sitemap; both are named here so a crawler finds everything.
+  fs.writeFileSync(path.join(OUT_DIR, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: https://thenewcritic.com/sitemap.xml\nSitemap: https://www.thenewcritic.com/sitemap.xml\n', 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ['/', '/about', '/archive'].map((p) => `  <url><loc>${CANONICAL_ORIGIN}${p}</loc></url>\n`).join('') + '</urlset>\n', 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'style.css'), slimCss(fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8')), 'utf8');
   // The site runs on system faces now, so there may be no fonts/ to copy.
   // Guarded because this loop sits BEFORE the asset copies below — an

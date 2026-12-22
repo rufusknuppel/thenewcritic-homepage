@@ -16,11 +16,14 @@ No framework, no npm dependencies — one Node script, zero `npm install`.
   (`https://rufusknuppel.github.io/thenewcritic-homepage/`, the
   `gh-pages` branch); every other apex path 301s to the same path on
   `www`. A second route, `www.thenewcritic.com/` (no `*`, so Substack's
-  homepage only), 302s to `thenewcritic.com/?from=www` so the logo/Home
+  homepage only), 301s (browser cache 1 hour) to `thenewcritic.com/?from=www` so the logo/Home
   link on a post lands here (the `from=www` dodges browsers' cached
   301 from the old redirect, which would otherwise loop). `/?r=…` and
   any query on www stay on Substack (a no-`*` route doesn't match a
-  query). `/p/*` on www also runs the Worker (fail-open) only to add a
+  query). Exact routes `www.thenewcritic.com/about` and `/archive` 301
+  the same way to this build's pages (2026-12-22, for Google); the pages
+  carry canonical tags, and dist/ has its own robots.txt and sitemap.xml.
+  `/p/*` on www also runs the Worker (fail-open) only to add a
   tiny script so Substack's in-page logo click loads this build. The
   pages link to `/about` and `/archive` (`cleanPageLinks` in build.js);
   the Worker 301s the old `.html` addresses to them. The Redirect Rule `apex to www` is kept, **disabled**, as the
