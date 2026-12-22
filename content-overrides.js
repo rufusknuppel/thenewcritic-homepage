@@ -39,6 +39,10 @@
 //             CSS background-position, e.g. '50% 52.5%'
 
 module.exports = {
+  'how-tech-blogs-took-over-the-world': {
+    // (the new post's kicker — "Should go under Technology & Letters", 2026-12-22)
+    kicker: 'Technology & Letters',
+  },
   'theo-bakers-ruling-class': {
     // (the new contra's kicker — "Letters & Technology should be kicker", 2026-12-18)
     kicker: 'Letters & Technology',
