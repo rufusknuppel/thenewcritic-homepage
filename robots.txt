@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thenewcritic.com/sitemap.xml
+Sitemap: https://www.thenewcritic.com/sitemap.xml
