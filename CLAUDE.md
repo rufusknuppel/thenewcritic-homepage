@@ -23,6 +23,11 @@ No framework, no npm dependencies — one Node script, zero `npm install`.
   query). Exact routes `www.thenewcritic.com/about` and `/archive` 301
   the same way to this build's pages (2026-12-22, for Google); the pages
   carry canonical tags, and dist/ has its own robots.txt and sitemap.xml.
+  Worker routes can't match a query, so a Redirect Rule `tagged www
+  home/about/archive to custom pages` (2026-12-29) 302s www `/`, `/about`
+  and `/archive` when every query key starts with `utm_` (e.g.
+  `?utm_campaign=profile_chips`) to the same apex path, tags kept, plus
+  `&from=www`; `?r=`, `?sort=` and mixed queries stay on Substack.
   `/p/*` on www also runs the Worker (fail-open) only to add a
   tiny script so Substack's in-page logo click loads this build. The
   pages link to `/about` and `/archive` (`cleanPageLinks` in build.js);
