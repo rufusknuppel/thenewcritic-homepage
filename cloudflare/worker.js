@@ -20,9 +20,7 @@
 //   thenewcritic.com/*       — exactly that; never a leading '*', which
 //                              would also catch www and all of Substack
 //   www.thenewcritic.com/    — no trailing '*': the homepage only
-//   www.thenewcritic.com/?*  — the homepage with a query (utm tags)
 //   www.thenewcritic.com/about, www.thenewcritic.com/archive — exact,
-//   ...and /about?*, /archive?* for the same pages with a query,
 //                              301 to this build's pages (handleWwwMoved)
 //   www.thenewcritic.com/p/* — posts, for the logo click (see
 //                              handleWwwPage); fail-open, so if the
@@ -95,8 +93,10 @@ function toSubstack(url) {
 // post-subscribe welcome, ...) passes straight through to Substack.
 const APEX_HOME = 'https://thenewcritic.com/';
 function handleWwwHome(request, url) {
+  const keys = [...url.searchParams.keys()];
+  const onlyUtm = keys.every((k) => k.startsWith('utm_'));
   const isRead = request.method === 'GET' || request.method === 'HEAD';
-  if (url.pathname === '/' && isRead && onlyUtm(url)) {
+  if (url.pathname === '/' && isRead && onlyUtm) {
     // A 301, so search engines list thenewcritic.com instead of Substack's
     // homepage ("Yes let's do that", 2026-12-22), but one browsers keep for
     // an hour only, so undoing it in Cloudflare takes effect quickly.
@@ -123,19 +123,8 @@ function movedHere(location) {
 const WWW_MOVED = { '/about': 'about', '/archive': 'archive' };
 function handleWwwMoved(request, url) {
   const isRead = request.method === 'GET' || request.method === 'HEAD';
-  if (!isRead || !onlyUtm(url)) return fetch(request);
-  const qs = new URLSearchParams(url.search);
-  qs.set('from', 'www');
-  return movedHere(APEX_HOME + WWW_MOVED[url.pathname] + '?' + qs.toString());
-}
-
-// A link Substack or a newsletter tags for tracking (?utm_campaign=…) is
-// still a link to the page; anything else in the query (?r= referrals,
-// ?sort=new, the post-subscribe welcome) is Substack's own and stays there.
-// Routes without '*' don't match a query at all, so the `…/?*`,
-// `…/about?*` and `…/archive?*` routes bring tagged links here.
-function onlyUtm(url) {
-  return [...url.searchParams.keys()].every((k) => k.startsWith('utm_'));
+  if (!isRead || url.search) return fetch(request);
+  return movedHere(APEX_HOME + WWW_MOVED[url.pathname] + '?from=www');
 }
 
 // www.thenewcritic.com/p/* — Substack's post pages, routed here only so
