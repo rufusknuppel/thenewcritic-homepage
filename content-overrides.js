@@ -39,6 +39,10 @@
 //             CSS background-position, e.g. '50% 52.5%'
 
 module.exports = {
+  'portrait-of-a-hunger-striker': {
+    // (the new post's kicker — "The Politics of Technology", 2027-01-01)
+    kicker: 'The Politics of Technology',
+  },
   'how-tech-blogs-took-over-the-world': {
     // (the new post's kicker — "Should go under Technology & Letters", 2026-12-22)
     kicker: 'Technology & Letters',
